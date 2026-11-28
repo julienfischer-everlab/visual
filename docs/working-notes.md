@@ -5,6 +5,21 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3337 · Insights: the list under Insights, a Media On / Off tweak, a ghost chevron, the New badge green
+
+"Put this below insights" / "Have a tweak that insights have no left media." / "Also use ghost chevron CTA." / "The new badge should be ... green."
+
+- **Insights list placement**: in Modules → Insights → Tweaks, the Insights list row now sits right under the Insights count (None yet, 1 … 5+). The mins binding moves `.moInsLsR` after that row.
+- **Media**: new Tweak `stInsMed` (Insights → Media, On / Off), also a segment in the module's Tweaks, saved in the Insights master (`EvInsM`: `med`).
+  - Off sets `html.insNoMed`. The rows' picture (`.ovInsSl > .ovInsVis`) is hidden and the stacked grid becomes `"t go" "s go"` (one insight: a single column), so the words start at the row's edge.
+  - The rules are in the Overview's own form, so the module previews (moCss) get them too.
+- **Ghost chevron**: the stacked rows' round chevron CTA has no disc; it uses the secondary ink and only shows the disc and full ink while the row is hovered (dark and light).
+- **New badge**: `EvInsList.tag` draws New in the Badge master's positive look (green tint) instead of the accent; Processing stays neutral.
+- Checked on dist (Format Hero, 3 insights):
+  - Media On: picture shown, title 108 in. Media Off: `insNoMed`, picture hidden, title 20 in.
+  - The chevron is transparent; New has a green ground (#022d0d) with green ink.
+  - Panel order: Insights > Insights list > … No errors.
+
 ### v3336 · Insights: the empty widget in two versions, insights edited by their text and subtext, the skeleton 50 / 50
 
 "Now give up on this idea of three columns here. Just do version: Version 1 is this. Version 2 is basically the footer style on the bottom of this card with the grid of four different items." / "the management list: it's about the insights, not about this category ... edit the text, the subtext, and add the label if needed." / "50 50 columns"
