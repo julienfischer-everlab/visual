@@ -4070,7 +4070,7 @@ window.EvJourney = (function () {
   /* ---- the Overview ---- */
   var onOv = false, sig = '', applying = 0;
   var DRV = ['stPcObj', 'stPcBjSt', 'stPcBjLf', 'stInsData', 'stInsAmt', 'stInsHp', 'stInsHd', 'stInsPr', 'stInsGen'];   /* the Overview's Tweaks the journey sets (the visual ones stay free: "Keep visual controls separate") */
-  var drives = function () { return onOv && !!curP() && !document.documentElement.classList.contains('actRun'); };
+  var drives = function () { var H = document.documentElement; return onOv && !!curP() && !H.classList.contains('actRun') && !H.classList.contains('evEmbed'); };   /* never in an embedded copy (#ov-live: the Modules demo's live Overview, the Check-in canvas's moments): its storage a blank copy, its persona the default; the page that embeds it draws it ("I have two insights, and where's the widget on the screen? It's not there": the copy's Bento emptied by that persona left the widget no cell) */
   var put = function (id, v, force) { var x = document.getElementById(id); if (!x) return; if (x.value === v && !force) return; x.value = v; x.dispatchEvent(new Event('change', { bubbles: true })); };
   var lock = function (on) { DRV.forEach(function (id) { var x = document.getElementById(id), r = x && x.closest('.tkRow'); if (!r) return; r.classList.toggle('jnDriven', on); if (on) r.title = 'Set by the persona’s User journey'; else if (r.title === 'Set by the persona’s User journey') r.removeAttribute('title'); }); };
   var apply = function (force) { var on = drives(), H = document.documentElement; lock(on); H.classList.toggle('jnyOn', on); if (!on){ if (sig) recount(); sig = ''; gate(); return; } var p = curP(), s = p.id + JSON.stringify(p.j), J = derive(p.j), f = force || s !== sig; sig = s; applying++;

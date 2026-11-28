@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3333 · Collection builder: the Insights widget shows again on the live Overview copy
+
+"So here, I have widget insights. I have two insights, and where's the widget on the screen? It's not there."
+
+- Cause: the builder's live Overview copy (the `#ov-live` iframe, `html.evEmbed`, fresh in-memory storage) let the default persona drive the bento. v3332's `bmSync` then emptied slot 1, so `lvSync` had no visible sibling to swap for the builder's widget clone (`moLvIns`).
+- Fix: `EvJourney.drives()` is false under `html.evEmbed`; an embedded copy never lets the persona drive. The builder's picks own it.
+- The builder widget's single insight now picks the past records (`Q1 = /past records/i`, was Health questionnaire), per "The first insight should always be from the past records, and the second insight is more for the advanced blood panel". With 2 insights it lists past records, then Advanced blood panel (the widget's own card order).
+- Checked on dist (Activation card, Blood test booked): `embedDrives=false`, `moLvIns` 462w, headline "New insights from your past records."
+
 ## v3332 · Overview header: the Insights widget only once the insights are seen; first insights the past records', second the Advanced blood panel's; Check-in in More context
 
 "If whatever insights is ready, you just display the block insights on the right side, the widget ... Until the moment the user didn't click on the CTA on the last step of the phase, 'See my result,' the widget shouldn't appear yet. It's only when the user sees the insights." "The first insight should always be from the past records, and the second insight is more for the advanced blood panel. This concerns the entire rule about this block." "Put checkin in here instead."
