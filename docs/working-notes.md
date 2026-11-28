@@ -5,6 +5,26 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3336 · Insights: the empty widget in two versions, insights edited by their text and subtext, the skeleton 50 / 50
+
+"Now give up on this idea of three columns here. Just do version: Version 1 is this. Version 2 is basically the footer style on the bottom of this card with the grid of four different items." / "the management list: it's about the insights, not about this category ... edit the text, the subtext, and add the label if needed." / "50 50 columns"
+
+- **Empty style**: the three columns and the older looks (Default, Photo, Arc, Stacked, Cards, Orbs, Summary) are gone from the choice.
+  - `stInsEmSty` (Tweaks → Insights → Empty style) and the module's Style segment now offer Version 1 / Version 2. An older saved value reads as Version 1. Version 2 sets `html.insV2`.
+  - The empty state's task list comes from `__insCtx(st, { bare })`, with four items in this order: Health profile, Past results, Wearables, Check-in.
+  - **Version 1** (`bare: 'rows'`, `.ovInsRows`): a row per task, its line icon in a 40 disc, its name, its state as a DS Badge (outline to do, neutral tint in progress, positive tint done; e.g. To complete, To action, To connect, In progress, Completed, Connected, 12 found), and a chevron.
+  - **Version 2** (`bare: 'grid'`): the More context footer's 2 x 2 tiles (`.ovInsCtxL` / `.ovInsCtxI`) as the card's body.
+  - The profile part way reads as in progress; no past results found reads as done. Taps go through the same `insAct` flows, Check-in included. The old renderers stay in the code but are no longer reachable from the choice.
+- **Insights list**: rows show each insight's text (two lines in the panel). Opening a row shows Text, Subtext, Label and Picture; Name, From and Date are gone.
+  - Edits are saved as `txt` and `sub` on the item. `cards()` gives `t` (escaped) and `subH`, and the card writes its Subtext as one line in `.ocBy`. Untouched defaults keep their bold source and their who · when line.
+  - Add insight starts at "New insights from your report." / "Dr Edward Lim · Today" / New.
+- **Skeleton**: `.moSkGrid:has(> .moSkPcDk + .moPlCol > .moSkSlotDk)` is two equal columns, the primary card skeleton and the widget column, as the Overview bento splits them. The widget fills its column (472 at L and M).
+- Checked on dist:
+  - Version 1 shows 4 rows with their badges; Version 2 shows 4 tiles; the profile at 40% reads In progress in both.
+  - Editing an insight's Text and Subtext changes the Overview rail card ("Your cholesterol has improved since 2023." / "From your past records", label New).
+  - The skeleton columns are 472 / 472.
+  - No errors.
+
 ### v3335 · Insights: a Footer On / Off tweak, and an insights list you can order, rename and label
 
 "Add a tweak: when there is always a footer that shows the grade of the activation, just write footer on and off." / "for each insight on the list, I would love to have a tweak for each so that I can actually order the insights in the list and rename the insights (the same way that I add the item in the timeline) ... each insight should have some label: new, processing, or nothing."
