@@ -5,6 +5,27 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3335 · Insights: a Footer On / Off tweak, and an insights list you can order, rename and label
+
+"Add a tweak: when there is always a footer that shows the grade of the activation, just write footer on and off." / "for each insight on the list, I would love to have a tweak for each so that I can actually order the insights in the list and rename the insights (the same way that I add the item in the timeline) ... each insight should have some label: new, processing, or nothing."
+
+- **Footer**: new Tweak `stInsFoot` (Insights → Footer, On / Off). Off removes the More context footer (the activation tasks, "2 of 4 · optional") from every Insights card: `__insCtxAdd` draws nothing, and a change repaints every `.ovInsCard`. It is part of the Insights master setup (`EvInsM`: IDS, `foot`), and Modules → Insights → Tweaks has it as a Footer On / Off segment.
+- **Insights list**: new master `window.EvInsList` (defined before `buildOvExplore`). The six insight cards' literal moved into it as `DEF`. Saved as `everlab:insListMaster` (ends in Master, so `#ov-live` copies get it), registered in `__evMasters` and EvShared like EvInsM. It saves on every edit and fires `everlab:insList`.
+  - Each item has `{ id, ill, pre, name, suf, by, d, lab }`. `name` is the bold source in its line ("New insights from your **name**."). `cards()` rebuilds `t`.
+  - Default labels: past records New, Advanced blood panel New, Oura ring Processing, the rest none.
+- **Labels**: `EvInsList.tag(lab)` uses the Badge master (`EvCtl.badge`, tint, xs, no icon): New in the accent, Processing neutral, none draws nothing.
+  - Recent insights cards: the badge takes the Explore chip's place in `.oclab`. `.oclab span` rules are now `> span:not(.evBdg)`, and `.ocx` has margin-left auto. Mini cards show the badge centred above the title.
+  - Insights widget rows: the badge leads the line under the title.
+- **Redraw**: `buildOvExplore` builds each card with `mk(c)` and re-renders on `everlab:insList` at the last count. The Overview's hero list re-reads the cards (`rdExp`, which now carries `ill` and `lab`).
+- **Editor**: `EvInsList.ui(host)` sits in Modules → Insights → Tweaks under "Insights list". It works like the Timeline items editor: a row per insight with grip (drag to reorder), name, label badge, up / down and delete. Opening a row shows Name, Label (New / Processing / None), From, Date and Picture. Below the list: Add insight and Reset. It uses the panel's tokens (`--dp*`).
+- The Activation card's widget picks its insight by source (`Q1 = 'rec'`, `B1 = 'tube'`), not by words, so a renamed insight is still found.
+- Checked on dist:
+  - Default rail labels: past records New, Advanced blood panel New, Oura ring Processing.
+  - Apple Watch moved up twice goes first in the panel and the Overview rail. Renamed to Garmin watch, it updates the rail and survives a reload. Reset brings the default list back.
+  - Dexa's label set to New shows on its card.
+  - The hero rows show "New · Dr Edward Lim · 8 Apr 2026". Footer Off removes More context, On brings it back.
+  - No errors.
+
 ### v3334 · Modules → Insights: one page, the Overview skeleton with the widget top right, its Tweaks on the right
 
 "Create an overview skeleton that just shows the insight on the top-right position on the header. Remove the table here with the list of insights cards, and on the right side, I just want to see the tweak."
