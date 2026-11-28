@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3334 · Modules → Insights: one page, the Overview skeleton with the widget top right, its Tweaks on the right
+
+"Create an overview skeleton that just shows the insight on the top-right position on the header. Remove the table here with the list of insights cards, and on the right side, I just want to see the tweak."
+
+- New module flag `M.solo` (set on `mins`): `mopSet` always lands on the Demo page (`b`), whatever `everlab:moSub:mins` held. The page select (`.moPgSel`) is hidden, so Collection, Canvas and the per-section pages are gone for this module.
+- The page is the existing skeleton Overview (left menu, header, primary card skeleton) with the real Insights widget in the bento's top-right cell. The right panel's group is titled Tweaks (`data-dpg`), with Insights, Health profile, Health data, Past results, Feedback, Style and Save setup.
+- The top bar's Previous / Next arrows follow the module select when the page select is hidden.
+- Checked on dist at L, M and XS (with `everlab:moSub:mins = all` stored): page `b`, select hidden, no table, widget top right (phone: below the primary card), panel group Tweaks, no errors.
+
 ### v3333 · Collection builder: the Insights widget shows again on the live Overview copy
 
 "So here, I have widget insights. I have two insights, and where's the widget on the screen? It's not there."
