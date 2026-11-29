@@ -5,6 +5,24 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3338 · Insights: the list as long as the count; the phone's mini cards (badge top right, tighter, one weight); the carousel's drag state
+
+"Put, accordingly, the same amount inside as the amount on the top." / "Make the carousel work with a transition and a drag state. Put the badge smaller, and the badge should be on the top right on this card. Reduce the gap between the date and the title by 4px, and put the text on the title with the same font weight (regular). Reduce the gap between the CTA and the title group by 8px."
+
+- **List length**: `EvInsList.ui(host, { limit, onAdd })` shows only the first `limit()` insights.
+  - In Modules → Insights the limit is the Insights count (1 … 4; 5+ shows all), and None yet hides the list row. A count pick redraws the list (`host._insLsDraw`).
+  - Add insight puts the new one right after those shown and raises the count by one, so it appears with its Text field focused.
+- **Mini cards** (the phone's Recent insights, `html.insMini`):
+  - The label badge sits at the card's top right (10 / 10) a size down (11 px type, the 2xs height).
+  - Every card shows its date over the title, 4 closer (5 px). The whole title is one weight (regular) and one ink: the source no longer turns white.
+  - See insights sits 8 closer (margin-top 8).
+- **Carousel drag state**: `#dOver .ovcar` uses the grab cursor, and grabbing while held. While held, snapping is off, text can't be selected, the cards don't take clicks and they shrink to 0.97. They ease back (.32s) as the glide settles on a card. The module previews take the same rules.
+- Checked on dist:
+  - List: None yet hides it; 1, 2 and 4 show that many rows; 5+ shows all 6; Add at 2 shows 3 rows with the new one focused.
+  - Mini cards: date→title 5, title→button 16, title 400 in one colour, badge 11 px at the top right.
+  - Drag: the carousel follows the pointer (dragging, grabbing cursor) and settles on card 2.
+  - No errors.
+
 ### v3337 · Insights: the list under Insights, a Media On / Off tweak, a ghost chevron, the New badge green
 
 "Put this below insights" / "Have a tweak that insights have no left media." / "Also use ghost chevron CTA." / "The new badge should be ... green."
