@@ -5,6 +5,13 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3344: Insights: each insight its own Visual and Photo; New a solid green badge; a card opens the insights flow; dates in secondary ink
+
+- Insights list (EvInsList editor, Modules → Insights): each insight gets Visual (As Card style / Image / Full background: its fields vis '' / img / bg) and Photo (For its picture, or a photo from the app's library: the doctor and member at the scans, Dr Lu, Dexa scan, MRI scan, Reading, Running, Morning stretch, Calm at home, Energy, VO2 test, Skin check, Microbiome, Nutrition, Greens; EvSvcImg keys, PH0 the default per picture). EvInsList.photo(item) gives the photo. The Recent insights card: .ovVisBg (always the Imagery look, its photo), .ovVisImg (never), else the Card style (html.insCdImg) ("pick the type of visual, so I want a full background, or I just want an image. It is up to me").
+- The New label: the Badge master's Solid kind, Positive (green ground, dark ink), was Tint ("Use the badge primary, which is the green background"); Processing stays Tint.
+- A Recent insights card pressed (its See insights, Provide consent) opens the insights flow (window._ar.open) over the page, a simulation ("On click for Oura ring, just simulate an insights flow"): buildOvExplore's click; the Modules preview's capture (it swallowed .ovbtn) now opens it too, never after a drag (the row's data-dragged). The dismiss (x) unchanged.
+- The cards' date in the secondary ink (--t-fg-neutral-secondary-100), the Imagery cards' date and by-line too (were white 72%).
+
 ## v3343: Get more insights header with a progress ring; titles two lines; New insights first
 
 - The Insights card's footer (Footer Activation, __insCtx): its header now a 40 progress ring on the left (3 wide, the track a tertiary fill, the progress the ink, round caps) with the % inside, then "Get more insights" as body text (15/20, regular, primary ink; was the uppercase eyebrow More context); the right label (2 of 4 · optional) removed. The %: the four tasks, done a whole, in progress a half, the Health profile its own part (st.hpP), averaged.
