@@ -5,6 +5,12 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3354: the Braze / Hero marketing phone's status bar
+
+"whats wrong with the home top": two status bar rules listed `.bzScr > .bpStatus` where they meant `.bzScr > .bpStatus .tm` and `.bzScr > .bpStatus .isl`, so the Braze page's phone frame (`.bzScr.bzPh`) gave its whole status bar the island's style: a 96 px black pill in the middle, the time and the icons spilling out of it at the left. Both now name their part: the bar runs the frame's width again (measured: 393 wide, the time at 34, the island centred, the icons ending 34 from the right).
+
+"Make sure this is a h1" (the insight screen's headline, An inherited type of cholesterol …): it already is: an `h1` drawn by the Header title master (`EvHdTitle`, type page) at the Title group's H1 level, 24 px at XS (Headlines/700), the same as a Title group H1 in the report sheet (measured). Nothing changed.
+
 ## v3353: Complete blood test, Book and Attend, built in
 
 "need the sub step! Complete blood test: Book, Attend".
