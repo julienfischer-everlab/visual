@@ -5,6 +5,11 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3345: Modules previews no longer take the Overview's phase-1 hiding; Common layout only with insights
+
+- "Where are the insights?": with the Overview's primary card on the activation's phase 1 (html.ovP1Open: the widget and the schedule hidden until the profile is filled), its rule `html.ovP1Open #dOver :is(.dvSecIns, .ovcar, .ovcdots, .ovIns1, .ovInsCard.ovInsHero, .ovBk){display:none}` was mirrored by moCss into every Modules preview (.moOv), so Modules → Insights showed only the Feedback. moCss now leaves out any rule that names ovP1Open (a page state of the Overview, not the module's look).
+- Modules → Insights: the Common layout row shows only with one or more insights (hidden on None yet: "Common layout if one or more insights").
+
 ## v3344: Insights: each insight its own Visual and Photo; New a solid green badge; a card opens the insights flow; dates in secondary ink
 
 - Insights list (EvInsList editor, Modules → Insights): each insight gets Visual (As Card style / Image / Full background: its fields vis '' / img / bg) and Photo (For its picture, or a photo from the app's library: the doctor and member at the scans, Dr Lu, Dexa scan, MRI scan, Reading, Running, Morning stretch, Calm at home, Energy, VO2 test, Skin check, Microbiome, Nutrition, Greens; EvSvcImg keys, PH0 the default per picture). EvInsList.photo(item) gives the photo. The Recent insights card: .ovVisBg (always the Imagery look, its photo), .ovVisImg (never), else the Card style (html.insCdImg) ("pick the type of visual, so I want a full background, or I just want an image. It is up to me").
