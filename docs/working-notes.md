@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3353: Complete blood test, Book and Attend, built in
+
+"need the sub step! Complete blood test: Book, Attend".
+
+- `EvPcSteps` seeds the Activation card once (`SUBDEF.bj`, `d.grpV`): Book a blood test and Blood test booked are the sub-steps of one step, "Complete blood test", their short names Book and Attend (`d.snm`, `subName(o, k)`: only while the step is in a group; a step renamed with the pencil wins). A browser that already grouped steps keeps its groups, the default added where it set none.
+- The card's Phase 2 rows: Add other results (its words kept: Upload, 2 added), Complete blood test (Book, then Attend, then Done), Lifestyle questionnaire (5 min), Everything shared, Deeper insights ready. `HPC.bjRowsHw` holds the hand-written rows, which a plain step borrows its words from.
+- Checked on dist in a fresh browser: the Phases list shows Complete blood test · 2 sub-steps with Book and Attend under it; the card's rows step through as above.
+
 ## v3352: the Collection builder shows the real Overview round the card, on every breakpoint
 
 "In the collection builder replace the primary card by the Overview Primary card overview" (asked: the real Overview round the card, its widgets drawn).
