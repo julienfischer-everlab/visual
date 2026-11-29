@@ -4137,8 +4137,11 @@ window.EvJourney = (function () {
     if (k === 'blood') return [[['none', 'Not provided'], ['recent', 'Under 6 months'], ['old', '6+ months old']], j.bloodDate ? (J.steps.blood.done ? 'recent' : 'old') : j.blood];
     if (k === 'lsq') return [[['yes', 'Completed'], ['no', 'To do']], j.lsq ? 'yes' : 'no']; if (k === 'wear') return [[['yes', 'Connected'], ['no', 'Not connected']], j.wear ? 'yes' : 'no']; if (k === 'sch') return [[['yes', 'On'], ['no', 'Off']], j.sch !== false ? 'yes' : 'no'];
     return [[], '']; };
+  /* Membership as three cards ("split in 3 card: None, $299, Diag or Prot"): a pick-one row on top; Diag or Prot holds Membership and Diagnostic (it keeps Diagnostic when it is on it) */
+  var MEM3 = [['none', 'None'], ['p299', '$299'], ['membership', 'Diag or Prot']];
+  var memG = function (J) { var m = J.j.mem === 'diag' ? 'membership' : J.j.mem; return '<div class="jnMemG" role="radiogroup" aria-label="Membership">' + MEM3.map(function (o) { var on = o[0] === m; return '<button type="button" class="jnMemC" role="radio" aria-checked="' + on + '" data-jmem="' + o[0] + '" title="Membership \u00b7 ' + esc(o[1]) + '"><span class="jnTL">Membership</span><b class="jnTV">' + esc(o[1]) + '</b>' + (on ? '<i class="jnMemK" aria-hidden="true">' + CKS + '</i>' : '') + '</button>'; }).join('') + '</div>'; };
   var gridJ = function (J) { var j = J.j, S = J.steps, b = j.blood, bd = j.bloodDate ? fmtD(j.bloodDate) : '', nx = function (k) { return J.next === k; };
-    return tile('hp', 'Health profile', 'Completed', 'ok', { ic: 'hp', lock: true }) + tile('mem', 'Membership', J.memName, 'info', { ic: 'mem', how: 'None, Membership, 299 Protocol, Diagnostic' }) +
+    return memG(J) + tile('hp', 'Health profile', 'Completed', 'ok', { ic: 'hp', lock: true }) +
       tile('rec', 'Past records', j.rec === 'yes' ? 'Captured' : j.rec === 'no' ? 'Not captured' : 'Unknown', j.rec === 'yes' ? 'ok' : j.rec === 'no' ? 'todo' : 'warn', { ic: 'rec', next: nx('rec'), tag: nx('rec') ? 'Next' : '', how: 'Unknown, Yes, No' }) +
       tile('blood', 'Blood test', S.blood.done ? (bd || 'Under 6 months') : (bd || (b === 'old' ? '6+ months old' : 'Not provided')), S.blood.done ? 'ok' : (bd || b === 'old') ? 'warn' : 'todo', { ic: 'blood', next: nx('blood'), tag: nx('blood') ? 'Next' : '', how: (bd ? 'clears the date; ' : '') + 'Not provided, Under 6 months, 6+ months' }) +
       tile('lsq', 'Questionnaire', j.lsq ? 'Completed' : 'To do', j.lsq ? 'ok' : 'todo', { ic: 'lsq', full: 'Lifestyle questionnaire', next: nx('lsq'), tag: nx('lsq') ? 'Next' : '', how: 'done or not' }) +
@@ -4174,7 +4177,7 @@ window.EvJourney = (function () {
       document.querySelectorAll('#tkJnyGrp .tkRow, #tkJnyPvGrp .tkRow').forEach(function (r) { r.classList.toggle('jnOff', !p); });
       var sm = $('jnSum'); if (sm) sm.innerHTML = sumHtml();
       [['jnGridJ', gridJ]].forEach(function (x) { var g = $(x[0]); if (!g) return; g.innerHTML = J ? x[1](J) : '<p class="jnSumOff">Pick a persona in the top bar.</p>'; });
-      if (refocus){ var f = document.querySelector('.jnGrid [data-jt="' + refocus + '"]'); refocus = ''; if (f) f.focus(); } if (tm && !tm.hidden) tmClose();
+      if (refocus){ var f = document.querySelector('.jnGrid [data-jt="' + refocus + '"], .jnGrid [data-jmem="' + refocus + '"]'); refocus = ''; if (f) f.focus(); } if (tm && !tm.hidden) tmClose();
       var hs = $('jnHeroNote'); if (hs){ var h = J ? J.hero : null; hs.innerHTML = !h ? '' : h.bj ? (h.share ? 'Draws ' + esc(h.share) + ': no HK of its own yet.' : 'Draws ' + esc(BJN(h.bj)) + '.') : '<b>Missing HK</b>: nothing exists for this state yet.'; hs.classList.toggle('jnMiss', !!h && !h.bj); }
       menuDraw(); } finally { syncing--; } };
   /* the persona menu: Add, Rename (inline: no prompt()), Duplicate, Delete (confirmed inline) */
@@ -4192,7 +4195,7 @@ window.EvJourney = (function () {
     on('jnWear', 'change', function (e, x) { set('wear', x.value === 'yes'); }); on('jnLsq', 'change', function (e, x) { set('lsq', x.value === 'yes'); });
     on('jnBlood', 'change', function (e, x) { set('blood', x.value); }); on('jnBloodDt', 'change', function (e, x) { set('bloodDate', x.value || ''); });
     on('jnBloodDtX', 'click', function () { set('bloodDate', ''); });
-    ['jnGridJ'].forEach(function (id) { var g = $(id); if (g) g.addEventListener('click', function (e) { var m = e.target.closest('[data-jm]'); if (m){ e.stopPropagation(); tmOpen(m, m.dataset.jm); return; } var t = e.target.closest('[data-jt]'); if (t && !t.closest('.jnLock')) cycle(t.dataset.jt); }); }); on('jnHero', 'change', function (e, x) { heroPick(x.value); });
+    ['jnGridJ'].forEach(function (id) { var g = $(id); if (g) g.addEventListener('click', function (e) { var mc = e.target.closest('[data-jmem]'); if (mc){ var q = curP(), v = mc.dataset.jmem; if (!q) return; if (v === 'membership' && q.j.mem === 'diag') return; refocus = v; set('mem', v); return; } var m = e.target.closest('[data-jm]'); if (m){ e.stopPropagation(); tmOpen(m, m.dataset.jm); return; } var t = e.target.closest('[data-jt]'); if (t && !t.closest('.jnLock')) cycle(t.dataset.jt); }); }); on('jnHero', 'change', function (e, x) { heroPick(x.value); });
     on('jnInsN', 'change', function (e, x) { set('ins.other', +x.value); });
     var b = $('persMore'), m = $('persMenu');
     if (b && m){ b.addEventListener('click', function (e) { e.stopPropagation(); menuOpen(m.hidden); });

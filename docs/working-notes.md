@@ -5,6 +5,13 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3348: Membership as three cards, skeleton Action plan H2, no sideways scroll, Schedule kept in phase 1
+
+- **Journey controller, Membership** ("split in 3 card: None, $299, Diag or Prot"): the full-width Membership card is now a pick-one row of three cards (`.jnMemG`, `role="radiogroup"`, `[data-jmem]`), lined up with the tile columns under it. The one it is on is ringed white with a tick. None sets `none`, $299 sets `p299`, Diag or Prot sets `membership`; a persona on `diag` shows Diag or Prot picked and keeps `diag` when that card is clicked. `#jnMem` and the stored values are unchanged.
+- **Modules skeleton Action plan**: its title on the Title group master at `level: 'h2'` ("Action plan h2"), 18 at XS and 20 at S from the master.
+- **Modules phone / tablet screen** (`.moSkPh > .moSkPhSc`): `overflow-x: hidden`, so a bleeding card (the Recent insights rail, the Refer and Earn heart) no longer lets the screen scroll sideways ("shouldnt have horizontal scroll"). Checked on Overview header, Refer and Earn, Insights and Activation at XS and S: scrollWidth equals clientWidth.
+- **Schedule kept in phase 1** ("schedule can always be there, not related to activation primary card"): `html.ovP1Open` no longer hides `.ovBk` on the Overview; Modules, Overview header no longer turns `sch` off while the Activation card is on its Health profile step, and the Schedule group loses its greyed state and note. Insights still hide in phase 1.
+
 ## v3347: Recent insights cards, footer header, phone skeleton gaps, badge blur
 
 - **Footer header** (Activation footer, `__insCtx`): "Unlock more insights" at the left; at the right the % then a smaller ring (20, stroke 2.5), the header `justify-content: space-between` ("Unlock more insights, and then on the right side, 50%, and then a smaller progress bar circle").
