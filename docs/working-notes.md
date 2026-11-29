@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3348: Activation card: the phone's title-to-CTA gap matches the desk
+
+**"On mobile, this should have the same gap between the title group and the CTA as the [other] breakpoint. Want to make this consistent."** (the Activation card, 1 · First insights ready)
+- At XS and S the Activation card (`.hpOvBj`) had its own phone rule, `.hpBjGo { margin-top: 16px !important }`, from the earlier "reduce gap between cta and title group by 8px". M and L were 24.
+- That one rule is gone; the phone's other rule (16 more under the title group and CTA) stays.
+- Measured (title group's foot to the CTA's top), every Activation step: XS 24, S 24, M 24, L 24 (were 16, 16, 24, 24). The Onboarding consult and Check-in cards are already 24 on the phone (32 on the desk) and are unchanged.
+- The same session's Refer and Earn work (a preset Save, the bubble grid with faces everywhere, smaller outer faces and a radial fade) was not merged: v3305–v3310 and v3328 had already done it, and later asks changed it again (the grey outer circle, the Avatars share).
+
 ## v3347: Recent insights cards, footer header, phone skeleton gaps, badge blur
 
 - **Footer header** (Activation footer, `__insCtx`): "Unlock more insights" at the left; at the right the % then a smaller ring (20, stroke 2.5), the header `justify-content: space-between` ("Unlock more insights, and then on the right side, 50%, and then a smaller progress bar circle").
