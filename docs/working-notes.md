@@ -5,6 +5,12 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3343: Get more insights header with a progress ring; titles two lines; New insights first
+
+- The Insights card's footer (Footer Activation, __insCtx): its header now a 40 progress ring on the left (3 wide, the track a tertiary fill, the progress the ink, round caps) with the % inside, then "Get more insights" as body text (15/20, regular, primary ink; was the uppercase eyebrow More context); the right label (2 of 4 · optional) removed. The %: the four tasks, done a whole, in progress a half, the Health profile its own part (st.hpP), averaged.
+- An insight's title in the Insights card two lines at most, its line under it one (stacked rows), the rest cut with an ellipsis ("Lock to two lines max and truncate").
+- EvInsList.list(): the New ones always first, each group in its saved order ("the new should always be at the top of the list"); every view follows (the card's rows, the Recent insights cards, the Insights list editor). Moving a row above a New one in the editor springs back.
+
 ## v3342: Insights imagery in the photo format, 16 smaller rows; Recent insights carousel swipes, LG Card interactive, Imagery card style
 
 - Every insight's picture now the watch render's format ("always use imagery like this, this format. Especially for the first one"): a rounded photo with its two glass chips, the wave top left, the bars bottom right. Four new renders (assets/overview/card5-rec, -tube, -doc, -quiz .webp, 816x480 like card4-watch) drawn from the app's own photos at the watch render's geometry (photo 216..600 x 57..441, radius 96, alpha .9; chips at the render's places, tinted from the photo, their glyphs taken from card4-watch): past records the CTCA photo (a doctor and the member at the scans), blood panel Dr Lu, Dexa report the Dexa scan, questionnaire someone reading. Watch and Oura keep their renders. card3-doc and card4-quiz no longer used by the insights.
