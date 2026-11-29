@@ -5,6 +5,13 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3350: body gap after the Overview header in Modules, Insights not tied to the primary card, the step follows the journey, phase rename
+
+- **Modules desk preview** (`.moSkDk.moSkMain > .moPlMain`): the body sections (the bento, Refer and Earn, Action plan) are `var(--ctGap)` apart (36 at L, 32 at M) as on the Overview ("Gap between Overview header and next section should have the Gap container token"); the header to the bento stays 16. The Overview page already had `--ctGap` there (36 / 32 / 28 / 24 at L / M / S / XS, measured).
+- **Insights shown whatever the primary card is** ("insight can be displayed whatever the Primary card is"): `html.ovP1Open` hides nothing on the Overview now; Modules, Overview header no longer turns Insights off while the Activation card is on its Health profile step, and neither Insights nor Schedule group is greyed with the phase note. The journey summary's Phase 1 line reads "Open · its first insights not seen yet".
+- **The header module's step follows the journey** ("past record is Captured ... Should jump to First insights ready"): a journey change (a card in the grid, the persona) sets the module's Step to the persona's hero step (`EvJourney.derive(...).hero.bj`) for the Activation card; a Step picked after it wins until the next journey change. `_redraw(true)` marks the journey's own redraw.
+- **Rename a phase** ("Need a way to rename pahse"): a pencil beside each phase name (`.moPhRnP`) and the Phase label put the cursor in the name field; an empty name shows as a visible field with its placeholder.
+
 ## v3349: Membership as three cards, skeleton Action plan H2, no sideways scroll, Schedule kept in phase 1
 
 - **Journey controller, Membership** ("split in 3 card: None, $299, Diag or Prot"): the full-width Membership card is now a pick-one row of three cards (`.jnMemG`, `role="radiogroup"`, `[data-jmem]`), lined up with the tile columns under it. The one it is on is ringed white with a tick. None sets `none`, $299 sets `p299`, Diag or Prot sets `membership`; a persona on `diag` shows Diag or Prot picked and keeps `diag` when that card is clicked. `#jnMem` and the stored values are unchanged.
