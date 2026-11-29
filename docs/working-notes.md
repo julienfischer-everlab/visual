@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3352: the Collection builder shows the real Overview round the card, on every breakpoint
+
+"In the collection builder replace the primary card by the Overview Primary card overview" (asked: the real Overview round the card, its widgets drawn).
+
+- Modules → Primary card (overview) → Collection builder: the Schedule widget is drawn by its module (`MODS.mbk`, Today, as the Overview header module draws it) in its place at once (`schSide`, `.moSkSchW`): the phone's second block at XS · S (none before: the live copy is desk only), the right column's lower cell on the desk while the live copy (#ov-live, about 8 s) loads. Insights keeps its own (`insSide0`, the Insights widget when On).
+- A widget Off, its place gone (no grey box): Insights Off hides its placeholder, Schedule Off hides its own; the Schedule switch redraws it at once.
+- Checked on dist: L before the live copy and XS, Onboarding consult, Schedule On: the real Schedule (15 Oct Whole Body MRI, 23 Sep Onboarding Consultation), no grey cell left; Schedule Off at XS: gone.
+
 ## v3351: sub-steps in the Phases editor, one at a time on the card
 
 "Need a sub step here, e.g. Step in Do a blood test: Book, Attend" and "Can only see the sub step in the ui, one at the time".
