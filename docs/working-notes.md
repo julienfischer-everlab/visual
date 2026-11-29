@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3346: Recent insights cards, footer header, phone skeleton gaps, badge blur
+
+- **Footer header** (Activation footer, `__insCtx`): "Unlock more insights" at the left; at the right the % then a smaller ring (20, stroke 2.5), the header `justify-content: space-between` ("Unlock more insights, and then on the right side, 50%, and then a smaller progress bar circle").
+- **Mini cards**: the visual 16% lower (`.ovIllWrap` 96 to 80; the Imagery photo 75% to 63%), titles always 3 lines (`-webkit-line-clamp: 3` and `min-height: 3lh`), so every card has one height. The visual sits 8px lower (`margin-top: 8px` on every mini card's `.ovIllWrap`, Full background cards too, so the row keeps one height: "Push down the visual ... push down the image by 8px").
+- **Rail**: the phone carousel clipped at the content edges (`clip-path: inset(0 16px)` on `html.insMini .ovcar`), so no sliver of the previous card shows ("The city should always be seen inside").
+- **Modules phone skeleton**: the header title's 24 bottom margin removed ("Remove the body container top padding"); the screen's flex gap is `var(--ctGap)` (24 at XS) and the Action plan's extra 8 top margin is gone, so the sections (primary card / Recent insights title + cards / Action plan title + items) are one body gap apart.
+- **Badge master** (`.evBdg`, every `EvCtl.badge` and `EvCtl.mono`): `backdrop-filter: blur(32px)`, the DS effect Blur/md ("The badge should always have a blurred background, 32px"). Written on the Design system Badges page intro.
+
 ## v3345: Modules previews no longer take the Overview's phase-1 hiding; Common layout only with insights
 
 - "Where are the insights?": with the Overview's primary card on the activation's phase 1 (html.ovP1Open: the widget and the schedule hidden until the profile is filled), its rule `html.ovP1Open #dOver :is(.dvSecIns, .ovcar, .ovcdots, .ovIns1, .ovInsCard.ovInsHero, .ovBk){display:none}` was mirrored by moCss into every Modules preview (.moOv), so Modules → Insights showed only the Feedback. moCss now leaves out any rule that names ovP1Open (a page state of the Overview, not the module's look).
