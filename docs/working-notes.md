@@ -5,7 +5,7 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
-## v3345: A sheet's open and close no longer block: EvCtx read once, :has() rules that restyled the whole page, Tweaks and the Inspector after the transition
+## v3346: A sheet's open and close no longer block: EvCtx read once, :has() rules that restyled the whole page, Tweaks and the Inspector after the transition
 
 "Opening a habit sheet blocks the main thread for about 0.8 to 1 s, and closing it again for about 1 s" (Timeline, L, Focus See details → Habits → a habit; habSty md3). Measured in Chromium with a rAF loop around the click (dist, three runs each): the open's longest frame 617-850 ms → 217-267, frames drawn in the 1.5 s after the click 3-4 → 27-31, the sub-page's content in (evShSubGo, after the parent's .22 s away) 711-1562 ms → 390-476; the Back's longest frame 697-950 → 217-250, frames 4-6 → 32-38. The click's own task 275-345 ms → 70-80. Nothing visible changed: the settled sheets are pixel-identical, the transitions the same sequence (parent out, then the sub-page in; never both), only sooner.
 
@@ -17,6 +17,11 @@ this is the part you need before you change it.
 - **Drawn twice**: a habit sheet is drawn again on 'evsheet:tweak' only when its Sheet picks, its Page type switch or its style changed (habSig). A template ping or a row set to its own value right after the open drew it a second time (two .evSh.arHabSh; the Tweaks editor's own preview, .tkHm3Pv, also carries those classes). A real Tweaks change still redraws it.
 - Smaller: the Page type card's click listener asked EvCtx on every click of the page (now only for clicks inside the card); Tweaks' fm() and hdOf() kept for the script that asked (sync asked them once a page of its list); the Tweaks sheet rows' DS labels and the Overview's + buttons no longer rewrite themselves unchanged.
 - Checked at L and XS, with and without Tweaks docked: data-tk, data-pt, the Tweaks groups, the Page type chip, the parent card and the sheets' attributes the same as before after the open, a breakpoint switch with the sheet up (L → XS → L) and the Back; no errors.
+
+## v3345: Modules previews no longer take the Overview's phase-1 hiding; Common layout only with insights
+
+- "Where are the insights?": with the Overview's primary card on the activation's phase 1 (html.ovP1Open: the widget and the schedule hidden until the profile is filled), its rule `html.ovP1Open #dOver :is(.dvSecIns, .ovcar, .ovcdots, .ovIns1, .ovInsCard.ovInsHero, .ovBk){display:none}` was mirrored by moCss into every Modules preview (.moOv), so Modules → Insights showed only the Feedback. moCss now leaves out any rule that names ovP1Open (a page state of the Overview, not the module's look).
+- Modules → Insights: the Common layout row shows only with one or more insights (hidden on None yet: "Common layout if one or more insights").
 
 ## v3344: Insights: each insight its own Visual and Photo; New a solid green badge; a card opens the insights flow; dates in secondary ink
 
