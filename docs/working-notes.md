@@ -5,6 +5,13 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3341: Insights: Media Icon, Footer Activation / Informative, a saved setup per amount, no delete on the list
+
+- Media (Tweaks → Insights, and Modules → Insights): Illustration / Icon / Off (stInsMed on / icon / off). Icon ("just a circle secondary with an icon inside. And smaller, like 48, 48") = html.insMedIc: each row's picture replaced by the Media system's icon (EvMedia.icon, Secondary, round) drawn at 48 (--md-s 48, glyph 24; the master's sizes are 44 and 64). The icon by the insight's source (EvInsList ill): records a file, blood panel a drop, report a chart file, questionnaire a clipboard, watch, sync; the readings a pulse. The 48 column in every layout (insRow, insStk, insStk1, .ovIns1, the hero). The glyph pinned to its own size: the chart rule .ovInsChart svg (absolute, full size) reached it.
+- Footer: Activation / Informative / Off (stInsFoot on / info / off). Activation = the More context categories (x of 4); Informative = the Feedback line ("Some insights are being generated", EvInsFb) at the Insights card's foot instead; one at a time in the card (the Overview's place() and the Modules preview's fbAdd). The Feedback outside the card (under the section's cards) unchanged.
+- A saved setup per amount of insights ("save this entire setup for each quantity of insights"): EvInsM.save(n, { dm }) keeps byN[n] = every Insights tweak (style, background, overlay, badge, glow, Footer, Media, Common layout), the Insights list (order, names, labels) and, on Modules, the demo states under it (Health profile, Health data, Past results, Feedback). Modules → Insights: Save setup saves for the amount picked; picking None yet / 1 … 5+ loads that amount's setup; the line says "Saved … for 2 insights" or "Not saved for 4 insights yet". The Overview: a change of stInsAmt / stInsData loads the amount's setup; on load the amount's, else the last saved (top level). The journey's states (Feedback, tasks) are not applied on the Overview.
+- Insights list: no delete button ("Shouldn't be able to remove"); the count follows the Insights amount.
+
 ## v3340: Collection builder: Insights widget Off really off, Schedule widget On/Off
 
 "When I turn off Insights, the widget is still there. Also, I need to be in control of the scheduled one." Modules → Primary card (overview), the Collection builder.
