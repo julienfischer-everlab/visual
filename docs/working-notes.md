@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3340: Collection builder: Insights widget Off really off, Schedule widget On/Off
+
+"When I turn off Insights, the widget is still there. Also, I need to be in control of the scheduled one." Modules → Primary card (overview), the Collection builder.
+
+- The live Overview copy (#ov-live) now takes its bento from the card: lvSync sets the copy's stBm1 from the Insights widget switch (Off = none) and stBm2 from a new Schedule widget switch (Off = none), then syncs again at 260 and 900 ms once the copy has laid its bento out.
+- New per-card Schedule widget block (schUi) under the Insights widget block in the builder panel: Show On/Off, saved in everlab:pcSchOn (per card, else its base card, On by default).
+- With the Insights widget On, the copy's own right column is hidden and replaced by a column of ours (.moLvCol): the builder widget clone, plus a still clone of the copy's Schedule card when Schedule is On (a MutationObserver on .ovBk re-syncs it). EvBento.place() reorders the copy's column, so the clone cannot live inside it.
+- The widget clone gets every computed style of the builder widget written on (!important; its CSS is the builder's .moOv mirror, absent from the copy, so the empty state had lost its card and layout). A part that fills its row keeps no fixed width, so the widget takes the copy's column width.
+- Known: with both Off the primary card stays half width; with Insights Off the copy shows its Recent insights section under the header (its own Overview behaviour).
+
 ### v3339 · Insights: Common layout Yes / No; the label beside the chevron
 
 "Have a tweak so that the format is always the same. Use the normal row, the same as when you have two insights. Add a tweak: common layout, yes/no." / "put the badge on the right side next to the chevron."
