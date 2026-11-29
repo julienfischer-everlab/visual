@@ -5,12 +5,19 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
-## v3348: Membership as three cards, skeleton Action plan H2, no sideways scroll, Schedule kept in phase 1
+## v3349: Membership as three cards, skeleton Action plan H2, no sideways scroll, Schedule kept in phase 1
 
 - **Journey controller, Membership** ("split in 3 card: None, $299, Diag or Prot"): the full-width Membership card is now a pick-one row of three cards (`.jnMemG`, `role="radiogroup"`, `[data-jmem]`), lined up with the tile columns under it. The one it is on is ringed white with a tick. None sets `none`, $299 sets `p299`, Diag or Prot sets `membership`; a persona on `diag` shows Diag or Prot picked and keeps `diag` when that card is clicked. `#jnMem` and the stored values are unchanged.
 - **Modules skeleton Action plan**: its title on the Title group master at `level: 'h2'` ("Action plan h2"), 18 at XS and 20 at S from the master.
 - **Modules phone / tablet screen** (`.moSkPh > .moSkPhSc`): `overflow-x: hidden`, so a bleeding card (the Recent insights rail, the Refer and Earn heart) no longer lets the screen scroll sideways ("shouldnt have horizontal scroll"). Checked on Overview header, Refer and Earn, Insights and Activation at XS and S: scrollWidth equals clientWidth.
 - **Schedule kept in phase 1** ("schedule can always be there, not related to activation primary card"): `html.ovP1Open` no longer hides `.ovBk` on the Overview; Modules, Overview header no longer turns `sch` off while the Activation card is on its Health profile step, and the Schedule group loses its greyed state and note. Insights still hide in phase 1.
+## v3348: Activation card: the phone's title-to-CTA gap matches the desk
+
+**"On mobile, this should have the same gap between the title group and the CTA as the [other] breakpoint. Want to make this consistent."** (the Activation card, 1 · First insights ready)
+- At XS and S the Activation card (`.hpOvBj`) had its own phone rule, `.hpBjGo { margin-top: 16px !important }`, from the earlier "reduce gap between cta and title group by 8px". M and L were 24.
+- That one rule is gone; the phone's other rule (16 more under the title group and CTA) stays.
+- Measured (title group's foot to the CTA's top), every Activation step: XS 24, S 24, M 24, L 24 (were 16, 16, 24, 24). The Onboarding consult and Check-in cards are already 24 on the phone (32 on the desk) and are unchanged.
+- The same session's Refer and Earn work (a preset Save, the bubble grid with faces everywhere, smaller outer faces and a radial fade) was not merged: v3305–v3310 and v3328 had already done it, and later asks changed it again (the grey outer circle, the Avatars share).
 
 ## v3347: Recent insights cards, footer header, phone skeleton gaps, badge blur
 
