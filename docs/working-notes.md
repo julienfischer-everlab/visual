@@ -5,6 +5,20 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3339 · Insights: Common layout Yes / No; the label beside the chevron
+
+"Have a tweak so that the format is always the same. Use the normal row, the same as when you have two insights. Add a tweak: common layout, yes/no." / "put the badge on the right side next to the chevron."
+
+- **Common layout**: new Tweak `stInsCom` (Insights → Common layout, Yes by default), also a segment in the module's Tweaks, saved in the Insights master (`EvInsM`: `com`).
+  - Yes drops `insStk1` for one insight (on the Overview's html, and from the module previews' variant classes; `insAmt1` stays), so one insight uses the same row as two or more: picture 72 at the left, words, chevron.
+  - No brings back the one-insight layout: the picture 120 at the right, See insights under the words.
+  - A change re-lays the card (`everlab:insAmt`) and redraws the module demo.
+- **Label at the right**: each slide also carries the label as `.ovInsTagR` (hidden by default). In the stacked rows (`insStk`, not `insStk1`) it takes a new grid area `bd` between the words and the chevron: `72px 1fr auto 44px`, `"vis t bd go" "vis s bd go"`; with Media Off `1fr auto 44px`. It sits 4 from the chevron's button (`left: 20px`), and the copy before the line under the title is hidden. The one-insight layout keeps it before the line.
+- Checked on dist:
+  - One insight: Yes gives the row (picture at 20, title at 108, round chevron); No gives the old layout.
+  - The label sits right of the words, 4 from the chevron, in both Media On and Off; the line under the title reads "Dr Edward Lim · 8 Apr 2026".
+  - No errors.
+
 ### v3338 · Insights: the list as long as the count; the phone's mini cards (badge top right, tighter, one weight); the carousel's drag state
 
 "Put, accordingly, the same amount inside as the amount on the top." / "Make the carousel work with a transition and a drag state. Put the badge smaller, and the badge should be on the top right on this card. Reduce the gap between the date and the title by 4px, and put the text on the title with the same font weight (regular). Reduce the gap between the CTA and the title group by 8px."
