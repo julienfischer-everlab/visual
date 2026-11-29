@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3351: sub-steps in the Phases editor, one at a time on the card
+
+"Need a sub step here, e.g. Step in Do a blood test: Book, Attend" and "Can only see the sub step in the ui, one at the time".
+
+- **Data** (`EvPcSteps`, `everlab:pcSteps`): `d.grp { step: group id }` and `d.gnm { group id: name }`. Steps of a phase in a row with one group id are one step and its sub-steps. API: `items(o, B)` (per phase: `{ id, items: [{ k } | { g, name, steps }], flat }`), `indent(o, k, B)` (into the group of the step above; the step above becomes a group named after it when it has none), `outdent(o, k, B)` (the sub-steps after it a group of their own, same name), `setGName(o, g, v)`, `grpSig(o)`. `move()` keeps a sub-step in its group when it is dropped next to a member, else takes it out.
+- **Editor** (Modules → Primary card → Collection builder → Phases): on hover, a right arrow on a step (not the first of its phase) makes it a sub-step of the step above; a left arrow on a sub-step takes it out. A group shows its name as an editable row (`.moPhGIn`, "n sub-steps") with its sub-steps indented under it, an elbow each.
+- **Card** (`HPC.bjRows`, the Activation card's mini timeline): a phase with a group is drawn from its steps: a row per step, a group one row with its name, the sub-step it is on as its word (Book a blood test, then Blood test booked), Done once past it, Next / Later before it. Phases without groups keep their hand-written rows.
+- Checked on dist: Phase 2 with "Book a blood test" + "Blood test booked" grouped as "Do a blood test": on Book → "Do a blood test · Book a blood test"; on Booked → "· Blood test booked"; on Lifestyle → "Do a blood test · Done".
+
 ## v3350: body gap after the Overview header in Modules, Insights not tied to the primary card, the step follows the journey, phase rename
 
 - **Modules desk preview** (`.moSkDk.moSkMain > .moPlMain`): the body sections (the bento, Refer and Earn, Action plan) are `var(--ctGap)` apart (36 at L, 32 at M) as on the Overview ("Gap between Overview header and next section should have the Gap container token"); the header to the bento stays 16. The Overview page already had `--ctGap` there (36 / 32 / 28 / 24 at L / M / S / XS, measured).
