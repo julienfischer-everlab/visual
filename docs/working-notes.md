@@ -5,6 +5,29 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3383: A card's Type sets its look; the Check-in tile; Unlock more insights badges at the right
+
+"A service need to follow the layout Service!", "same of other type!". "Change to checkin and link to checkin acivation state". "Put the Check on right side", "ANd same for Plus but use secondary bg vs orange", "Ans reduce gap by 2px between icon and label".
+
+- **The Type sets the look (`PcMedia.mode`).** A card's Type (Collection builder, Type row; `EvPcTy.typeOf`) now decides its visual over its own pick:
+  - **Service:** the Thumbnail, or its Graphic or Avatars. Never a mini card: a mini card, Background or Full pick becomes the Thumbnail (Avatars 3 on a card without a picture slot).
+  - **Journey:** the mini card (its own pick, else Timeline to-do).
+  - **Recommendations:** the photo filling the card.
+  - Visual Off is kept for every type.
+  - The Visual's Type segment offers only what the type allows: Service has no Mini module; Journey has the Mini module alone.
+- **Redrawn on a type change.** The Overview's card is painted again on `evpcty`. `EvPcTy` also follows a change made in another page of the browser (the `storage` event), so the Collection builder's live Overview copy redraws too.
+- **Check-in tile (Activation panel).** "Questionnaire" is now **Check-in** (Completed / To do; its name in the summary's Outstanding, "Complete your check-in"). It is tied to the Activation's check-in step: the step named Check-in in the Collection builder, else the questionnaire step (life). That step is the hero while the check-in is next, and its CTA completes the tile.
+- **Unlock more insights · Check-in row.** The row follows the check-in:
+  - With a persona: the Check-in tile.
+  - Without one: the Activation's check-in step, by its Status when set, else done once the Activation's step is past it.
+  - The footers repaint on a journey change and on the Activation step select.
+- **Footer tiles.** The state badge moves off the icon to the tile's right end, centred on it: the green check, the plus on the neutral secondary fill (was orange), the grey loop. The icon-to-label gap is 8 (was 10).
+- Checked on dist:
+  - Builder, Activation: Journey shows the mini card (demo and live copy); Service shows the thumbnail with no mini card; Recommendations shows the full photo; back to Journey brings the mini card back.
+  - MRI typed Journey: the mini card on the app Overview and in the live copy (320x616, thumbnail hidden); Service shows the thumbnail.
+  - Overview header page: the tile reads "Check-in · To do", the footer's ci row is todo; clicking the tile gives "Completed" and the ci row done.
+  - Footer tiles: badge 12 from the right edge, centred, gap 8; the plus on rgba(255,255,255,.24), the checks green.
+
 ## v3382: Unlock more insights: Wearables done with the persona's wearable; icon-only tiles, to-do at 75%; more room around its title
 
 "IF wearable connecgted , should be complete on the unlock more insight secto". "Style wise on thr inisghts section, remove the circle secondary filled. Just need icon;. and reduce opacity of non connected card by 25%". "Add 16px more padding top above", "and +8 margin bottom".
