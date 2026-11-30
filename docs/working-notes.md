@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3377: A card's Type in the builder; Insights On once past records are done; the widget column fills; wide thumbnail +48
+
+"IF past record Compelted, inisght shuld be ON", "With one item", "Cant be 0". "where is the PRimary card TYPE? Example ACTIVATION. Where I select that it's a journey type ?" "Rename Plan --> Recommnedations". "IF the col 2 has 1/2 ON. Fill the height. IF 2/2 ON, split 50 50 of the height. IF none --> primary card use full wisth". "Push right the thumbnail for this format by 48px".
+
+- **Insights once past records are done (Modules -> Overview header).** When the Activation card's step has the past records done (the mini card's past records row is done; else the step is First insights ready or later), the Insights cell is On with one insight at least: a None yet pick goes to 1, the Insights group's Off and its "None yet" are disabled with a note on hover. Before (Health profile), the picks are free again.
+- **A card's Type.** The Collection builder has a Type row under Card: Service, Journey or Recommendations (the Primary card types page's three; "Plan" renamed Recommendations there too, its segment and its name). Each card has one (`EvPcTy.typeOf(card)` / `setType`, kept in `everlab:pcTyMaster.cards`): Activation and its copies Journey, the services Service, Plan · Protocol and Plan · Diagnostics Recommendations, Freemium and Check-in none until set. The Journey's settings follow the type, not the Activation card: its Eyebrow (Above mini card) applies to every card typed Journey.
+- **The widget column (builder's live Overview).** The empty Insights and Schedule cards no longer keep their hidden contents' height: the right column is the primary card's height, one card On fills it, two share it half and half (the bento gap between them), none: the horizontal card at full width as before. Their padding is off (a higher Overview rule had kept the Schedule's 24).
+- **Wide card thumbnail.** In the full-width primary card (Overview, Overview header, the builder's horizontal card) the thumbnail centre moves 48 further right: 75% + 80 (was 75% + 32).
+- Checked on dist: Overview header, Health profile with Off and None yet: no Insights cell; First insights ready and Add other results: Insights On, 1, None yet and Off disabled, the cell drawn with one insight; back to Health profile: free. Builder: Type row "Journey" for Activation; columns: both On 223 + 20 + 223 = the card's 466, one On 466, none the horizontal card 944 wide; MRI wide card 1044 wide, thumbnail centre at 863 (75% + 80).
+
 ## v3376: A step's Status sets its mini card circle; the Collection builder's widgets empty cards where they sit
 
 "Revert the optiion to change the stauts that will affect the circle on the left: Not completed (circle outlined), Processing (loop loading), Completed (Check green)". "REMOVE THE 2 widget below primary card". "Put nothin is the Widget skeleton. Its confusing to add context here is the Primary card CONTEXT module".
