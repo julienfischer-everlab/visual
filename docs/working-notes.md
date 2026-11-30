@@ -5,6 +5,13 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3378: Primary card types: no marketing card in its live Overview
+
+"Remove the marketing card for this demo page" (Modules -> Primary card (overview) -> Primary card types: the Meet Concierge banner under the card).
+
+- The types page's live Overview copy wears `lvTy` on its html (set in `lvSync` while the page shows Primary card types), and `html.evEmbed.lvTy #dOver > .ovCcCard` (the Overview's Braze / Meet Concierge card) is hidden there: the card, then the Action plan. The Collection builder's copy and the app's Overview keep it.
+- Checked on dist: Primary card types, Service, Horizontal (MRI): the marketing card hidden, Action plan right under the card; switched to the Builder: the marketing card shown.
+
 ## v3377: A card's Type in the builder; Insights On once past records are done; the widget column fills; wide thumbnail +48
 
 "IF past record Compelted, inisght shuld be ON", "With one item", "Cant be 0". "where is the PRimary card TYPE? Example ACTIVATION. Where I select that it's a journey type ?" "Rename Plan --> Recommnedations". "IF the col 2 has 1/2 ON. Fill the height. IF 2/2 ON, split 50 50 of the height. IF none --> primary card use full wisth". "Push right the thumbnail for this format by 48px".
