@@ -5,6 +5,17 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3371: Phases: each phase a Tertiary card, its actions under ···, move and duplicate
+
+"same here under ..." (the phase header's pencil and bin). "Add an option to duplicate a Phase: In this persona / In another personna, Select". "Need to be able to Moveo rder of Phase, auto change the # Phase # but keep the pahse name". "remove gfirst indendation line", "remove all line indentation", "indentation always visible by this" (the sub-steps' bends). "Each phase in a tertiary card". "Phase header in 2 rows: Phase X / $name Action".
+
+- **Each phase a card.** A phase is an EvCard `tertiary-surface` (the Card master's Tertiary · Surface), padded 10. Its header is two rows: "PHASE X" with its Linear / Non linear badge, then its name (the field) and its ···. No vertical lines any more (the block's left border and each phase's line are gone; the steps no longer indented under the header); the sub-steps keep their bends, the one sign of indentation.
+- **The phase's ···:** Rename (puts the cursor in the name), Make non linear / Make linear (the badge is now a status, switched from here), Move up / Move down (when there is room), Duplicate in this persona, Duplicate in another persona (a heading, the other two personas under it to pick), Delete phase (red, as before). The pencil and bin are kept in the markup, hidden, and clicked by the menu.
+- **Move:** `EvPcSteps.movePhase` swaps the phase with its neighbour; "Phase X" is its place, so it renumbers, and its name (stored by phase id) goes with it.
+- **Duplicate:** `EvPcSteps.dupPhase(o, id, toPersona, B)` copies the phase with new steps (each with the source step's words via `EvPcContent.clone`, its look, its sub-step group and sub-step name, its Overview switch), its Linear / Non linear, under a phase id no set of the card uses. In this persona it lands right after the source, named "<name> copy"; in another it lands last in that persona's phases with the same name, and the line under the persona switch says where it went. The other set is written by forcing the store's set while copying (`forceV`).
+- Checked on dist: phase 1's menu Rename / Make non linear / Move down / Duplicate in this persona / Duplicate in another persona: Not member, $299 / Delete phase; Move down swapped Phase 1 and 2 with their names, and back; Duplicate here gave Phase 2 "Get your first insights copy" (2 steps); duplicated into $299, its set ends with that phase; cards and two-row headers drawn, no lines, the sub-step bends kept.
+
+
 ## v3370: Phases rows: no "On the mini card" states; every step action under one ···
 
 "Kill that, this is handled by sub step" (the step's ··· menu with Incomplete / Processing / Complete checkboxes, "On the mini card"). "Put ALL actio under ... more" (the row's eye, sub-step arrow, pencil and ×).
