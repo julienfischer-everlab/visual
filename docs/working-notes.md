@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3370: Phases rows: no "On the mini card" states; every step action under one ···
+
+"Kill that, this is handled by sub step" (the step's ··· menu with Incomplete / Processing / Complete checkboxes, "On the mini card"). "Put ALL actio under ... more" (the row's eye, sub-step arrow, pencil and ×).
+
+- **Mini-card states gone.** `EvPcSteps.sts` now always returns every state (a pick saved before no longer hides a step or a status from the mini card), and the editor no longer draws the states menu or the "Off the mini card / Incomplete · …" line under a step (`stOf` returns null). Sub-steps are how a step's statuses are shown now.
+- **One ··· per step.** A step row is its grip, its name, the dot when it is the step shown, and a ··· at its right end. The ··· opens a menu with what applies to that step: Show on the Overview / Hide from the Overview, Make a sub-step (a step that is not first in its phase) / Make a step again (a sub-step), Rename, Remove (red, still confirmed). The row's own buttons are kept in the markup, hidden, and the menu clicks them, so each action behaves exactly as before. Arrow keys move through the menu, Escape or a click outside closes it. A step off the Overview still says "Not on the Overview" under its name.
+- Checked on dist: Book row shows only the ···; its menu Hide from the Overview / Make a step again / Rename / Remove; Hide sets it off the Overview and the menu then offers Show; Lifestyle questionnaire offers Make a sub-step; Rename opens the name field; a saved `sts.ready = []` no longer drops First insights ready from the rows.
+
+
 ## v3369: Drag a step into a sub-step; the Collection builder opens on Activation
 
 "Need a way to drag step into sub step". "Put the activation as default page" (Modules → Primary card (overview), its Card select).
