@@ -5,6 +5,12 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3407 · Phases: on the phase's last step every earlier step is done; a past step's sub-step in purple
+
+- "If I'm on the latest step, automatically the questionnaire should be completed, so there's no purple state here. Actually, the purple step should be forced on the completed. And then, on the past record, the 12 records collected should be selected purple as well": on a phase's last step (`EvPcSteps` `lastOfPh`), no hold applies: "No need to be completed to continue" is ignored there (`held` / `heldStep` return nothing, `forced` treats the step as before), so every step with sub-steps shows its last sub-step, Completed, on the card.
+- "But if I'm on the questionnaire to complete, the past record can be both: processing or completed. This is my choice": before the last step the option decides: ticked on Ready in 4h, Past records stays on it (Processing, "Not blocking"); not ticked, it is on 12 records collected (Completed).
+- Purple in Phases now marks the sub-step each past step sits on (`EvPcSteps.selStep`): the held one, else the step's last sub-step. "Not blocking" is written only on a real hold.
+
 ### v3406 · Primary card Style · XS (Card / Header); eyebrow spacing; step modal Save; Insights flow covers the screen from the builder; tab gap
 
 - "For the primary card type, above the type, just use a style ... only XS ... Card or Header ... Header is more like using the entire width of the screen ... Remove the title on the top and blend the image behind the top, the header group on the top, and have safe padding on the header group": Modules › Primary card › Primary card types has a Style · XS row above the type cards (Card / Header). Saved in the master `everlab:pcTyMaster` as `xs.sty` (`EvPcTy.sty()`), read on every page: `html.pcHdrXs` when Header.
