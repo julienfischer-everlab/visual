@@ -5,6 +5,29 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3361: each Activation step's states on the mini card, from its ... menu in Phases
+
+"Add an option ... more cta: Incomplete, Processing, Complete. Need to have a checkbox for each to select what will be displayed and available on this mini card."
+
+- **Data** (`EvPcSteps`, `everlab:pcSteps`):
+  - Each step keeps Incomplete, Processing and Complete by default. `d.sts { step: ['todo', 'proc', 'done'] }` holds only the ones changed.
+  - API: `sts(o, k)` and `setSts(o, k, list)`. A change fires the phases event.
+- **Phases editor** (Activation, Modules → Primary card → Collection builder):
+  - Each step row has a `...` button (`.moPhMore`, beside the eye).
+  - It opens a small panel, "On the mini card", with three rows from the Checkbox master (`EvCheck.group`): Incomplete (to do, or still to come), Processing (done by the member, being processed), Complete (done). A note says "None ticked: the step is off the mini card".
+  - The panel stays open while you tick, and closes on Escape or a click outside.
+  - A step that doesn't keep all three says which ones under its name ("Incomplete · Processing", or "Off the mini card").
+- **The mini card** (`HPC.bjRows`):
+  - A step past the current one shows Complete if it keeps it, otherwise Processing (its hand-written words, else "In progress").
+  - The current step shows its usual state when kept, otherwise the next kept one in the order Incomplete, Processing, Complete.
+  - A step still to come shows only when it keeps Incomplete.
+  - A step with none ticked has no row. A group follows the sub-step it is on.
+- Checked on dist (L):
+  - Defaults unchanged: Health profile ✓ Completed · First insights ready ✓ 3 insights on First insights ready.
+  - Health profile without Complete: "In progress" on First insights ready, and its row in Phases reads "Incomplete · Processing".
+  - First insights ready without Incomplete: no row while on Health profile. With none ticked: gone.
+  - Stored `{ prof: ['todo', 'proc'], ready: [] }`.
+
 ## v3360: each phase Linear or Non linear, a badge beside its name
 
 "Add option to force the flow to be Linear (meaning user need to complete in order). Add badge next to phase: linear, non linear".
