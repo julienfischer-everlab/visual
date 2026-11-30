@@ -5,6 +5,11 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3414 · Overview header module, Insights group: Footer On / Off with its four modules inside; no Style row
+
+- "Tweak that as a Inisght footer, ON OFF, IF on put the health / past / wearable / checin inside": the Insights group has a Footer row (On / Off), the Overview's own Tweak (Insights › Footer, `stInsFoot`: On = Activation, Off = Off). Health profile, Past results, Wearables and Check-in sit under it, indented (`data-dpin`), shown only while the Footer is On. Off hides the Unlock more insights tiles in the bento's Insights card.
+- "remove style tweak": the Insights group's Style (As the Overview / Version 1 / Version 2) row is gone from the module's controls; the empty state's style is still in Tweaks › Insights › Empty style.
+
 ### v3413 · Overview header module: each step keeps its own Insights and Schedule widgets
 
 - "each state need to be save as the setup below, inisght and schedule widget": in Modules › Overview header, the Insights and Schedule groups (On / Off, how many insights, Style, the Schedule's Variant) are saved for the step picked in the Step tree, per card (`everlab:ohStepW`, key `card|step`, e.g. `bj|prof`), as soon as one of them changes (`ohSW` in the module page's controls). Picking a step, or the persona's journey landing on one (after `ohPerm`), puts its saved setup back; a step never set keeps the module's setup as before.
