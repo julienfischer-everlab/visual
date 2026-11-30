@@ -5,6 +5,10 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3399 · A journey's step: no Step name or eyebrow in its Content
+
+- "In a journey, we don't need all of that": the step modal's Content on a Journey card (`EvPcContent.ui(..., { jny })`) has no Step name and no Step group name (eyebrow) rows; the step is named and its phase's name (the eyebrow) set in Phases. Card name, Title, Subtitle and the two CTAs stay. Other card types keep every row. Checked: Activation (Journey) Card name · Title · Subtitle · CTA #1 · CTA #2; MRI (Service) all of them.
+
 ### v3398 · The Doctor's plan card centred at every size
 
 - "CTA should always be centred. And the content always be centred as well ... outside the product": the Doctor's plan card (Recommendations, `.hpOvDr`) has its tag, title, line and See my plan CTA centred at every breakpoint and on every page (the Overview, Modules), not only in the Overview's centred mode (`html.hpOvCtrOn #dOver`). The product rows stay as they are. Rules with two IDs and `!important`, over the XS / S grid rule that starts every child at the left (`justify-self:start !important; margin-left:0 !important`). Measured: CTA 115 / 115 at XS, 199 / 199 at L; the line centred at both.
