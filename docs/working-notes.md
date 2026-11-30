@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3357: no Schedule, no Recent insights on the Primary card types page
+
+"Remove the Schedule and recent insights here": Modules → Primary card (overview) → Primary card types. Its live Overview copy (`#ov-live`, with the page's Format on the copy's `html[data-ov-fmt]`) no longer shows:
+- the Schedule (`.ovBk`, `.ovBkTabs`), whether it sits in the bento or as its own section;
+- Recent insights: the title row, the rail and its dots, the Insights empty-state widget, the one-card row, the "Some insights are being generated" footer, and the hero Insights card.
+
+The CSS rule is `html.evEmbed[data-ov-fmt] #dOver :is(...)`, so only that page's copy is affected. While the copy loads, the skeleton keeps its grey cell instead of drawing the real Schedule (`schSide` stops on the types page). The Builder page is unchanged: its copy keeps the Schedule and Recent insights.
+
+- Checked on dist (L): Vertical and Horizontal on the types page show the header, the bento (the card, with two placeholder cells in Vertical), Meet Concierge, Action plan and Plan ahead, with no Schedule and no Recent insights. The Builder page still has Recent insights and the Schedule.
+
 ## v3356: the journey's step cards in their own Tweaks group, Activation
 
 "put this in a tweak group called activation": the step cards (Health profile, Past records, Blood test, Questionnaire, Wearable, Schedule), their hint and the Blood test date move out of User journey into a new group, **Activation** (`#tkJnyActGrp`, the grid `#jnGridA`), right under it. User journey keeps the summary and the three Membership cards (`#jnGridJ`, `gridJ` now the membership alone, `gridA` the steps).
