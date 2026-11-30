@@ -5,6 +5,21 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3384: A Linear phase forces its statuses: Completed before the step shown, Not completed after it
+
+"IF linear Ahead step should be not completed and previous step should be completed! Not the case atm".
+
+- **The rule (`EvPcSteps.forced(o, k, cur, B)`, `eff(o, k, cur, B)`).** In a Linear phase, a step before the one shown is Completed and a step after it is Not completed, whatever its own Status (Phases, ···, Status). The step shown keeps its own. A Non linear phase keeps every step's own Status. `locked` stays, as `forced(...) === 'todo'`.
+- **Phases rows (Collection builder).** Under each step's name: the status in effect. In a Linear phase that means "Completed" before the step shown and "Not completed" after it. Before, a step ahead said nothing and a step before said its own Status.
+- **The step's ··· > Status.** A forced status is ticked and the other two are off, with a note: "Linear phase: a step before stays Completed" or "… a step ahead stays Not completed".
+- **The Activation mini card.** A row before the step shown, in a Linear phase, is ticked Completed even when its Status says Not completed or Processing. Rows ahead stay Next / Later.
+- **A service's Timeline to-do mini card.** Linear: Done before, Next / Later after, the step shown its own Status (else Now). Non linear: each step its own Status when set.
+- **Unlock more insights · Check-in.** Reads the status in effect.
+- Checked on dist, Activation on "Blood test booked" with wrong statuses set beforehand (Add other results Not completed, Book Processing, Lifestyle questionnaire Completed, Everything shared Completed):
+  - Phases rows: Completed, Completed, (shown), Not completed, Not completed, Not completed.
+  - Mini card: Add other results Done, Complete blood test To do (Attend), Lifestyle questionnaire Next, the rest Later.
+  - With Phase 2 set Non linear, `eff` gives the steps' own Statuses back (todo, proc, done, done).
+
 ## v3383: A card's Type sets its look; the Check-in tile; Unlock more insights badges at the right
 
 "A service need to follow the layout Service!", "same of other type!". "Change to checkin and link to checkin acivation state". "Put the Check on right side", "ANd same for Plus but use secondary bg vs orange", "Ans reduce gap by 2px between icon and label".
