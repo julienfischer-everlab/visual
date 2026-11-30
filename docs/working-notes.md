@@ -5,6 +5,28 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3388: Plug a service from the library into a step; its sub-steps are the service's steps
+
+"Need to be able to Plug a service here, from the lib of service. and all sub step will be part of the service steps" (a step with sub-steps, Blood test).
+
+- **Phases panel.** A step group's ··· (and a plain step's ···) gains **Plug a service**, listing the library's services with steps: Microbiome & Gut Health, Whole Body MRI & CT Chest, Advanced Blood Testing. The card itself is left out of the list.
+  - Picked on a group: its sub-steps are replaced by the service's steps, in the service's order, and the group takes the service's name.
+  - Picked on a plain step: that step's place becomes the service, with its steps as sub-steps.
+  - The group's row then reads "Service · N" in blue (a plug icon; the tooltip names the service), and the menu ticks the service plugged and adds **Unplug the service**.
+  - When the step shown was one of the replaced sub-steps, it moves to the service's first step.
+- **Live link (`EvPcSteps`).**
+  - Data: `d.svc { group: service }`. Each plugged sub-step is an added step with `ref: 'service:step'`, and its name is read from the service as it is now (renamed there, renamed here).
+  - `syncSvc(o, B)` keeps the group in step with the service: a step added there is added here, a step gone there goes here, the service's order is kept, and steps added here by hand stay after them. It runs when Phases draws, when a service's phases change, and at load.
+  - A plugged sub-step removed here stays out (`d.svcX`).
+  - `unplugSvc` keeps the steps as plain sub-steps, with their names as they were.
+  - API: `svcs`, `svcName`, `svcOf`, `grpOf`, `plugSvc`, `plugStep`, `unplugSvc`, `syncSvc`.
+  - The plugged steps take their card words from the step they were plugged into (its base).
+- Checked on dist (builder, Activation, fresh storage):
+  - Complete blood test ··· > Advanced Blood Testing: the group became "Advanced Blood Testing · Service · 6" (Visit a collection centre, At the lab, First results, Full results, All results in, Report ready).
+  - In the Advanced Blood Testing card, At the lab renamed "Sample at the lab" and "Debrief call" added: back on Activation, the group read Service · 7 with both changes.
+  - Unplug: the 7 steps stayed, as plain sub-steps.
+  - Lifestyle questionnaire ··· > Microbiome & Gut Health: "Microbiome & Gut Health · Service · 9" with the kit's nine steps in its place.
+
 ## v3387: A branch is a select between its phases, one phase shown below
 
 "Branch should just be a select between 2 phases. Branch #1 · Phase below / Brand #2 · Phase below".
