@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3365: Schedule tile = the Schedule group's On / Off; tile badges without their ring; sub-steps in the Step tree
+
+"This should be direclty linked to ON OFF from tweak group schedule" (the Schedule tile in Activation). "remove border on circle badge". "these 2 need to be a sub step" (Book a blood test, Blood test booked in the Overview header's Step list).
+
+- **One Schedule setting.** On Modules → Overview header, the Schedule group's header switch and the Activation grid's Schedule tile are the same thing: the persona's Schedule switch (`j.sch`). The switch calls `EvJourney.setSch` (new); a tile change redraws the module and `ohPerm` sets `DM.sch` from the persona. The Overview's Bento slot follows the persona's switch only (`apply()` no longer reads a saved `wd.sch`), and `sch` is out of the per-permutation saves (`WK`), since Schedule On / Off is already one of the permutation's values.
+- **Tile badges:** the check / ! / processing circle on the journey tiles has no dark ring any more (`.jnTSt` `border:0`; the rail's ring colour rule removed).
+- **Sub-steps in the Step tree.** `ohPcSteps` gives each step its group from `EvPcSteps.items` (as Phases groups them); the module's Step buttons carry it as `data-sg`; the panel's tree control (`EvDocPanel` tree) draws the group's name (Complete blood test) as a non-clickable row and its sub-steps indented under it, a line down from its dot. The group's name lights when one of its sub-steps is on.
+- Checked on dist: tile Off → switch Off, no Schedule cell; switch On → tile On, cell back; Overview slot 2 `none` / `sched` with the persona's switch; badge border 0px; tree: Phase 2 › Add other results, Complete blood test › Book a blood test, Blood test booked, then Lifestyle questionnaire…; picking Book a blood test sets the step and lights its group.
+
+
 ## v3364: Phases per persona (No member / $299 / Protocol)
 
 "The activation card should differ by Personna — No member / 299 / protocol. So set a system I can save each Phase group by personna." "The inisght widget and schedule are independant", "not tied to personna."
