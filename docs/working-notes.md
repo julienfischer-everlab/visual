@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3382: Unlock more insights: Wearables done with the persona's wearable; icon-only tiles, to-do at 75%; more room around its title
+
+"IF wearable connecgted , should be complete on the unlock more insight secto". "Style wise on thr inisghts section, remove the circle secondary filled. Just need icon;. and reduce opacity of non connected card by 25%". "Add 16px more padding top above", "and +8 margin bottom".
+
+- **Wearables follows the journey.** The Insights widget's footer (Unlock more insights) takes Wearables from the persona's journey (Activation -> Wearable Connected) whenever the journey is in play (the Overview, or lent to Modules -> Overview header), not from the Health data Tweak the journey had not set there; every footer drawn again when the journey changes (`__insSt`, evjourney).
+- **Tiles.** The icon alone (no filled circle behind it, 24 box, the +/✓ badge at its corner); a task still to do at 75% opacity.
+- **Spacing.** 30 above the title (was 14: +16), 8 more under it (title to tiles 18).
+- Checked on dist: Overview header, Wearable Not connected -> Connected: Wearables + -> ✓ at once, 50% -> 75%; padding top 30, title to tiles 18, icon background none, Check-in (to do) opacity .75, done ones 1.
+
 ## v3381: A CTA's redirect (Fake sheet / Next step); a Service card's steps as one list; Linear: a step ahead stays Not completed
 
 "FOoreach CTA I need to set a redieection: Fake Sheet (CTA #1 --> Go to next step on phase, CTA #2), Next step -> Go to next step". "IF Service there is ONLY one phase. So no need the phase level". "IF linear the step ahead have to be not completed".
