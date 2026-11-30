@@ -5,6 +5,21 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3359: Activation first in the Card list; the mini card always the phase's steps from Phases; sub-steps clearly indented
+
+- **Card list** ("put activation first on the list"): Modules → Primary card → Collection builder → Card lists Activation first, then the rest in their order (`cardUi`). The default pick and the Collection's own order are unchanged.
+- **Mini card = Phases** ("Mini card should ALWAYS reflect the step in phases", "Steps in phase should always reflect the UI mini card list of steps", "Complete blood test should be the Step and the sub step should be the status"):
+  - `HPC.bjRows` now draws every phase from its steps in Phases (`EvPcSteps.items`), not only phases with sub-steps.
+  - Each row is a step named as in Phases. A group is one row with its own name (Complete blood test), and the sub-step it is on (Book, Attend) is its status on the right. Steps before the current one are Done, the current one is on, steps after are Next then Later.
+  - The words come from the hand-written rows where a step has them (Completed, 3 insights, Upload, 2 added, 5 min, On their way, See it). A step that is itself a result (First insights ready, Deeper insights ready) is ticked while on it. Everything shared, once past, reads Done.
+  - A persona no longer swaps in its own checklist (Health profile, Blood test, Lifestyle questionnaire, Past records, Wearable, Other insights). The card and the Timeline to-do mini module show the persona's step in its phase's Phases steps. `rows1` (v3355) is removed.
+- **Indentation** ("Need to clearly see indentation"): a later `.moPhLi { margin: 0 }` had cancelled the sub-steps' indent, so only the elbow moved. `.moPhLi.moPhSubLi` now sits 32 in, with the elbow from under the group's name and a stronger line (1.5px, 34% white).
+- Checked on dist (L):
+  - Phase 2 on Book: Add other results ✓ 2 added · Complete blood test, Book · Lifestyle questionnaire, Next · Everything shared, Later · Deeper insights ready, Later. On Booked the blood test row reads Attend.
+  - The Overview with a persona on Book shows the same rows.
+  - Phase 1 on Health profile: Health profile (on) · First insights ready, Next.
+  - The Phases editor shows Book and Attend 32 in under Complete blood test.
+
 ## v3358: every Recent insights card's CTA is See insights
 
 "See insights" (on the Oura ring card, whose CTA read Provide consent): the insight cards (`.ovcard.ovExp`, the Overview's Recent insights rail, the mini cards, the Modules copies) all read **See insights**.
