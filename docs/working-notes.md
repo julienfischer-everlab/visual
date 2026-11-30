@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3403 · Insights: See more over the Max, Upcoming label, every insight opens the insights flow, Content format by source, Banner at full opacity; skeleton labels
+
+- "If the number of insights is higher than the max, we need to see more on the top right": when the list has more insights than the Max (`window.__insLim(bp)`, Tweaks Max · S M L / Max · XS), `html.insLimMore` shows See more at the top right of the Insights card (L, M, S) and "See all N" at XS. Set by the Overview's `put()` and by the module page's draw.
+- "Other label: upcoming": the Insights list editor's Label has Upcoming (blue dot `.moInsDot-up`, badge on the row).
+- "All insights need to redirect to the insights flow standalone page, and when I end this and flow, I should come back to the same place that I come from": every insight row, card and CTA (`.ovInsCard .ovInsCta`, `.ovInsSl`, `.ovIns1`, on the Overview, the bento and the module page) opens `window._ar` (the standalone insights flow). It stores the page it was opened from and its close puts that page back.
+- "Add a small text in the middle of the empty card ... primary card ... schedule": the module skeleton's empty cards carry small labels (`.moSkLbl`, 12px, white 6%, black 6% in Light): Primary card in the middle of the left card, Schedule bottom right.
+- "Content format ... mention the name of the service ... the number of insights, like 6 insights, you put as a CTA instead of See insights": Tweaks › Insights › Content format = Default / Source (`stInsCnt`, saved in the Insights master `cnt`). Source titles each row "Insights from <source>" (past records, questionnaire, pathology test, the visit's name) and its CTA is the count ("6 insights") as a pill (`.ovInsCtaN`), at every breakpoint. The list editor has Source and Insights fields per insight (`__insSrcOf`, `__insNOf`).
+- "The banner shouldn't have any opacity": the Picture Banner shows the photo at full opacity (no filter, no fade).
+
 ### v3402 · Centred stacked sheets; earlier steps' status free; a smooth step switch; branch header; Insights: activation at S · XS, Media size, Chevron, Max insights, Banner
 
 - "Just use overlapping sheets in the middle centre": the builder's step sheet and phase sheet are centred in the viewport (560 wide, hugging their content, up to the viewport less 64). Edit phase from the step sheet stacks the phase sheet over it (the step sheet pushed back: up 24, 94%, dimmed, `.moStkU`; the phase sheet `.moStkO`, z 9001, a lighter scrim). Escape / × / the scrim close the phase sheet first and bring the step sheet back.
