@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3375: Phases: drag a phase by its grip (the arrows gone)
+
+"nah, need somethign I can drag" (the up / down arrows at the phase header's left).
+
+- **A grip in the arrows' place.** Each phase header's left column (over both rows) is a grip now (`.moPhPg`, the step rows' grip icon, draggable), not the two arrows. Drag the phase by it: the phase under the pointer's half decides the place, a blue line in the gap shows where it lands, the dragged phase dims; dropped, it moves there (`EvPcSteps.movePhaseTo(o, id, to, B)`, `to` the index it lands before), "Phase X" its new place, its name its own (by id), as Move did. A drop where it was changes nothing.
+- **Keyboard.** The grip takes focus (a button, "Move phase N: drag it, or use the up and down arrow keys"); ArrowUp / ArrowDown move the phase one place (`movePhase`), the focus kept on its grip.
+- The arrows' markup, click handler and CSS are gone; steps' own drag (onto a row = sub-step) is untouched (its handlers wait for a step key, the phase's for a phase id).
+- Checked on dist: a real mouse drag of Phase 1's grip below Phase 3 gave Deeper insights / Get personalised plan / Get your first insights, numbered 1 2 3; ArrowUp on the last grip moved it up one, focus on its grip; dragging Phase 3 over the top of Phase 2: the blue line above Phase 2, Phase 3 dimmed; the grip drawn at the header's left over both rows.
+
 ## v3374: Insights: smaller labels; the list editor's rows a trash and a dot; Context; Visual Thumbnail / Full bg
 
 "Use smaller badge" (the Insights card's New / Processing). "Remove arrow up down. Add Trash to delete. Insted of badhe status use simple dot coloured" (Insights list editor rows). "Context not photo". "Visual type: Thumbnail (replace As card style), Full bg. That wont change on S M L as the Thumbnail will always be the one."
