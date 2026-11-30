@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3380: Phases: every phase can be deleted, the last one too
+
+"Should be able to delete all phases".
+
+- **The last phase deletable.** Its ··· keeps Delete phase with one phase left (was hidden, the delete refused under 2). Deleted, its steps go with it, as any phase's. With none left the Phases block shows only + Add phase; a phase added takes steps again (+ Add step, drag). Stored as no phases (`d.phNone`), so the card's built-in phases don't come back by themselves; a step back from elsewhere lands in a Phase 1. `EvPcSteps.delPhase` returns '' when none is left.
+- The card keeps its step shown while it has none (the builder's card still drawn).
+- Checked on dist: Activation, Prot. / Diag.: deleted phase 1, 2, then the last (each from its ···, the confirm "Its N steps are deleted too."): 0 phases, + Add phase alone, the card still drawn, no error; + Add phase: New phase, 0 steps; + Add step (a real click): 1 step.
+
 ## v3379: Phase name = the card's eyebrow as you type; delete a phase with its steps; Insights processing On / Off (an outlined Alert); module pages keep their insights; type cards; group row; wide thumbnail at the right
 
 "This phase title should be the eybrow on the UI .!" "Deleting a phase should delete everything inside the pahse , steps etc". "Rename that Inisghts processing. X inisghts are currently generated. we will let you know etc... ALert outlined type. JUst ON OFF. No select, only the processing state". "WHy the card are not displayed ? the insights items ?", "I told you to HIDe only on the primary card module", "not here". "why no left padding. Also 8 gap between phase card". "Add nicely visualisation with 3 cards". "Keep the step style as another step. And the action to reorder and right action". "Always plCE AT THE RIGHT SIDE < keep card padding + 16px extra margin right on the visual".
