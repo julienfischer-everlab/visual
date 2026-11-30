@@ -5,6 +5,11 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3413 · Overview header module: each step keeps its own Insights and Schedule widgets
+
+- "each state need to be save as the setup below, inisght and schedule widget": in Modules › Overview header, the Insights and Schedule groups (On / Off, how many insights, Style, the Schedule's Variant) are saved for the step picked in the Step tree, per card (`everlab:ohStepW`, key `card|step`, e.g. `bj|prof`), as soon as one of them changes (`ohSW` in the module page's controls). Picking a step, or the persona's journey landing on one (after `ohPerm`), puts its saved setup back; a step never set keeps the module's setup as before.
+- Checked: step "Health profile" set to 2 insights + Schedule "Call happening now", step "First insights ready" to 4 insights + Schedule "Empty"; going back and forth brings each back. "None yet" stays disabled where the journey already has insights (Past records completed), as before.
+
 ### v3412 · Blood test steps: one wording for the card and the service page; Media size 80; New insight's CTA Primary; Journey XS gap −4
 
 - "make sure the Title group match with the title group on the service step from the service detail": the Advanced Blood Testing steps now have one copy of their words. `window.EvPcPath` (the primary card's steps) holds the service page's heading and line for each step (Visit a collection centre: "Get your blood test at a collection centre" / "Walk in to any Sonic Healthcare centre, no booking needed. Fast for 8 to 12 hours before, water only."; At the lab, First results, Full results the same way; All results in and Report ready the service pages' done words: "All your results are in" / "See your results below, and read your debrief.", "Your report is ready" / "Dr Steven Lu has reviewed…"). The service page reads them back: `SVC.path.act` is built from `EvPcPath`, and the path / abrep done states read `EvPcPath` 'all' / 'rep'. Checked in the builder: each Blood test step's card shows exactly those words. Saved builder content for a step still wins.
