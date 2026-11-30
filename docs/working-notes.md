@@ -5,6 +5,39 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3385: Phase branches; Always completed steps; the mini card on a step made from another; footer checks plain green
+
+"Need a way to branch out between 2 phases. Need to manage this bramches. e.g. Blood needed (too old) · Phase 2 - Get deeper insights / Blood not needed (up to date) · Phase 2 - Recommendation". "On the overview header I need to select the branch here". "items ahead of the selected one should be non completed". "Add on dropdown option: Non selectable. Always Completed". "Check , just icon green". "Reduce by 2px gap between icon and label".
+
+- **Branches (`EvPcSteps`).** Phases side by side at one place in the journey, one taken.
+  - Data: `d.br { phase id: { g, lab } }` and `d.brOn { group: phase id }`, per persona set.
+  - API: `addBranch(o, id, B)` (a new empty phase after the group's last), `setBrLab`, `pickBr`, `unbranch`, `brOf`, `brLab`, `brSig`.
+  - The way through: `route(o, B, cur)` takes, from each group, the branch that holds the step shown, else the one picked, else the first. `path(o, B, cur)` lists the steps along it.
+  - Numbers: `nums(o, B)` gives a group's phases one number, so both read "Phase 2". `phaseOf` returns that number and the branch's condition (`br`).
+  - A group left with one phase is a plain phase again; deleting or unbranching cleans up.
+  - The Linear rule (`forced`) and the CTAs' next step (`__pcGo`, `appNext`) follow the way taken, so a branch not taken is never "ahead".
+- **Phases panel.**
+  - A phase's ··· gains **Add a branch**, plus **Remove from the branches** on a branch.
+  - A branch carries a row above its header: a branch icon, "If", its condition (placeholder "Branch A: its condition") and **Taken** / **Take**.
+  - A branch not taken is dimmed (full opacity on hover).
+  - Take moves the step shown to the branch's first step when the shown step sat in the other branch. Clicking a step inside a branch takes that branch.
+- **Overview header · Step tree.** A branch's steps sit under their own heading, "Phase 2 · Blood needed (too old)" and "Phase 2 · Blood not needed (up to date)". Picking a step there takes its branch.
+- **Always completed (a step's ···, "Non selectable · Always completed").**
+  - `fix` / `setFix`, kept in `d.fix`. Such a step is always Completed: its Status, the Linear rule, the Activation mini card row, a service's Timeline to-do.
+  - Its Phases row says "Always completed" and can't be clicked. Its Status options are off, with the note "Always completed".
+  - In the Overview header Step tree it is shown dimmed and disabled, and never the step the header opens on.
+  - The CTAs' next step skips it. Ticking it on the step shown moves on to the next step that can be shown.
+- **The Activation mini card on a step made from another.** The Timeline to-do mini card was handed the step its copy was made from ("12 records collected", made from First insights ready, read as being on First insights ready, so that row was ticked). It now gets the step itself. `bjRows` places rows by the step and takes the hand-written words from the step it was made from; the "Phase N" label comes from `phaseOf`.
+- **Unlock more insights tiles.** Done: the check alone in green, 16 (no filled disc). Icon-to-label gap 6 (was 8).
+- Checked on dist (builder, Activation, fresh storage):
+  - A step made from "ready" placed in Phase 1: rows Health profile Completed, the step itself, First insights ready Next.
+  - Phase 2 ··· > Add a branch: Phase 1, Phase 2 "Deeper insights" [If Branch A · Taken], Phase 2 "New branch" [If Branch B · Take, dimmed], Phase 3. nums p1 1, p2 2, p4 2, p3 3.
+  - Conditions set to "Blood needed (too old)" / "Blood not needed (up to date)". A step added to branch B ("Recommendation") made it the taken one, and Take on A brought A back.
+  - route p1, p2, p3 (or p1, p4, p3); `forced` on a step of the branch not taken: none.
+  - Health profile set to Always completed: row "Always completed", not clickable, Status off; the shown step moved on; mini card row ticked.
+  - Overview header tree: Phase 1 | Phase 2 · Blood needed (too old) | Phase 2 · Blood not needed (up to date) | Phase 3, Health profile disabled.
+  - Footer: done badge transparent, its check green (76, 195, 138); gaps 6.
+
 ## v3384: A Linear phase forces its statuses: Completed before the step shown, Not completed after it
 
 "IF linear Ahead step should be not completed and previous step should be completed! Not the case atm".
