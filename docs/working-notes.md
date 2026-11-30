@@ -5,6 +5,24 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3360: each phase Linear or Non linear, a badge beside its name
+
+"Add option to force the flow to be Linear (meaning user need to complete in order). Add badge next to phase: linear, non linear".
+
+- **Data** (`EvPcSteps`, `everlab:pcSteps`):
+  - Each phase is **Linear** by default (its steps done in order). `d.nlin { phase id: 1 }` holds the Non linear ones.
+  - API: `lin(o, id)` and `setLin(o, id, on)`. A change fires the phases event, so the card redraws.
+- **Phases editor** (Modules → Primary card → Collection builder → Phases):
+  - A badge sits beside each phase's name: Linear (tint, accent) or Non linear (outline, neutral), built with the Badge master (`EvCtl.badge`, `.moPhLin`).
+  - A click switches it, and it is keyboard reachable with `aria-pressed`.
+  - In the panel it is compact (18 tall). The phase's Delete takes room on hover only, so the name keeps its space.
+- **The mini card** (`HPC.bjRows`):
+  - A Linear phase shows the steps still to come as Next, then Later (locked).
+  - A Non linear phase shows them open (To do), since they can be done in any order. Done and the current step are unchanged.
+- Checked on dist (L):
+  - All three phases read Linear by default.
+  - Phase 2 clicked: Non linear, stored `{ p2: 1 }`. On Book its rows read Add other results ✓ 2 added · Complete blood test, Book · Lifestyle questionnaire, To do · Everything shared, To do · Deeper insights ready, To do. In Linear they read Next / Later.
+
 ## v3359: Activation first in the Card list; the mini card always the phase's steps from Phases; sub-steps clearly indented
 
 - **Card list** ("put activation first on the list"): Modules → Primary card → Collection builder → Card lists Activation first, then the rest in their order (`cardUi`). The default pick and the Collection's own order are unchanged.
