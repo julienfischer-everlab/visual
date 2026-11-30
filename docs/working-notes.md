@@ -5,6 +5,10 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3409 · Insights: Tile icon On / Off
+
+- "On the insights card, add a tick so I can remove the icon on and off": Tweaks › Insights › Tile icon (`stInsTileIc`, On by default), saved in the Insights master (`everlab:insMaster` `tic`) and on Modules › Insights (`.moInsTic`, `data-itic`). Off sets `html.insTicOff`: the Unlock more insights tiles (`.ovInsCtxI`, the Overview's card, the bento's and the phone's activation card) lose their line icon and start their name 16 in.
+
 ### v3408 · Steps are Mandatory or Optional
 
 - "Manage a way that each step can be mandatory or optional. If it's mandatory, when I go to the next step, the previous step should always be completed. If it's optional, when I go to the next step, the previous step can be just empty": a step's ··· › Step has Mandatory · completed once passed (the default) and Optional · can stay empty once passed. A sub-step's menu sets its step's (the step with sub-steps). Saved as `d.opt { step or step-with-sub-steps: 1 }` in `everlab:pcSteps` (`EvPcSteps.optOf(o, k)`, `setOpt(o, k, on)`).
