@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3404 · Linear phases: a step ahead can be Completed; a step keeps the sub-step you left it on (purple)
+
+- "Why can this, the questionnaire, not be completed?": in a Linear phase a step after the one shown is Not completed by default, but its own Status now wins: its ··· > Status offers Processing and Completed (was locked), with the note "Linear phase: Not completed until you pick another status". The mini card follows: a step ahead set Processing or Completed shows it (spinner / tick), the others stay Next / Later. `EvPcSteps.forced()` returns '' for a step ahead with its own status; `bjRows` and `EvMini.todo` read it.
+- "Even if it's linear, I should go to the next step even if the previous step is processing ... be on the complete, like to complete, and still have an active state on the past record one ... maybe purple": a step with sub-steps can be held on one of them while a later step is shown.
+  - `EvPcSteps.pin(o, g)`, `setPin(o, g, k, quiet)`, `held(o, g, cur, B)` (the held sub-step when the step shown is after the group), `pinSig(o)`; saved as `d.pin { group: sub-step }` in `everlab:pcSteps`.
+  - Automatic: leaving a sub-step that is Not completed or Processing (its own Status) for a step outside its group holds the group on it; leaving one with no status (or Completed) releases it, so the step completes as before.
+  - By hand: a sub-step's ··· > "Hold the step on this sub-step" / "Release: the step moves on".
+  - The card's row for the group shows the held sub-step's word and status (Past records · Ready in 4h, spinner) instead of the last sub-step Completed; the sub-steps after it stay Not completed.
+  - Phases: the held sub-step's row is purple (`.moPhHeld`, ring #a56eff) and says "Held".
+
 ### v3403 · Insights: See more over the Max, Upcoming label, every insight opens the insights flow, Content format by source, Banner at full opacity; skeleton labels
 
 - "If the number of insights is higher than the max, we need to see more on the top right": when the list has more insights than the Max (`window.__insLim(bp)`, Tweaks Max · S M L / Max · XS), `html.insLimMore` shows See more at the top right of the Insights card (L, M, S) and "See all N" at XS. Set by the Overview's `put()` and by the module page's draw.
