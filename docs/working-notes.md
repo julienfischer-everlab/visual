@@ -5,6 +5,12 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3392: List format in Modules → Insights, the Inline card right at XS
+
+"Format fixed ? Card stacked inisght XS ?": the module page builds its own panel rows, so List format was missing there.
+- Modules → Insights panel: List format (Carousel / Inline) and Card size (S / M / L, shown with Inline), under Card style. They set the Overview's own Tweaks (stInsFmt, stInsFmtSz), so Save setup keeps them per amount, as the other rows.
+- XS (the phone's Mini cards format, insMini): its rules pinned the badge at the card's top right and hid the sub line. Inline now overrides them: the badge sits in its column before the chevron, the sub shows. The sub's parts wrap instead of being cut, separated by a middle dot (the bar separator hidden).
+
 ## v3391: Insights batch (grid kept at 100%, one list for every amount, List format, Accent generating card, tiles)
 
 - "If everything is Green on activation still show the grid": the Insights card's "Unlock more insights" 2 x 2 (`window.__insCtx`) no longer returns empty when every task is done; it stays, at 100%, each tile ticked.
