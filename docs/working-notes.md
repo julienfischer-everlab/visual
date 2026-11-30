@@ -5,6 +5,22 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3362: the Insights widget's four modules On / Off in the Insights group; the header module's Insights the module's amount control
+
+- **Four modules On / Off** ("I need these 4x module INSIDE insight tweak group. ON OFF"): Health profile, Past results, Wearables, Check-in.
+  - Each is an On / Off row in the Overview's Tweaks → Insights (`stInsMdHp`, `stInsMdPast`, `stInsMdData`, `stInsMdCi`, after Footer).
+  - The same four sit in Modules → Overview header → Insights, as the panel's Toggle master; they set the Overview's own Tweaks, so every page follows.
+  - The widget draws only the modules On (`window.__insMdOn`, `__insCtx`): the empty state's rows (Version 1) or tiles (Version 2) and the "Unlock more insights" footer alike, its % over the ones On. With none On, there is no footer.
+  - A switch repaints every Insights widget (`everlab:insPaint`, each card's footer, the module demo). The live Overview copy gets the Tweaks as usual.
+- **Insights amount** ("I need the same variant as the module", "just this one"):
+  - In Modules → Overview header → Insights, the Variant list (with its group headings, Feedback states, …) is replaced by the Insights module's own control: **Insights · None yet / 1 / 2 / 3 / 4 / 5+** (`insN`).
+  - None yet draws the module's empty state, with the four modules as set. 1 to 5+ draw its With insights state of that amount, in the Hero format the Bento gives it on the desk.
+  - Per-permutation setups keep `insN` in place of the old variant. On the Overview a saved one sets Insights' Empty state and Amount.
+- Checked on dist (L), Modules → Overview header:
+  - The Insights group reads Insights (None yet … 5+), Style, Health profile, Past results, Wearables, Check-in.
+  - None yet shows the four modules. Wearables Off: Health profile, Past results, Check-in, and the Overview Tweak reads off.
+  - Insights 2: two insights drawn.
+
 ## v3361: each Activation step's states on the mini card, from its ... menu in Phases
 
 "Add an option ... more cta: Incomplete, Processing, Complete. Need to have a checkbox for each to select what will be displayed and available on this mini card."
