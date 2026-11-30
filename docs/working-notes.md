@@ -5,6 +5,21 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3395 · Branch as its own card between phases; Passive steps; Inline list sizes and padding; XS Journey mini margins
+
+- **Branch between phases** ("Branch should be between the phases, not inside a phase. You have the branch 1 and 2, and then below you have phase. You can add phase if you want"; "This should be a really separated card between the two phases"). A branch now holds one phase or more: `d.br[phaseId].b` is its branch key (an older branch, one phase, keeps its own id as key). EvPcSteps: `bkOf`, `brKeys`, `brPh`, `brTaken`, `addBrPhase`, `placePhase`; `brPick`, `brLab`, `route`, `nums`, `setBrLab`, `pickBr`, `unbranch(o, id, B, whole)` work per branch. `brNorm` (run by `setPh` and `dupPhase`) keeps a group's phases together and each branch's phases together. Numbering: each branch counts on from the phase before the group (Branch #1: Phase 2, Phase 3; Branch #2: Phase 2), the phase after it after the longest.
+  - Phases block: one Branch card per group (Branch label, + Add a branch, ···; Branch #1 / #2 tabs full width; the shown branch's condition), then that branch's phases on a rail and "Add phase to Branch #N". A tab shows its branch even when empty (to fill it). ··· : Add a branch, Add a phase to this branch, Remove this branch (its phases kept, after the group), Delete this branch. A plain phase's ··· keeps Add a branch; a branch phase's has Move out of the branch.
+  - Dragging a phase onto a branch's rail joins that branch; dropping it outside leaves it (before the group, never inside it). Checked with real drags both ways.
+  - Fix: the block draws again when a tab or + is clicked while the condition field has focus (it was skipped; Safari keeps focus in a field on a button click).
+  - The Overview header's Step list: one tab per branch.
+- **No Phases title** ("Remove this title here and subtitle"): the Phases block (and a Service card's Steps list) has no title or line over it.
+- **Passive** ("When the steps are grey like this, add a badge on the right side, passive"): a step that can't be selected shows a Passive badge (EvCtl.badge, outline, neutral, xs) on its right in the Step list. "Never active" is now called Passive (its menu item and the row's line).
+  - Seed, once per persona set of the Activation card (`d.psv`): every sub-step named Completed is passive ("The completed step should also be a passive step here ... the same as 12 records collected"); Health profile becomes a group of To complete and a passive Completed ("Heart profile should also have a sub-step: completed and passive").
+- **Inline list visual size** ("I need three sizes. 32, 48, 56"): Visual size is 32 / 48 / 56 (Tweaks and Modules → Insights; default 48; an older save's +16 / +24 reads 56). One variable, `--insInlVs`; corners a quarter of it. Measured 32, 48, 56.
+- **Inline list padding** ("There is a problem here with the padding"): each row's ground bled to the card's sides but sat 16 under its top. Now half the card's padding from every edge (`--liO` / `--liPx` at half `--kP`, the card's padding-block the same), its words at the card's padding, its corners the card's radius less that inset. Measured 8 / 8 / 8 / 8 at XS.
+- **H3 title to subtitle** ("Take the token"): measured 2 px, the Title group master's H3 gap (space/5xs). No change.
+- **Journey mini card at XS** ("Reduce mini card margin top and bottom by 16px on the XS breakpoint"): 16 / 24 at XS (was 32 / 40); S keeps 32 / 40, the desk 16 / 40.
+
 ### v3394 · Journey mini card +16 above and below; a persona's added step keeps its Content words
 
 - "In general, add a 16px margin top and bottom on the mini card when it's a journey": PcMedia `miniPut` toggles `pcmJny` on a card whose type is Journey (its phase's forced type first, `tyOf(o, card.dataset.pcSt)`). Its `.hpActB.evMiniW` gets 16 more over and under it than any other card's: 16 / 40 on the desk (was 0 / 24), 32 / 40 at XS·S (was 16 / 24). Measured on the Activation card at both.
