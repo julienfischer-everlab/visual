@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3369: Drag a step into a sub-step; the Collection builder opens on Activation
+
+"Need a way to drag step into sub step". "Put the activation as default page" (Modules → Primary card (overview), its Card select).
+
+- **Drag onto a step = its sub-step.** In the Phases editor, while dragging a step over another row, past the row's grip (44 px in from its left edge) the drop becomes "as a sub-step": the row is outlined and an indented blue line shows under it. Dropping puts the dragged step after that step (or after the last sub-step of its group) and into its group; a plain step gets a group of its own, named after it, the two as its sub-steps (`EvPcSteps.nest`, built on `move` + `indent`). Dropping on a group's name row adds it at the end of that group.
+- **Drop between rows keeps groups tidy.** A step dropped between two sub-steps of one group joins it; a sub-step dropped away from its group becomes a step again (`EvPcSteps.regroup`). Groups left with no step lose their name (`gClean`).
+- **Activation first.** The builder's Card list starts with Activation and the builder always opens on it (a saved Card pick is not restored for this module; picking another card works as before).
+- Checked on dist (a saved Onboarding consult pick in storage): opens on Activation; Deeper insights dropped onto Everything shared → [Everything shared: shared, deep]; Lifestyle questionnaire dropped onto Book → [Complete blood test: book, booked, life]; dragged back out at the left edge onto Everything shared → a step again, the group back to book, booked.
+
+
 ## v3368: Intro / outro in Light mode; User journey summary collapsed; no duplicate Insights / Schedule in the builder
 
 "Allow Light moda on intro outro". "Not collapsed by default. THe card with props" (the User journey summary card). "What is that ! REMOVE" (a second Insights and Schedule under the primary card, Modules → Primary card (overview)).
