@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3389: a phase can force another Card type
+
+"Should be able tro force a phase by another Card type". A phase's ··· menu in the Collection builder now has a Card type section: As the card (its own type, named), Service, Journey, Recommendations. While the step shown is in that phase, the card takes that type's look (PcMedia.mode): Service = thumbnail, Journey = mini timeline, Recommendations = full photo. A phase with a forced type shows the type as a small outline badge in its header.
+
+- Stored per persona set in EvPcSteps: `d.pty { phase id: 'svc' | 'jny' | 'plan' }`, read with `phTy(o, id)`, set with `setPhTy(o, id, t)` ('' clears), and `tyAt(o, step, B)` gives the forced type of the step's phase.
+- PcMedia's `tyOf(o, st)` asks `tyAt` first, then the card's own type (EvPcTy). The builder's Type segment shows the step's effective type.
+- `brSig` includes `d.pty`, so the Phases panel redraws when it changes.
+- Not done: a phase forced to Recommendations on a card that has no product list (any card but the Doctor's plan ones) shows the full photo without the products.
+
 ## v3388: Plug a service from the library into a step; its sub-steps are the service's steps
 
 "Need to be able to Plug a service here, from the lib of service. and all sub step will be part of the service steps" (a step with sub-steps, Blood test).
