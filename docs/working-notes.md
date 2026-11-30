@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3391: Insights batch (grid kept at 100%, one list for every amount, List format, Accent generating card, tiles)
+
+- "If everything is Green on activation still show the grid": the Insights card's "Unlock more insights" 2 x 2 (`window.__insCtx`) no longer returns empty when every task is done; it stays, at 100%, each tile ticked.
+- "Keep the same object on different quantity. e.g. the 1 setup should be the first one in the 2 setup": EvInsM (everlab:insMaster) no longer saves or restores an Insights list per amount (`byN[n].list`); the one list (everlab:insListMaster, EvInsList) serves every amount, an amount the first N of it (New first, as before). Once per browser (`everlab:insListOne`), the amounts' old lists are merged into it: amount 1's item first, amount 2 adds its next, and on, then the rest.
+- "Create a tweak List format": Tweaks → Insights, List format (Carousel / Inline) and, for Inline, Card size (S / M / L), saved with the amount's setup (`fmt`, `fsz`). Inline: the Recent insights `.ovcar` gets the Card master's classes (`evCard evCard-secondary-surface evCard-sm|md|lg`, `ovInlL`), each insight the List item interactive master's (`evLi evLi-muted evLi-sm|md`, out of evCardI): visual left (40 / 48 / 56), title and sub, its badge if any, a chevron; no dots or arrows. `window.__insFmt()` re-applies after a list redraw or a later build. CSS overrides the Overview's own `#dOver ... :not(#_n)` card rules with three-ID selectors.
+- "Insights are being generated" + "Use the Accent card": EvInsFb's title is "Insights are being generated" (1 insight is / N insights are being generated), drawn in the Card master's Sentiment - Accent (`EvCard.html({ look: 'sentiment-accent' })`), the Alert's words inside without their own line.
+- Activation tiles: "Icon bigger by 4px" (22, was 18); "CTA plus use the smaller format CTA size": the + is the Button master's 2xs (20, its icon 12).
+
 ## v3390: branch tabs in the Step list, Activation inside Insights, a step's Recommendation card
 
 - "Show the brand as a Segemnted tab": in Modules → Overview header, Primary card → Step, a branch's phases are a Segmented tab (EvSeg, sm) under the phase's header ("Phase 2"), each tab named by its condition (or Branch #N). Only the taken branch's steps are listed (`ohRoute`: EvPcSteps.route with the step shown). A tab press takes its branch (pickBr) and shows its first selectable step; a branch with no step yet still switches. The page's tab buttons carry `data-brt` (phase id) and `data-mdv` (that step); EvDocPanel's tree draws them with EvSeg, and the aria-pressed syncs skip them (`:not([data-brt])`).
