@@ -5,6 +5,11 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3394 · Journey mini card +16 above and below; a persona's added step keeps its Content words
+
+- "In general, add a 16px margin top and bottom on the mini card when it's a journey": PcMedia `miniPut` toggles `pcmJny` on a card whose type is Journey (its phase's forced type first, `tyOf(o, card.dataset.pcSt)`). Its `.hpActB.evMiniW` gets 16 more over and under it than any other card's: 16 / 40 on the desk (was 0 / 24), 32 / 40 at XS·S (was 16 / 24). Measured on the Activation card at both.
+- "The title doesn't reflect the card on the left side. It should be synchronised directly with the text": EvPcContent's `stOf` looked for added steps in `EvPcSteps.all()['bj']`, but the Activation card's steps are kept per persona (`dk`: `bj~none`, `bj~p299`). A Not member or $299 persona's own added step was not found, so its card kept the words of the step it was made from ("Unlock your first insights · Start") whatever the Title, Subtitle and CTA fields said. It now asks `EvPcSteps.base(b, k)`, which reads the persona's set. Reproduced before the fix (fields "Your first insight is here. / xxx / See results", card unchanged) and checked after (card follows every field).
+
 ## v3393: Inline rows on the Title group H3, Visual size tweak, bigger tile +, Never active steps
 
 - Inline Recent insights rows: their words are the Title group master (`EvTitle.html({ level: 'h3' })`), the sub its support line (`evTgBot`), at every breakpoint ("make sure in this list item, for every breakpoint, this is the title group H3. With the subtitle part of the title group"); `.ovInlTgW` is built with every card, hidden in the carousel. 16 between the picture and the words ("Increase the size of the gap between the image and the title group"), 8 between the badge and the chevron ("8px gap, not a 12px gap"). A Full bg insight's small picture shown (its `visibility:hidden` overridden), so no row is left without one.
