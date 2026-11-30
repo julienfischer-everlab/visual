@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3390: branch tabs in the Step list, Activation inside Insights, a step's Recommendation card
+
+- "Show the brand as a Segemnted tab": in Modules → Overview header, Primary card → Step, a branch's phases are a Segmented tab (EvSeg, sm) under the phase's header ("Phase 2"), each tab named by its condition (or Branch #N). Only the taken branch's steps are listed (`ohRoute`: EvPcSteps.route with the step shown). A tab press takes its branch (pickBr) and shows its first selectable step; a branch with no step yet still switches. The page's tab buttons carry `data-brt` (phase id) and `data-mdv` (that step); EvDocPanel's tree draws them with EvSeg, and the aria-pressed syncs skip them (`:not([data-brt])`).
+- "Put this into Inisghts tweak group": on the Overview header page, the lent Activation group goes inside the Insights group, under its header (`tkInIns`, no card of its own). The Overview's own Tweaks keep it where it was.
+- "remove this" (Schedule, Blood test): the Activation tiles are Health profile, Past records, Check-in, Wearable, in two columns. The Blood test date row is hidden with the Blood test tile. The persona's blood and Schedule values are kept: the branch tab picks the blood case, the Schedule group's switch the widget.
+- "Need the card rexcommendation here": a step of a phase whose Card type is Recommendations has a "Recommendation card" section in its ··· (None, then every Recommendations card in the collection: Plan · Protocol, Plan · Diagnostics). EvPcSteps `d.rec { step: card }`, `recOf(o, step, B)` (only while the phase is Recommendations), `setRec(o, step, card)`. While that step is shown, the Activation card (`HPC.bjFill`) draws that Doctor's plan card with its products (`HPC.dr`), its picture the step's. PcMedia's redraw check skips it (`data-rec`).
+- Not done: other journey cards (services, consult, check-in) don't draw a plugged Recommendation card; only Activation-based cards do.
+
 ## v3389: a phase can force another Card type
 
 "Should be able tro force a phase by another Card type". A phase's ··· menu in the Collection builder now has a Card type section: As the card (its own type, named), Service, Journey, Recommendations. While the step shown is in that phase, the card takes that type's look (PcMedia.mode): Service = thumbnail, Journey = mini timeline, Recommendations = full photo. A phase with a forced type shows the type as a small outline badge in its header.
