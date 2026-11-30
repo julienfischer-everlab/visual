@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3367: Phases editor: three personas, Not member / $299 / Prot. / Diag.
+
+"Need 3 Personna here. Not member / $299 / Prot. / Diag." (the Phases editor's Persona switch, which listed the top bar's personas by name in v3366).
+
+- **Back to three sets, by membership.** EvPcSteps keys the Activation card's phases and steps on the membership of the persona in use, as in v3364: `bj~none` (Not member), `bj~p299` ($299), the base `bj` (Prot. / Diag., membership and diag). Not member and $299 start as a copy of Prot. / Diag., their own once seen. The per-persona-id sets of v3366 (`bj@<id>`) are gone, with `copyP` / `dropP` and their calls in `EvJourney.dup` / `del`.
+- **The switch:** Persona: Not member · $299 · Prot. / Diag. (`EvPcSteps.VARS`), the one in use pressed. Picking another sets the membership of the persona in use (`EvJourney.setMem`: none, p299, membership), so the Overview header's Membership row follows; picking the one already in use changes nothing (a Diag. persona stays Diag.). The line under it: "<name>'s own phases and steps. Each persona has its own; Insights and Schedule are shared."
+- The editor still redraws when the set changes from elsewhere (the Membership row, the top bar), now comparing `EvPcSteps.variant()`.
+- Checked on dist: Not member set phase 2 Non linear with no mini-card states at First insights ready (rows: Health profile); Prot. / Diag. still Linear, its rows Health profile, First insights ready; $299 its own; stored `bj~none`.
+
+
 ## v3366: Phases and steps per persona; Membership right above the Primary card
 
 "Each personna shoukld be able to Set a set of phase and steps". "Put this above the Primary card" (the Membership row: None / $299 / Diag or Prot).
