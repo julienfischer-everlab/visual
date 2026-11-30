@@ -5,6 +5,13 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3411 · Modules › Insights: no Style row; Collection builder: a Variant for the Insights and Schedule modules
+
+- "remove that" (Modules › Insights, Style · Version 1 / Version 2): the row is gone from the module page's controls. The empty state's style stays in Tweaks › Insights › Empty style.
+- "Need to have the variant on Insights and schedule module": the builder's Modules group has a Variant under each On / Off (indented, shown while the module is On), saved with them in `everlab:moBldW` (`insV`, `schV`).
+  - Insights: As the Overview, None yet, 1 to 5+ insights. Set through the live copy's own Tweaks (`stInsData`, `stInsAmt`); As the Overview puts its own values back (`w.__lvIns0`). None yet shows the empty state in the card (the four tasks, "1 insight is being generated").
+  - Schedule: As the Overview, then the Schedule module's States (Empty, One booking, Today, Video call, Call happening now) and Row variations, the same list as the Overview header module's. The state is drawn in the copy's own Schedule card by the Schedule renderer (`_bkCard.html` / `.car`), drawn again if the copy redraws the card (a MutationObserver on its `.dvTop`); As the Overview gives the card back its bookings (`_bkPlace`).
+
 ### v3410 · Recent insights mini cards: Body 300 titles in a fixed 3 lines, Banner aligned, rail to the right edge; past records photo; "Insights from your …"; no badge beside a count; bento heights
 
 - "Where is the content variant here?" / "When the title is Insights from your past records and then the CTA is 6 insights": Tweaks › Insights › Content format = Source (also Modules › Insights). The title now reads "Insights from your <source>" (`srcT`, a leading "your" in the source dropped). An insight with no count written gets its source's own (`__insNOf`: past records 6, blood panel 24, watch 5, Dexa 8, questionnaire 4; syncing none, so See insights).
