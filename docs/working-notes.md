@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3374: Insights: smaller labels; the list editor's rows a trash and a dot; Context; Visual Thumbnail / Full bg
+
+"Use smaller badge" (the Insights card's New / Processing). "Remove arrow up down. Add Trash to delete. Insted of badhe status use simple dot coloured" (Insights list editor rows). "Context not photo". "Visual type: Thumbnail (replace As card style), Full bg. That wont change on S M L as the Thumbnail will always be the one."
+
+- **Smaller label.** An insight's label (`EvInsList.tag`, the Badge master: New solid positive, Processing tint neutral) is size 2xs now (20 high, 12 type), was xs (24); every place that shows it follows (the Insights card's rows, beside the chevron, the inline sub line).
+- **The editor's rows.** Modules -> Insights (and wherever `EvInsList.ui` sits): a row is its grip (drag to reorder, as before), its name, a coloured dot for its label (`.moInsDot`: New green, the positive token; Processing amber; None no dot; named for screen readers and on hover), and a trash at its right that deletes the insight (`data-il="del"`, the handler that was already there). The up / down arrows are gone. Reset brings the default list back.
+- **Context.** The row's Photo select is named Context (its picks unchanged: For its picture, Doctor and member at the scans, ...).
+- **Visual: Thumbnail / Full bg.** The row's Visual select is Thumbnail (was "As Card style") or Full bg. Thumbnail is the insight's render, the same at every breakpoint, whatever the Insights card style (`.ovVisImg` on every card not Full bg, so `html.insCdImg` no longer turns them into pictures); Full bg its photo as before (`.ovVisBg`). A saved Image reads as Thumbnail.
+- Checked on dist: Modules -> Insights at 3 insights: rows past records (green dot), Advanced blood panel (green dot), Apple Watch (no dot), each only a trash; Text / Subtext / Label / Picture / Visual / Context; deleting the second left past records, Apple Watch, Oura (amber dot) and stored rec, watch, sync, doc, quiz; Reset back to six; the card's New labels 20 px; Visual Thumbnail* / Full bg; all cards Thumbnail with the render shown, still with the full-image card style forced on; the first set to Full bg: photo, render hidden, stored vis bg.
+
 ## v3373: Phase move arrows; skeleton Insights / Schedule in the Collection builder; the Modules dropdown nests the header's three; the Journey type's Eyebrow
 
 "Add left Action to be able to move up down. Not inside nore action on right side." "For primary card Collection builder Just use Skeletong card For inisght and schedule. And just ON OFF control. Rememver that these card are ONLY display on the right col of the header next to the primary card on the left col. No need all variant control here!" "Overview header * Primary card * Insights * Schedule, use this structure in the dropdown." "On the journey layout Add a tweak, At a master type level. Eyebrow: Above title / Above minicard (new)."
