@@ -5,6 +5,17 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3366: Phases and steps per persona; Membership right above the Primary card
+
+"Each personna shoukld be able to Set a set of phase and steps". "Put this above the Primary card" (the Membership row: None / $299 / Diag or Prot).
+
+- **A set per persona.** EvPcSteps now keeps the Activation card's phases and steps for each persona of the top bar's Persona list (`'bj@' + persona id`), not per membership. A persona's set starts as a copy of its membership's set (the v3364 sets `bj~none` / `bj~p299`, else Protocol, the base `bj`) the first time it is used, then it is its own. With no persona, the base. `dk(o)` picks it; everything that reads the phases (the card, its mini card, the Step tree, the editor) follows.
+- **Duplicate / delete.** Duplicating a persona copies its set (`EvPcSteps.copyP`, called from `EvJourney.dup`); deleting one removes it (`dropP`, from `EvJourney.del`).
+- **Phases editor:** the Persona switch lists the personas by name (wrapping when there are many), the one in use pressed; picking one puts it in use (`EvJourney.select`, so the top bar follows). The line under it: "<name>'s own phases and steps (Membership …). Each persona has its own; Insights and Schedule are shared." The editor redraws when the persona changes from anywhere (top bar pick, add, duplicate, delete): an `evjourney` listener comparing the persona id.
+- **Overview header panel:** Activation first, then the User journey group with the Membership row, then Primary card (`lend` puts G3 before G1), so the Membership sits right above the Primary card.
+- Checked on dist: panel order Activation > User journey (Membership row) > Primary card; Persona 2 added, phase 2 set Non linear; Persona 1 still Linear; duplicate of Persona 2 Non linear; deleting the copy removes its key.
+
+
 ## v3365: Schedule tile = the Schedule group's On / Off; tile badges without their ring; sub-steps in the Step tree
 
 "This should be direclty linked to ON OFF from tweak group schedule" (the Schedule tile in Activation). "remove border on circle badge". "these 2 need to be a sub step" (Book a blood test, Blood test booked in the Overview header's Step list).
