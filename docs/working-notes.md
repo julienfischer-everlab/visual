@@ -5,6 +5,10 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3398 · The Doctor's plan card centred at every size
+
+- "CTA should always be centred. And the content always be centred as well ... outside the product": the Doctor's plan card (Recommendations, `.hpOvDr`) has its tag, title, line and See my plan CTA centred at every breakpoint and on every page (the Overview, Modules), not only in the Overview's centred mode (`html.hpOvCtrOn #dOver`). The product rows stay as they are. Rules with two IDs and `!important`, over the XS / S grid rule that starts every child at the left (`justify-self:start !important; margin-left:0 !important`). Measured: CTA 115 / 115 at XS, 199 / 199 at L; the line centred at both.
+
 ### v3397 · The step's card in a modal (Edit), a pencil on each step
 
 - "Better to put all of this in a modal. Just overlap the screen with a modal, and I can control everything ... Under the More, you can just have an Edit and then open a modal"; "The documentation sheet doesn't need to follow the sheet that we usually use on the UI"; "You can have the edit icon directly here on hover instead of the chevron".
