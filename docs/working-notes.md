@@ -5,6 +5,25 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3402 · Centred stacked sheets; earlier steps' status free; a smooth step switch; branch header; Insights: activation at S · XS, Media size, Chevron, Max insights, Banner
+
+- "Just use overlapping sheets in the middle centre": the builder's step sheet and phase sheet are centred in the viewport (560 wide, hugging their content, up to the viewport less 64). Edit phase from the step sheet stacks the phase sheet over it (the step sheet pushed back: up 24, 94%, dimmed, `.moStkU`; the phase sheet `.moStkO`, z 9001, a lighter scrim). Escape / × / the scrim close the phase sheet first and bring the step sheet back.
+- "Why is the first step always completed? It shouldn't. We should have the choice": in a Linear phase a step before the one shown is Completed by default, but its ··· > Status now offers Not completed and Processing ("Linear phase: Completed until you pick another status"). `EvPcSteps.forced` returns '' for such a step when its own status is todo / proc; the card's rows (`HPC` and `PcMedia.actList`) follow it. Steps ahead in a Linear phase stay Not completed; Always completed and before the phase start stay locked.
+- "There is a lag when I switch the step, and then the layout is broken for 1 second": three causes, three fixes.
+  - The card's Card classes (`evCard evCard-secondary-transparent evCard-xl`) came from a 0.4 s polling pass, a second late on a busy page: a MutationObserver now applies them the moment a card is inserted (before it is painted).
+  - Each switch redrew ten hidden copies of the card (`.moRadPr`, the steps measured for one card height): demo() now swaps only the visible card, keeps the hidden copies (they now hold every step, the one shown too, so the set doesn't change with the step) and redraws them once idle, only if they changed.
+  - The button adopter scanned the whole page on every DOM change: it now looks only at what was added (the 1.2 s full sweep stays). The live Overview copy syncs after the card is painted.
+  - Checked: the new step's card has its classes and its mini card on its first frame, ~110 ms after the click (headless).
+- "a padding next to the phase name on the branch": a phase's card type badge (`.moPhTy`, Recommendations) had no grid area and widened the grip's column; it now sits on its own line under the name.
+- "Even if this is all activated, I still need to see that on the insights block":
+  - v3401's rules hiding the old Overview's insights were copied by the module mirror (moCss copies `#dOver` rules onto `.moOv`) and hid the bento's own Insights at S and XS. They now use `[id="dOver"]`, which the mirror skips.
+  - At S and XS (the carousel) the activation ("Unlock more insights", the four tiles, 100% when all done) now shows under the insights in its own card (`.ohInsCtxCard`), as the desk card's footer does. Footer Off hides it.
+- Insights Tweaks (Overview Tweaks › Insights and Modules › Insights, saved with the Insights setup `everlab:insMaster`):
+  - "I need three variations for the size of the media: 48, 56, 64": Media size (`stInsMedSz`, html.insMs48 / 56 / 64), the stacked rows' media (illustration or icon disc). 56 is the default; the Icon disc now follows it too.
+  - "Try a tweak when there's no chevron at all": Chevron On / Off (`stInsChev`, html.insNoChev), the rows' chevron and its column gone.
+  - "limit the number of insights on SML and on XS": Max · S M L and Max · XS (`stInsLimD`, `stInsLimX`: 1 to 4, All). `window.__insLim(bp)` caps `__insAmtN` (the Overview), the Insights module's draw and the bento.
+- "Add a variation here: banner": an insight's Visual (Insights list editor) is Thumbnail, Full bg or Banner. Banner (`.ovVisBn`): the photo at the top of the card, 4 from its edges, radius 16, 24 above the date and title (14 margin + the card's own 10 gap).
+
 ### v3401 · The Overview's hero is the Overview header module; the bento's row gap equals its column gap
 
 - "Make the grid padding the same between the cards in the bento here. Use the colon gap as a reference": the Overview header's bento (`.ohB`) uses one gap, `var(--bnGap, 20px)`, for rows and columns. Checked: L 20 / 20, M 20 / 20, S one column, rows 20, on the module page and on the Overview.
