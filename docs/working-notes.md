@@ -5,6 +5,17 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3387: A branch is a select between its phases, one phase shown below
+
+"Branch should just be a select between 2 phases. Branch #1 · Phase below / Brand #2 · Phase below".
+
+- **Phases panel.** A branch group is now drawn once, at its place. On top: "Branch" and a select between its branches, **Branch #1** and **Branch #2** (the condition in the tooltip). Under it, the picked branch's condition (placeholder "Branch #N: its condition, e.g. Blood needed (too old)"), then that branch's phase below. A branch not picked is no longer drawn (was: every branch shown, the others dimmed, each with its own "If … Take" row).
+- Picking a branch in the select takes it, the same as Take did (the step shown moves to its first step when it sat in the other branch). Default names are "Branch #1", "Branch #2" (was Branch A / B), also in the Overview header tree when no condition is written.
+- Checked on dist (builder, Activation, fresh storage):
+  - Phase 2 ··· > Add a branch: one Phase 2 with the select (Branch #1 picked) and its 6 rows; Phase 1 and Phase 3 unchanged.
+  - Branch #2: the "New branch" phase (empty) below; its condition set to "Blood not needed (up to date)".
+  - Branch #1 again: "Deeper insights" with its 6 rows and its condition "Blood needed (too old)".
+
 ## v3386: Phase start; Completed steps never the step shown; Recommendations cards list products; Insights rows a plain chevron
 
 "For each phase I need to set a home step (dropdown option set as Phase start) that will be the first current active step of the phase. ALL phase prior this will be forced completed state. and not selectable to become active". "A completed step Can't be selectable as current step". "the recommended should follow the Reco type. Each otem in the list are not step then but products". "Not cta just chevron icon, the link is on the list interactive anyway".
