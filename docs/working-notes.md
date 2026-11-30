@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3376: A step's Status sets its mini card circle; the Collection builder's widgets empty cards where they sit
+
+"Revert the optiion to change the stauts that will affect the circle on the left: Not completed (circle outlined), Processing (loop loading), Completed (Check green)". "REMOVE THE 2 widget below primary card". "Put nothin is the Widget skeleton. Its confusing to add context here is the Primary card CONTEXT module".
+
+- **Status per step.** Phases, a step's ···: a Status heading with Not completed / Processing / Completed (the set one ticked; picking it again goes back to automatic). Stored per step and per membership set (`EvPcSteps.st(o, k)` / `setSt(o, k, v)`, `d.sst`), copied with a duplicated phase, said under the step's name in the row ("Processing"). The Activation mini card follows it (`bjRows`): the step's row, while the card is on it and once past it, shows the outlined circle (to do), the loop (processing) or the green check (done), keeping the step's own words when they say the same (else its sub-step's name for a group, "In progress", "Done"); rows still to come stay Next / Later. Unset, the rows work out their state as before.
+- **Widgets: empty cards in place.** In the Collection builder's live Overview the Insights and Schedule were real (the copy's own cells came back when the copy showed them again) and our column of two skeletons fell under the primary card. Now nothing is put in: the copy's own Insights and Schedule cards stay where the Overview lays them (the right column) with nothing inside (`html.lvBlankW` on the copy: their contents hidden, not clickable); their On / Off is the copy's own bento picks, as set by the two switches. The inserted column (`.moLvSkC`) is gone.
+- Checked on dist: Health profile's ···: Hide from the Overview / Status / Not completed / Processing / Completed / Rename / Remove; Completed: the green check and "Completed", "Completed" under its name; Processing: the loop, "In progress"; Not completed: the outlined circle; Processing ticked when set, picked again back to automatic; the live copy redrew once per pick. Builder, both On: card at the left, the Insights card (462x525) and the Schedule card (462x257) empty at the right, nothing of ours in the bento; with the copy's cells forced visible again, the same; Insights Off: the Schedule card alone, empty.
+
 ## v3375: Phases: drag a phase by its grip (the arrows gone)
 
 "nah, need somethign I can drag" (the up / down arrows at the phase header's left).
