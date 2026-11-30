@@ -5,6 +5,13 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3397 · The step's card in a modal (Edit), a pencil on each step
+
+- "Better to put all of this in a modal. Just overlap the screen with a modal, and I can control everything ... Under the More, you can just have an Edit and then open a modal"; "The documentation sheet doesn't need to follow the sheet that we usually use on the UI"; "You can have the edit icon directly here on hover instead of the chevron".
+  - The step's card controls (Visual and Content, the Insights widget, the Schedule widget, Behaviour) live in a builder modal of their own (`.moStepM`, in `document.body`), anchored right over the screen, the card still seen behind a light scrim and following each change. Header: the step's name, the card · phase · its place ("Activation · Phase 1 · 2 of 9"), ← / → to the previous and next step (a branch phase's step takes its branch), × (Escape and the scrim close it too). Its body is a static `.dpRail` (as the Collection drawer's Edit) so the blocks keep the panel's styles.
+  - Opened by: the pencil on a step row (on hover; the step shown too; not on a passive step), Edit at the top of the step's ···, or a step clicked twice. No more open step under the row in Phases, no chevron.
+  - v3396's open step: `expPut` now moves the blocks into the modal's body (`el._exp`); `insUi`, `schUi`, `bhvUi` and the style box find them there; Phases waits while a field in the modal has focus. Checked: one set of blocks, none left in the panel; typing keeps focus and the card's title follows; ← / → move the step; Escape closes; ··· → Edit and two clicks open it.
+
 ### v3396 · The step shown, open in Phases; the picture per phase; the journey's header with previous / next
 
 - **The open step** ("Manage all of the title, subtitle, CTA, and all of the card information inside the step. You can just collapse the step here, and I can manage everything from there"): the step shown in Phases holds its card's blocks under its row (`.moPhExp`): Visual and Content (card name, step name, eyebrow, title, subtitle, CTA #1 / #2 and their redirects), the Insights widget, the Schedule widget, Behaviour. A chevron on the row folds them (kept while you move between steps). Another step clicked, the blocks follow it.
