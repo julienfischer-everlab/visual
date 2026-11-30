@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3358: every Recent insights card's CTA is See insights
+
+"See insights" (on the Oura ring card, whose CTA read Provide consent): the insight cards (`.ovcard.ovExp`, the Overview's Recent insights rail, the mini cards, the Modules copies) all read **See insights**.
+- The Oura entry in `EvInsList`'s defaults has no `cta` any more.
+- The card is drawn with "See insights" whatever an older saved list (`everlab:insListMaster`, which copied the default's `cta`) still holds.
+- The Insights list editor never set a CTA, so nothing else changes.
+- Checked on dist (L), with a saved list that still had `cta: 'Provide consent'`: the past records card and the Oura card both read See insights, on the desk and on the phone copy.
+
 ## v3357: no Schedule, no Recent insights on the Primary card types page
 
 "Remove the Schedule and recent insights here": Modules → Primary card (overview) → Primary card types. Its live Overview copy (`#ov-live`, with the page's Format on the copy's `html[data-ov-fmt]`) no longer shows:

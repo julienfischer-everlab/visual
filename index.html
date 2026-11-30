@@ -57514,7 +57514,7 @@ hairline({
       { ill: 'rec',   t: 'New insights from your <b>past records</b>.', by: 'Dr Edward Lim', d: '8 Apr 2026' },   /* first, always: the first insights come from the past records ("The first insight should always be from the past records"); the one the Insights card shows alone (Amount 1) */
       { ill: 'tube',  t: 'New insights from your <b>Advanced blood panel</b>.', by: 'Dr Edward Lim', d: '10 Apr 2026' },   /* second: the deeper insights, the Advanced blood panel's ("the second insight is more for the advanced blood panel") */
       { ill: 'watch', t: 'New insights from your <b>Apple Watch</b>.', by: 'Apple Watch', d: '9 Apr 2026' },
-      { ill: 'sync',  t: 'We are syncing with your <b>Oura ring</b> for insights.', cta: 'Provide consent', by: 'Oura ring', d: 'Syncing', date: '9 Apr 2026' },   /* first: the one asking for an action ("put this one first in the list") */
+      { ill: 'sync',  t: 'We are syncing with your <b>Oura ring</b> for insights.', by: 'Oura ring', d: 'Syncing', date: '9 Apr 2026' },   /* first: the one asking for an action ("put this one first in the list") */
       { ill: 'doc',   t: 'New insights from your <b>Dexa report</b>.', by: 'Dr Edward Lim', d: '14 Apr 2026' },   // the render is signed Dr Edward L.; the questionnaire's Dr Steven L.
       { ill: 'quiz',  t: 'New insights from your <b>Health questionnaire</b>.', by: 'Dr Steven Lu', d: '12 Apr 2026' }
     ];
@@ -57608,7 +57608,7 @@ hairline({
         '<h4>' + c.t + '</h4>' +
         (c.subH != null ? (c.subH ? '<div class="ocBy"><span>' + c.subH + '</span></div>' : '') : c.by ? '<div class="ocBy"><span>' + c.by + '</span><i aria-hidden="true"></i><span>' + c.d + '</span></div>' : '') +   /* its Subtext as written (Insights list), else who and when */
         '<div class="ovIllWrap"><img class="ovIllImg" src="' + ILL_IMG[c.ill] + '" alt="" width="400" height="400" draggable="false"></div>' +
-        '<div class="ovbtn' + (c.dim ? ' dim' : '') + '">' + (c.cta || 'See insights') + '</div>';
+        '<div class="ovbtn' + (c.dim ? ' dim' : '') + '">See insights</div>';   /* every insight card's CTA See insights ("See insights"; the Oura one was Provide consent, kept in older saved lists) */
       return el; };   /* its label (New, Processing, none) the Badge master's, in the Explore chip's place */
     CARDS.forEach(c => car.appendChild(mk(c)));
     // The row is a carousel like the others in this project ("same behaviour
@@ -57694,7 +57694,7 @@ hairline({
     car.addEventListener('click', e => {
       if (dragged){ dragged = false; e.preventDefault(); e.stopPropagation(); return; }
       // the dismiss takes its card out of the row
-      const x = e.target.closest('.ovExp .ocx'); if (!x){ const cd = e.target.closest('.ovcard.ovExp'); if (cd && car.contains(cd) && window._ar && window._ar.open) window._ar.open(); return; }   /* a card pressed (its See insights, Provide consent): the insights flow over the page, a simulation ("On click for Oura ring, just simulate an insights flow") */
+      const x = e.target.closest('.ovExp .ocx'); if (!x){ const cd = e.target.closest('.ovcard.ovExp'); if (cd && car.contains(cd) && window._ar && window._ar.open) window._ar.open(); return; }   /* a card pressed (its See insights): the insights flow over the page, a simulation ("On click for Oura ring, just simulate an insights flow") */
       const card = x.closest('.ovcard');
       card.style.transition = 'opacity .2s ease, transform .2s ease'; card.style.opacity = '0'; card.style.transform = 'scale(.96)';
       setTimeout(() => { card.remove(); drawDots(); sync(); }, 220);
