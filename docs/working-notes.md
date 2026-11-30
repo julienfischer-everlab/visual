@@ -5,6 +5,31 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3386: Phase start; Completed steps never the step shown; Recommendations cards list products; Insights rows a plain chevron
+
+"For each phase I need to set a home step (dropdown option set as Phase start) that will be the first current active step of the phase. ALL phase prior this will be forced completed state. and not selectable to become active". "A completed step Can't be selectable as current step". "the recommended should follow the Reco type. Each otem in the list are not step then but products". "Not cta just chevron icon, the link is on the list interactive anyway".
+
+- **Phase start (`EvPcSteps.home(o, id)` / `setHome`, kept in `d.home`).** A step's ··· has **Set as phase start** (ticked when it is). The steps before it in its phase are Completed whatever their Status (`preHome`) and can't be shown. Its row reads "Phase start". When the step shown falls before it, the start becomes the step shown. Moving into the phase (the CTAs' next step) lands on its start.
+- **What can be the step shown (`selectable(o, k, B)`).** Not when Always completed (`fix`), before its phase's start, or set Completed. `always(o, k, B)` = Always completed or before the start; `st` and `forced` read it as done.
+  - Phases rows that can't be shown can't be clicked; a shown step that can't be shown moves to the next one that can.
+  - The step shown's own ··· > Status has Completed off, with the note "The step shown can't be Completed".
+  - The Overview header Step tree greys those steps out; the CTAs' next step (`path`, `appNext`) skips them.
+  - The Activation mini card and a service's Timeline to-do tick them.
+- **Recommendations cards: Products, not steps (`window.EvPcProd`, `everlab:pcProducts`).**
+  - Products per card: `get`, `set`, `add`, `rename`, `remove`, `move`, `reset`. The Doctor's plans are keyed prot / diag, their inclusions by default; any other card by its base, none by default.
+  - The Doctor's plan card (`HPC.dr`) draws its list from it: three rows, then "+ N more".
+  - In the Collection builder, a card typed Recommendations shows **Products** in place of Phases. Each product is a row with a grip (drag to reorder), its name (edited in place; Enter or leaving the field saves) and Remove, plus **Add product**.
+  - Other cards typed Recommendations keep the full photo and get the editor, but don't draw a list yet.
+- **Insights stacked rows.** The row's chevron is the icon alone: 24, no fill at rest or on hover (was a 36 disc, filled on hover). The whole row is the link.
+- Checked on dist (builder, fresh storage):
+  - Phase 2's start on Book: Add other results reads Completed and can't be clicked; Book reads "Phase start"; the next step from First insights ready is Book, then Attend.
+  - Lifestyle questionnaire set Completed: clicking it moved the step shown on to Everything shared.
+  - The shown step's menu: Completed off, with its note.
+  - Overview header tree: Add other results and Lifestyle questionnaire disabled.
+  - Doctor's plan · Diagnostic: Products listed its four inclusions. Rename, add ("Cardiology review", "+ 2 more") and remove all followed in the builder card and the live Overview copy. A real drag moved Prescriptions to the top of Protocol's list, and the card followed.
+  - Activation keeps its Phases.
+  - Overview header, 2 insights stacked: chevrons 24x24, transparent at rest and on hover.
+
 ## v3385: Phase branches; Always completed steps; the mini card on a step made from another; footer checks plain green
 
 "Need a way to branch out between 2 phases. Need to manage this bramches. e.g. Blood needed (too old) · Phase 2 - Get deeper insights / Blood not needed (up to date) · Phase 2 - Recommendation". "On the overview header I need to select the branch here". "items ahead of the selected one should be non completed". "Add on dropdown option: Non selectable. Always Completed". "Check , just icon green". "Reduce by 2px gap between icon and label".
