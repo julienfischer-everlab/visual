@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3372: Phases: the current phase in light blue, its active step stronger
+
+"Highlight ligh blue bg the current pahse and inside the current step active".
+
+- The phase that holds the step on screen (the builder's step pick) is drawn with the Card master's **Sentiment · Accent** look (`evCard-sentiment-accent`, light blue) instead of Tertiary · Surface, tagged `moPhCur`; the others stay Tertiary. It follows the pick: picking a step in another phase moves the highlight (the editor redraws on the step change).
+- Inside it, the active step is stronger: a 34% blue fill and a 1.5 px #5aa2ff ring (the usual active row elsewhere keeps its lighter tint).
+- Checked on dist: Phase 1 current on opening (Health profile); picking Book moves the blue to Phase 2 with Book outlined.
+
+
 ## v3371: Phases: each phase a Tertiary card, its actions under ···, move and duplicate
 
 "same here under ..." (the phase header's pencil and bin). "Add an option to duplicate a Phase: In this persona / In another personna, Select". "Need to be able to Moveo rder of Phase, auto change the # Phase # but keep the pahse name". "remove gfirst indendation line", "remove all line indentation", "indentation always visible by this" (the sub-steps' bends). "Each phase in a tertiary card". "Phase header in 2 rows: Phase X / $name Action".
