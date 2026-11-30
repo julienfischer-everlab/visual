@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3368: Intro / outro in Light mode; User journey summary collapsed; no duplicate Insights / Schedule in the builder
+
+"Allow Light moda on intro outro". "Not collapsed by default. THe card with props" (the User journey summary card). "What is that ! REMOVE" (a second Insights and Schedule under the primary card, Modules → Primary card (overview)).
+
+- **Intro / outro follow the colour mode.** The Async report kept its welcome and What to expect (the Intro / outro template's A · Gradient fade and Outro) dark in either mode (`if (WTH) root.classList.toggle('arDark', … || welcome || step === DBF || (end && DF))`, from "Why depend on the mode?"). It now follows the theme it is given (`o.theme === 'dark'`), so Light shows them on the light ground with the picture faded as the light rule has it (`.arSheet:not(.arDark).arDbfFadeOn .arDbfTop { opacity: .32 }`). B · Bottom sheet already followed the mode. Checked on Page templates → Intro / outro in Light: A and Outro white, black ink, black Primary action; Dark unchanged. The hard edge under the picture on Outro is there in Dark too (the template's header group settings), not from this.
+- **User journey summary collapsed by default.** The summary card (Persona, Membership, Stage, Next action, …, Preview) is now a header row, "Summary · <persona> · <membership> · <stage>" with a chevron (an amber dot when there is a Preview flag); a click opens the rows under it. Once opened it stays open in this browser (`everlab:jnSumOpen`). The container is a labelled group now, not a live region (it holds a button).
+- **No duplicate widgets in the builder's live Overview.** `lvSync` hid only the first cell beside the primary card in the copy (`sc`) before putting the builder's Insights + Schedule column in; when the copy's Bento laid its own Insights and Schedule out as separate cells, the second stayed visible under the card. Now every visible cell beside the card is hidden (`rest`), the copy's own Schedule too when it sits outside the bento, and the reset un-hides across `#dOver`. Checked on dist: L and M, Activation at Health profile / Past records / Book: the copy's bento is the card and the builder's column only; with two extra cells of the copy's own forced in, both are hidden.
+
+
 ## v3367: Phases editor: three personas, Not member / $299 / Prot. / Diag.
 
 "Need 3 Personna here. Not member / $299 / Prot. / Diag." (the Phases editor's Persona switch, which listed the top bar's personas by name in v3366).
