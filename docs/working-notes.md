@@ -5,6 +5,19 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3401 · The Overview's hero is the Overview header module; the bento's row gap equals its column gap
+
+- "Make the grid padding the same between the cards in the bento here. Use the colon gap as a reference": the Overview header's bento (`.ohB`) uses one gap, `var(--bnGap, 20px)`, for rows and columns. Checked: L 20 / 20, M 20 / 20, S one column, rows 20, on the module page and on the Overview.
+- "On the overview, reflect the hero section by the overview header in the module": when a persona drives the Overview (`EvJourney.drives()`), the Overview's hero is the module's bento, drawn by the module's own `ohDraw` (Documentation is the master), not the legacy cards.
+  - `ovOhB(force)` puts `#dOver > .ovOhBW` right after `.dvTop` and draws `ohDraw(ohDM(persona))` in it. It redraws on `evjourney`, `evjnwidgets`, resize, the viewport / colour mode change, and every 1.5 s when its signature (picks, breakpoint, persona, Light) changed.
+  - `ohDM(a)`: the module's picks for persona `a`. The first option of each row, then the module's own save (`everlab:moDemo:moh`), then the persona's Schedule; a saved permutation (Journeys › Widgets) wins; otherwise the step shown is the persona's hero step and the Insights count the persona's (5 at most). `ohPerm` gives the module page the same Insights count.
+  - `html.ovOhB` hides the legacy hero (`.dvTop`'s cards, `.ovCcCard`, the XS `.ovBk` Schedule); `html.ovOhBIns` hides the legacy Insights section while Insights is in the bento. The drawn Insights data is copied to `stInsData` / `stInsAmt` so the page's insights classes match.
+  - `ohIso()` (once, after `moCss()` mirrors the `#dOver` rules onto `.moOv`) rewrites every top-level `#dOver` rule to skip `.ovOhBW` (`:where(:not(.ovOhBW *))`), so the bento renders as on the module page, height for height (L: 638 / 369 / 249 / 196; XS: 524 / 277 / 270).
+  - The bento's card CTA runs the legacy card's handler, now named `window._hpCardAct(e, c)` (same toast / flow).
+  - The legacy bento placer (`EvBento.place`'s `els()`) and the section order (`applyD`) skip `.ovOhBW` and keep it after `top` (they used to grab its cards and loop: the page hung).
+  - `window.__ovOhBOff = 1` turns it off (debugging); `__ovOhB`, `__ohDM`, `__ohDraw` are exported.
+  - The builder's live preview (`evEmbed`) isn't persona-driven, so it keeps the legacy hero.
+
 ### v3400 · The step shown can be Completed; a phase's Visual and picture in its own sheet; no widget or Behaviour rows
 
 - "Why can this step not be completed? It should be completed here": the step the card shows can now be set Completed from its ··· > Status (the "The step shown can't be Completed" note is gone). It stays the step shown, its row in Phases isn't greyed, and its row on the card gets the green tick (a group's "Completed" sub-step: the group's row ticked, "Completed"). `EvPcSteps.showable(o, k, B)` (not Always completed, not before the phase start, not Passive) is what keeps a step shown; `selectable` is unchanged, so another step set Completed still can't be picked ("A completed step Can't be selectable as current step"). The Overview header's Step select doesn't disable the step it shows. Checked: Activation, Health profile > Completed shown and set Completed: the card's Health profile row done / Completed, still shown.
