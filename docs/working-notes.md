@@ -5,6 +5,18 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3381: A CTA's redirect (Fake sheet / Next step); a Service card's steps as one list; Linear: a step ahead stays Not completed
+
+"FOoreach CTA I need to set a redieection: Fake Sheet (CTA #1 --> Go to next step on phase, CTA #2), Next step -> Go to next step". "IF Service there is ONLY one phase. So no need the phase level". "IF linear the step ahead have to be not completed".
+
+- **On click, per CTA.** Collection builder -> Content: under CTA #1 and under CTA #2 (when shown), "On click": Default (the card's own action) / Fake sheet / Next step, kept per step (`EvPcContent` `go` / `go2`, saved as you pick, as the rest of Content).
+  - **Next step**: the card goes to the step after the one shown, in the Phases' order (a step hidden from the Overview skipped); the last one: a "The last step" toast.
+  - **Fake sheet**: the Sheet master opens (its title the CTA's words, "A stand-in for the screen still to design.", skeleton lines and blocks), its Continue the next step (the sheet closed), its Close closes.
+  - Where: the builder's card (phone and tablet frames) and its live Overview copy (the sheet over the copy; the copy stays unclickable but for the sheet), the builder's step moving on (`window.__pcGo`, its step `__pcGoSt`); the Overview's card (Activation, Microbiome, MRI, Advanced Blood Testing), its step in Tweaks. Runs before the card's own handlers (capture), never in an embedded copy on its own.
+- **Service: no phase level.** A card typed Service (Primary card types) shows "Steps": its steps as one list (groups and sub-steps kept), no phase header, no Linear badge, no + Add phase; + Add step under it.
+- **Linear: steps ahead Not completed.** In a Linear phase a step after the one shown has Processing and Completed off in its ··· Status ("Linear phase: a step ahead stays Not completed"), a status set before not said on its row while it is ahead (`EvPcSteps.locked(o, k, cur, B)`); the mini card's rows ahead stay Next / Later as before.
+- Checked on dist: Activation, CTA #1 Next step: Start -> First insights ready; Fake sheet on "Get your results": the sheet over the live copy, Continue -> Go deeper (more); the Overview's Activation at "Upload results" set to Next step: on to "Book a new blood test", no upload sheet; MRI (Service): "Steps", one list of 16, no Add phase; Health profile shown: Status of the 2nd step Not completed only, the note under it; the shown step's Status free.
+
 ## v3380: Phases: every phase can be deleted, the last one too
 
 "Should be able to delete all phases".
