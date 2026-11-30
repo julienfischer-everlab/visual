@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3408 · Steps are Mandatory or Optional
+
+- "Manage a way that each step can be mandatory or optional. If it's mandatory, when I go to the next step, the previous step should always be completed. If it's optional, when I go to the next step, the previous step can be just empty": a step's ··· › Step has Mandatory · completed once passed (the default) and Optional · can stay empty once passed. A sub-step's menu sets its step's (the step with sub-steps). Saved as `d.opt { step or step-with-sub-steps: 1 }` in `everlab:pcSteps` (`EvPcSteps.optOf(o, k)`, `setOpt(o, k, on)`).
+  - Mandatory, once passed (a Linear phase): Completed, whatever its own status or a sub-step it was kept on. Its Status options are locked there ("Mandatory: completed once passed (make it Optional to pick)").
+  - Optional, once passed: its own status (Processing, Completed, Drop-off, Not completed); nothing set, empty: the outlined circle, no word, "Not completed" in Phases. A step with sub-steps shows the sub-step it stays on ("Stays on this sub-step once passed", the pin, purple, "Stays here"), else the last sub-step with a status of its own (purple too), else empty.
+  - Phases tells it: "Optional" in a step's line, "· Optional" by a step's sub-step count.
+- This replaces "No need to be completed to continue" (v3405) and the last-step rule (v3407): a hold only counts on an Optional step, and a step before the shown one keeps a status of its own only when it is Optional. Old holds stay saved and come back if the step is made Optional.
+- `forced()` (passed step): `optOf` ? own status or `'todo'` : `'done'`; `held()` needs an Optional step; `selStep` (purple): Mandatory, the last sub-step; Optional, the held one, else the last with its own status. `bjRows` and `EvMini.todo` follow.
+
 ### v3407 · Phases: on the phase's last step every earlier step is done; a past step's sub-step in purple
 
 - "If I'm on the latest step, automatically the questionnaire should be completed, so there's no purple state here. Actually, the purple step should be forced on the completed. And then, on the past record, the 12 records collected should be selected purple as well": on a phase's last step (`EvPcSteps` `lastOfPh`), no hold applies: "No need to be completed to continue" is ignored there (`held` / `heldStep` return nothing, `forced` treats the step as before), so every step with sub-steps shows its last sub-step, Completed, on the card.
