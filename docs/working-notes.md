@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3356: the journey's step cards in their own Tweaks group, Activation
+
+"put this in a tweak group called activation": the step cards (Health profile, Past records, Blood test, Questionnaire, Wearable, Schedule), their hint and the Blood test date move out of User journey into a new group, **Activation** (`#tkJnyActGrp`, the grid `#jnGridA`), right under it. User journey keeps the summary and the three Membership cards (`#jnGridJ`, `gridJ` now the membership alone, `gridA` the steps).
+
+- Same behaviour: a click moves a card on, its ··· picks a value, the date sets the blood test's age; both grids share the click handler and the persona lock (disabled, `jnOff`).
+- Modules → Overview header: Activation is lent with User journey, under it, before Primary card, and goes home with it (the order User journey, Activation, Insights · Preview kept).
+- Checked on dist (L): the Overview's Tweaks and the module's panel both read User journey (3 membership cards, no step) then Activation (6 steps, the date); Questionnaire clicked in Activation: To do to Completed.
+
 ## v3355: phase 1 shows its 3 items with a persona; a widgets setup saved per journey permutation
 
 - **Phase 1 only has 3 items** ("Phase 1 only has 3 items"): with a persona driving the Activation card, the card listed every journey step (Health profile, Blood test, Lifestyle questionnaire, Past records, Wearable, Other insights) whatever its phase. `EvJourney.derive` now also gives `rows1`, phase 1's own three: Health profile (Completed), Past records (the persona's: Captured, To add, To confirm), First insights (Ready once the records are captured, Seen once looked at, else Next). `HPC.bj` and the Timeline to-do mini module use them while the card is in phase 1; later phases keep the journey rows.
