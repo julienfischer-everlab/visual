@@ -5,6 +5,17 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3364: Phases per persona (No member / $299 / Protocol)
+
+"The activation card should differ by Personna — No member / 299 / protocol. So set a system I can save each Phase group by personna." "The inisght widget and schedule are independant", "not tied to personna."
+
+- **EvPcSteps keeps one Phases set per membership.** Protocol is the base set (`bj`); No member and $299 get their own sets (`bj~none`, `bj~p299`), copied from Protocol the first time they are used. Every read and write of the card's phases, steps, sub-steps, Linear / Non linear and mini-card statuses goes through `dk(o)`, which picks the set from the persona's membership (`EvJourney.active().mem`). The card (`HPC.bjRows`) and the Phases editor follow it with no other change.
+- **Persona switch in the Phases editor.** Under the Phases heading: "Persona" with a segmented No member / $299 / Protocol. It sets the persona's membership (`EvJourney.setMem`, new) and the editor redraws on that set. A line under it says which set is shown and that Insights and Schedule are shared.
+- **Switching persona repaints the card.** A change of membership on `evjourney` fires `everlab:pcPhases` for `bj`.
+- **Not tied to persona:** the Insights widget and Schedule are kept outside EvPcSteps, so they are the same for every persona.
+- Checked on dist: No member set to phase 2 Non linear with no mini-card statuses at Ready; back on Protocol, phases and Linear unchanged and its Ready rows intact; $299 has its own set; the stored keys include `bj~none`.
+
+
 ## v3363: the Collection builder's Overview: the real Insights and Schedule on the bento's right, no Recent insights, the card horizontal when both are Off
 
 "Remove that recent insight", "The module should be the real insight and schedule", "But if none are ON, use the primary card horizontal", "the collection builder should be only on the Primary card". This is Modules → Primary card (overview) → Collection builder, its live Overview copy (`#ov-live`). The Overview header module has no Collection builder page; its pages are Demo, Collection and Canvas.
