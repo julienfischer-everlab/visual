@@ -5,6 +5,20 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3363: the Collection builder's Overview: the real Insights and Schedule on the bento's right, no Recent insights, the card horizontal when both are Off
+
+"Remove that recent insight", "The module should be the real insight and schedule", "But if none are ON, use the primary card horizontal", "the collection builder should be only on the Primary card". This is Modules → Primary card (overview) → Collection builder, its live Overview copy (`#ov-live`). The Overview header module has no Collection builder page; its pages are Demo, Collection and Canvas.
+
+- **No Recent insights section**: the builder's copy gets `html.lvNoRec`, so `#dOver > :is(.dvSecIns, .ovInsEmpty, .dvRail, .ovIns1, .railNav, .dvDots, .ovInsFbW, .ovInsCard)` is hidden. With the card's Insights widget Off, the copy used to drop its own Insights widget into a Recent insights section under the bento; it no longer does.
+- **The real widgets on the right**: unchanged. The card's Insights widget (as set for the step) and the copy's real Schedule stand in the bento's right column when On.
+- **Both Off: the card horizontal**: the copy gets `data-ov-fmt="h"`, so the primary card takes the bento's whole width in two columns (EvJourney's wide), with its words on the left and its visual on the right.
+- **The wide card's mini card** (every wide card, the Overview's too): `width: min(320px, 50% − 24px)`, so it stays in the card's right half. At M (a 505 wide card) it used to stick out by 34; at L it keeps 320.
+- Checked on dist:
+  - M (1161), Activation on Health profile, both On: the card plus the real Insights widget and Schedule, and the page goes from the bento straight to Meet Concierge.
+  - Both Off: the card 505 wide, horizontal, its mini card 229 wide inside it, no Recent insights.
+  - Insights alone On: the card plus the widget.
+  - L (1600) both Off: the mini card 320.
+
 ## v3362: the Insights widget's four modules On / Off in the Insights group; the header module's Insights the module's amount control
 
 - **Four modules On / Off** ("I need these 4x module INSIDE insight tweak group. ON OFF"): Health profile, Past results, Wearables, Check-in.
