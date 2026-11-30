@@ -5,6 +5,13 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3393: Inline rows on the Title group H3, Visual size tweak, bigger tile +, Never active steps
+
+- Inline Recent insights rows: their words are the Title group master (`EvTitle.html({ level: 'h3' })`), the sub its support line (`evTgBot`), at every breakpoint ("make sure in this list item, for every breakpoint, this is the title group H3. With the subtitle part of the title group"); `.ovInlTgW` is built with every card, hidden in the carousel. 16 between the picture and the words ("Increase the size of the gap between the image and the title group"), 8 between the badge and the chevron ("8px gap, not a 12px gap"). A Full bg insight's small picture shown (its `visibility:hidden` overridden), so no row is left without one.
+- Visual size (Tweaks → Insights and Modules → Insights, with Inline): Default / +16 / +24 over the card size's picture (40 / 48 / 56), `--insInlVp` on the card, saved per amount (`fvs`).
+- Activation tiles: the + one size level up ("Increase the size level"): the Button master's xs (28, icon 14).
+- Collection builder, a step's ···: "Never active · goes to the next step" ("the questionnaire completed shouldn't be a step. It should go to the next step automatically. We can still have the step, but we can never make it active"). EvPcSteps `d.skip { step: 1 }`, `skip(o, k)`, `setSkip(o, k, on)`: listed with "Never active" under its name, never the step shown (`selectable` false, so the card and the Overview header's Step list pass it), its status the phase's own rule (not forced Completed, unlike Always completed). Turned on while shown, the card moves to the next step. The builder's steps are kept in this browser, so the user sets it on their own "Completed" step.
+
 ## v3392: List format in Modules → Insights, the Inline card right at XS
 
 "Format fixed ? Card stacked inisght XS ?": the module page builds its own panel rows, so List format was missing there.
