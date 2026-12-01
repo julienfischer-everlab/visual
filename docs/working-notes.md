@@ -5,6 +5,17 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3446 · Insight visuals: blur 32, top left further left, bottom right further right
+
+- Blur:
+  - Asked: "Background blur: 32px, because it's a bit too much".
+  - `BLUR` in EvInsVis is now 64 on the 2x canvas, 32 as seen (was 128 / 64).
+- Placement:
+  - Asked: "push the top left 20% on the left and the bottom right 20% on the right".
+  - In `at()`, the top left element moves left by 20% of its own width, and the bottom right moves right by 20% of its width.
+  - The other slots are unchanged.
+
+
 ## v3445 · Insights empty state on the Media icon, Unlock more as H5, the builder's 0 / 0 rule, a phone card under the carousel, the overlays' blur fixed
 
 **Insights widget with 0 insights.**
