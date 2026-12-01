@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3435 · Builder panel in groups (Card, Type, Persona, Steps, Insights, Schedule); Insights and Schedule by amount only; pair off = card full width; Schedule 3 / 3+
+
+- **Builder panel groups** ("group the tweak ... the first group ... card ... the type ... persona ... steps ... insights ... schedule"; "The title will be the eyebrow ... the indentation, kill that ... The plus should be smaller ... not rounded"): the Primary card group is laid out as four group cards, CARD (the card select and its +), TYPE (the type tiles), PERSONA, STEPS (View / Edit and the step tree), each with its eyebrow title like the Insights page's groups. Done in CSS (`.dpGroup:has(> aside.moCtlPick)`: `display: contents` on the aside, the card row and `.moPhs`, CSS `order`, the eyebrows from the parts' own labels and a `::before` "Steps"), because `cardUi` finds the type tiles as the select's next sibling and `phUi0` rebuilds `.moPhs` in place after the State row, so moving them would duplicate them. No left rule under Card; the + is 36 × 36, radius 10. The tree's own "Step" title is hidden (the group names it).
+- **Insights group**: Amount only ("just the amount of insights, because all of the content is managed under the insights card"); the Items / Unlock more rows and the list are gone from the Builder (Modules → Insights has them).
+- **Schedule group**: Amount only, None, 1, 2, 3, 3+ (`.moSchN`, `data-bsn`, saved as `everlab:moBldW` `schN`); its variant select is gone.
+- **No On / Off switches** on Insights and Schedule ("remove the toggle ... this toggle is basically when I have amount 0"). Schedule None turns the pair off (`ins = sch = 0`); any other amount turns it on. Insights None yet keeps the widget (its empty state). An older setup with no `schN` opens with the pair on and 2 bookings.
+- **Pair off = the card the whole width** ("If I turn one or another off, the primary card should be full"): the live copy's `none0` now also fires when the pair is off (`!(ins && sch)`), so `data-ov-fmt="h"`; it used to keep `lvBlankW` (two blank placeholders) because `insOn()` / `schOn()` are always true on this page. `lvBlankW` is never set together with the full-width card.
+- **Schedule amount in the app** ("1, 2, 3, 3+. If it's 3+ ... See More"): Tweaks → Scheduled → Items 0, 1, 2, 3, 3+ (`stSchN`, `stBkN` gain 3; `more` now means three rows and See more, was two). When a persona has fewer bookings than asked, `bkList` adds the demo's own after them (DEXA scan, Blood test, Doctor debrief), each opening as the last real one does. The Builder pushes its amount into the copy's `stSchN`.
+- Checked (src and dist): the groups and the 36 × 36 +; Schedule None → card 944 wide, no widgets; 1 / 3 / 3+ → 1 / 3 / 3 rows, See more at 3+ only; Insights None yet / 1 still drawn.
+
 ### v3434 · Widget titles (Insights, Schedule) on Label - Mono/100/Regular cap above S
 
 "For the widget title, can you use this font style? For insight and schedule on ... above S" (Figma: Label - Mono/100, Regular cap 12/14).
