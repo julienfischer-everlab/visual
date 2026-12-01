@@ -5,6 +5,10 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3424 · Insight visuals: the overlay tiles blurred 32px, the element 2px inside its tile
+
+- "Overlapping element should have a blur effect and add 2px of padding inside the small element. The blur should be 32px": the visual's canvas is the render at 2x (816 wide, shown at about half that on the cards), so both numbers are set at the size the picture is seen. The blur behind each tile is 64 canvas px (`BLUR`, was 16), so it reads as a real frosted glass over the photo. Each tile is its element plus 4 canvas px all round (`PAD`), its corner grown by the same, and the element drawn inside it, so the wave no longer touches the tile's edges. The slots place the tile, padding included. The thumbnails (pickers, library) follow.
+
 ### v3423 · Insight visuals: Tertiary - Blur tiles; one grid; the picked visual's 80 × 80 preview in the panel; a draft until Save in the panel's fixed footer
 
 - "For all of the overlapping elements, just use a secondary background, a tertiary background blur, instead of brown": each overlay element's tile is the Card master's Tertiary - Blur: `bg/neutral/secondary/100` (#ffffff3d in Dark) over the picture blurred behind it (Blur/sm: 16). `blurOf` blurs the drawn photo once (canvas `filter`, else a downscaled copy drawn back up), each tile clips it and lays the fill over it. The photo-tone brown (`toneOf`) is gone. A thumbnail (the pickers, the elements' library) has no picture behind, so it sits on #1c1c1e under the same fill.
