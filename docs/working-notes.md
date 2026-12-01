@@ -5,6 +5,10 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3439: Insights media size 72
+
+- "Add 72": Media size is now 48 · 56 · 64 · 72 · 80 (`stInsMedSz` in Tweaks, the module's Media size row, `html.insMs72`). The stacked rows' media is 72 square, its grid column 72, the icon disc `--md-s` 72.
+
 ### v3438: Unlock more group on the Insights module (the footer rule up front)
 
 - "Where's the rule for the footer to be displayed?": in v3437 the rule row sat near the bottom of the Style group. The mins panel now has its own **Unlock more** group (`uA = mk('Unlock more')`, between Items and Style). It holds:
