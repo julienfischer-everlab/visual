@@ -5,6 +5,26 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3447 · Insights on the phone: Layout · Carousel or Card
+
+- Asked: "create a tweak layout: XS one card exactly the same as the desktop, and the other one is a carousel. When it's a carousel, the Unlock more insights is a different card below".
+- Where the control lives:
+  - Tweaks → Insights → Mobile tab: a new Layout row (`stInsLayM`: Carousel, the default, or Card).
+  - Modules → Insights panel: a mirrored "Layout · XS" row (`.moInsLay`, `data-ilay`).
+  - It is saved with the module's setup (`everlab:insMaster`, `lay`).
+- Carousel:
+  - As before: the Recent insights carousel.
+  - "Unlock more insights" sits in its own card under it (`__insCtxCard`), following the footer's rule.
+- Card:
+  - The desktop's Insights card on the phone: its insights stacked as rows, "Unlock more insights" as its footer, and no extra card.
+  - In the code:
+    - `window.__insLayM()` reads the row.
+    - `__insFmt()` returns the desktop's Hero format at XS (`heroIns` unless the desktop Position is already a Hero).
+    - MODS.mins draw puts `lc`: the hero card, in a `moDk` wrapper (plus `moInsLayCd`) so the desktop's stacked rules apply.
+    - The Overview header bento's phone cell and the Overview's phone card skip the separate card.
+- Changing the row fires `everlab:insFmt`, redraws the module demo, and redraws the bento (`ovOhB(true)`).
+
+
 ## v3446 · Insight visuals: blur 32, top left further left, bottom right further right
 
 - Blur:
