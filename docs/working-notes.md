@@ -5,6 +5,22 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3452 · Phase cards aligned with the tab, Past records back, Health profile always completed, Isolate shows the whole bento
+
+- **Phase cards** (Builder · Steps): "The phase group should start the same on the segmented tab on the top". Each phase card's inset is now 10px on both sides, so its edges line up with the View / Edit tab above it (card 12px 16px 14px, its frame `::before` at 4px 10px). Long step names may now truncate a little sooner in a narrow panel.
+- **Past records back** ("the past record is missing here ... Can you put it back?"): a built-in Activation step `rec` (EvPcBj), "1 · Past records" in Phase 1, between Health profile and First insights ready. It is Passive and Completed, and its mini card row reads "3 records" (hand-written words keyed `rec` in HWK). The step is also listed in the `stPcBjSt` options.
+- **Health profile** ("The health profile is always completed, so it's like a passive step"): there is no To complete any more. `seedPassive` no longer makes a Health profile group. A one-time migration per persona set (`seedHp`, flag `psv3`) does four things:
+  - it undoes the old prof group and its added sub-steps;
+  - it drops the "To complete" names;
+  - it sets `fix.prof` and `skip.prof` (Passive · Always completed);
+  - if the set already has its own Past records step or group, it hides the built-in one; otherwise it marks `rec` Passive and places it after prof.
+- **Isolate on the Primary card page** ("the primary card should always be surrounded by the second column with the insights ... this isolated column that composes the entire bento"). On the desk breakpoints the isolate view is now the live Overview copy with only its bento:
+  - `el.moIsoLv` sets `html.lvIso` in the copy;
+  - the copy hides the sidebar, header group and sections, sets the side width to 0 and uses transparent backgrounds, so the bento sits centred;
+  - the skeleton behind it is hidden, including the cloned header, whose inline styles had beaten `visibility:hidden`.
+
+  On XS / S the isolate stage stacks the card and the Insights and Schedule phone widgets at the card's width. Isolate also hides the page's h2.
+
 ## v3451: Builder phases as sub tweak groups; module pages' Isolate action
 
 "add a tweak group around each pahse as sub tweak group" / "Add an action to Isolate the module in a simple Section viewport without any viewport enviroenemnt. Add Actino next to the select collection buildeer and arrows"
