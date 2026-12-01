@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3437: Insights footer if fewer than X, None yet placeholder, widget titles, Builder phone widgets
+
+- **Footer rule** (Tweaks → Insights → Unlock more, and the Insights module's Items panel): "Footer if less than" 1 · 2 · 3 · 4 · 5 · Always, default 3 (`stInsFootN`, saved in `everlab:insMaster` as `fn`). `__insCtxAdd` shows the Activation footer when `fx === 'all' || nI < +fx`; None yet always counts as 0.
+- **None yet** ("a message in a dashed element inside … then below, the activation footer"): `window.__insNone()` is the placeholder master (`.ovInsNone`: dashed, the card's inner radius `--kRin`, 120 tall at least, it fills the card). MODS.mins.draw at n = 0 draws the widget card (`.ovInsNoneC`: title, placeholder, footer). The Overview's own hero card (paint2) shows the placeholder instead of the four tasks, and its title and footer stay visible under `html.insEmpty`.
+- **Widget title**: `style#evWgTitle` now applies Label - Mono/100/Regular cap to every widget eyebrow (`.ovInsEb`, `.ovBkHl`, `.ovInsCard > .lbl`), at every breakpoint and inside the Builder's live copy.
+- **Never squeezed**: the Insights card in the bento (`#dOver .dvTop`, `.ohB > .ohC.ohIns`) has `flex-shrink: 0`, so the row grows and the primary card stretches instead.
+- **Builder phone / tablet** ("why can I not see the insights and the schedule?"): `el._mhpPh` draws the real Insights (MODS.mins.draw, ph) and the Schedule (MODS.mbk.draw) under the card, from the panel's Amounts (`everlab:moBldW`). It runs from lvSync. `window.EvSchDemo.rows(n)` holds the Schedule's demo bookings.
+- dist 16,772,548 bytes: about 4.6 KB of headroom left.
+
 ### v3436 · Insight rows on the half-padding rule; Version: eyebrow, full width, Set as preferred (blue star); every tweak on one row
 
 - **Insight rows in the Insights card** ("Reduce the card size. I mean the list interactive size"; "the list interactive size inside the card should always be half of the padding ... match perfectly with the content and then the edge of the card surrounding as padding"; "as parent"): at S, M and L the list sits `--kP / 2` from the card's edge and each row has `--kP / 2` of padding (the Card master's `--kP`: XL 24, L 20, M 16, S 12), so a row's content lands on the card's padding line, with the INSIGHTS eyebrow (now `left: --kP`) and the Unlock more footer; a row's corner is the card's inner one (`--kRin`). One late rule over the many tweak-specific ones (`html.insStk… #dOver .ovInsCard.ovInsHero …`, `!important`). Measured in the Builder (XL, Media 80, Source + count): rows at 12 with 12 padding, eyebrow and footer at 24, a row 104 tall (was 20 side padding, the eyebrow at 32).
