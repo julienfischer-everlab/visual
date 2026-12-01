@@ -5,6 +5,11 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3421 · Doctor's plan (Diagnostic): the three services, as their service detail pages name them
+
+- "Just put the service that we have on the service detail. Put three services here: the microbiome, the DEXA MRI, pathology (advanced blood test)": the Diagnostic plan's rows (`_hpCard.DR.diag`, the default of `EvPcProd` `drd`) are now Microbiome & Gut Health Assessment, Whole Body MRI & CT Chest, Advanced Blood Testing (the service detail pages' titles: `SVC.gut`, `SVC.mri`, `SVC.path`). Three rows, so no "+ N more".
+- Once (`v3421` in `everlab:pcProducts`), a saved Diagnostic list is dropped so the new default shows; the Protocol plan's list is untouched. The rows stay editable in the Collection builder's Products.
+
 ### v3420 · Insight visuals: a generator and collection of service pictures for the insights; Ready in 4h passive
 
 - "Can you create a visual generator collection on the insights so I can generate all of these images like this based on the service? ... I should be able to overlap the small insights on the image manually ... turn them on and off ... a collection of mini overlapping elements like this so I can pick the one I want ... I want a collection of media like this that's going to be associated with the service from the insights item": Design system › Modules › **Insight visuals** (`miv`, `#insight-visuals`, after Insights in every module list).

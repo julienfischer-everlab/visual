@@ -6063,6 +6063,7 @@ window.EvPcTy = (function () { var K = 'everlab:pcTyMaster', M = { jny: { eyb: '
 /* the three types as cards to pick ("Add nicely visualisation with 3 cards"): a sketch of each type's card (Service: words left, its picture right; Journey: the mini card over centred words; Recommendations: words over the plan's product rows) and its name; data-k the type, aria-pressed the one picked */
 /* EvPcProd: a Recommendations card's products, the items of its list ("the recommended should follow the Reco type. Each otem in the list are not step then but products"): everlab:pcProducts { list key: [names] }; the Doctor's plans keyed prot / diag, their inclusions by default (HPC.DR); any other card by its base, none by default */
 window.EvPcProd = (function () { var K = 'everlab:pcProducts', D = {}; try { D = JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch (e) { D = {}; }
+  if (!D.v3421) { delete D.diag; D.v3421 = 1; try { localStorage.setItem(K, JSON.stringify(D)); } catch (e) {} }   /* once: the Diagnostic plan's list back to its default, the three services ("Put three services here") */
   var key = function (card) { var b = window.EvPcCards && window.EvPcCards.base ? window.EvPcCards.base(card) : card; return b === 'drd' ? 'diag' : b === 'drp' ? 'prot' : String(b || ''); };
   var def = function (k) { var H = window._hpCard, R = H && H.DR && H.DR[k]; return R ? R.rows.slice() : []; };
   var get = function (card) { var k = key(card); return Array.isArray(D[k]) ? D[k].slice() : def(k); };
