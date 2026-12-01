@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3434 · Widget titles (Insights, Schedule) on Label - Mono/100/Regular cap above S
+
+"For the widget title, can you use this font style? For insight and schedule on ... above S" (Figma: Label - Mono/100, Regular cap 12/14).
+
+- The Insights card's eyebrow (`.ovInsEb`) and the Schedule card's (`.ovBkHl`) take the text style **Label - Mono/100/Regular cap**: Saans Mono (tertiary), regular 380, 12/14, uppercase, letter spacing extend (1). The declarations come from the text style system (`EvType.decls(...)`) into one style element `#evWgTitle` written after `EvType`, so the rule follows the master.
+- At M and L only: `body[data-bp="m"|"l"]` (and Auto on a wide window) in `#dOver`, outside the phone layout (`.ohPh`), plus every desk copy (`.moDk`, `.ohDk`: the persona Overview's cells, the module pages' desk demos). XS and S keep Saans 12 caps as before.
+- Checked (src and dist): XS / S Saans 12/14; M / L Saans Mono 12/14 uppercase, 1px tracking, colour unchanged; the Insights page's desk demo the same.
+
 ### v3433 · Module gaps on the layout tokens; Insights copy from the Version; full list dimmed past the amount; chip blur 64
 
 - **Module gap token** `--ctModGap` = Figma `layout/module/gap` 16 / 20 / 24 / 28 (XS / S / M / L), defined beside `--ctGap` (`layout/container/gap/xl` 24 / 28 / 32 / 36) in the same media queries and `data-bp` / `data-ct-bp` rules.

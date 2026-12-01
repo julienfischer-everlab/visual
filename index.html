@@ -23897,6 +23897,10 @@ window.EvType = (function () {
   var decls = function (n) { var x = BY[n]; if (!x) return []; return [['font-family', FAM[x.f]], ['font-weight', 'var(' + nm(x.wt) + ', ' + x.w + ')'], ['font-size', 'var(' + nm(x.s) + ')'], ['line-height', 'var(' + nm(x.l) + ')'], ['letter-spacing', lsCss(x.ls)], ['text-transform', x.cap ? 'uppercase' : 'none']]; };
   return { S: S, BY: BY, parts: parts, decls: decls, coll: coll, css: css, cls: slug, adopt: adopt, undo: undo, set: set, on: function () { return on; }, stats: function () { return stats; }, match: match, desc: desc, FAM: FAM, refresh: function () { bpFill(); tPut(); } };
 })();
+/* the widgets' titles (the Insights card's eyebrow, the Schedule card's) on the text style Label - Mono/100/Regular cap above S ("For the widget title, can you use this font style? For insight and schedule on ... above S"): its declarations from the text style system (EvType), M and L (the desk's renders: body at M / L, a desk copy .moDk / .ohDk); XS and S keep theirs */
+(function () { var T = window.EvType, d = T && T.decls ? T.decls('Label - Mono/100/Regular cap') : []; if (!d.length) return; var st = document.createElement('style'); st.id = 'evWgTitle';
+  st.textContent = ':is(html body[data-bp="m"], html body[data-bp="l"], html.bpAuto body:not([data-bp])) #dOver :is(.ovInsEb, .ovBkHl):not(.ohPh *), html body :is(.moDk, .ohDk) :is(.ovInsEb, .ovBkHl){' + d.map(function (p) { return p[0] + ':' + p[1] + ' !important'; }).join(';') + '}';
+  (document.head || document.documentElement).appendChild(st); })();
 /* EvBraze (Modules -> Braze; "Create the braze module here, and preview on All breakpoint. Need to be able to create preset for create a collection of cards. Title / Sub / Eyebrow / Image/video / Bg colour"): a Braze content card drawn from the Card master (EvCard, lg),
    its picture or video full width at its top, then an eyebrow, a title and a sub; its ground a token (the mode's) or a colour of its own, the words in the mode's ink, or light or dark; a collection of them a row that scrolls (XS, S) or a grid (M, L), by the width it has */
 window.EvBraze = (function () {
