@@ -5,6 +5,13 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3415 · Insights: force Off in the Overview header, Tertiary count CTA, reorder that sticks, Media size on the mini cards
+
+- **"I need to be able to force OFF this section in overview header"**: when past records are done, the Insights cell used to be switched on by the step rule (PD) whatever the toggle said. Now the rule only turns it on when it is not explicitly Off: `if (PD && d.ins !== 'off')`. The Off button stays enabled, its title says "Past records completed: On by default, Off hides it". Checked: Off gives `ohOne` (no Insights cell), On gives `ohTwo`.
+- **"CTA tiertuary"**: the rows' count button ("6 insights", `.ovInsCta.ovInsCtaN`) is the Button master's Tertiary: transparent, ink `--cInk`, 1px inset ring `--cOl`, hover `rgba(ink, .06)`; ink and ring set in Dark and Light.
+- **"cant reorder"**: `EvInsList.list()` always sorted New first, so a drag was undone on the next draw. The saved list now carries `man` (a manual order): a drag saves `put(L, true)` and keeps that order; Reset saves `put(base(), false)` and New goes first again. Checked: dragging the 3rd row to the top holds after a reload.
+- **"media size should reflect here too"**: the Recent insights mini cards' picture follows Insights, Media size (48 / 56 / 64 / 80). The renders' photo is 384 px of the 520 their box is drawn at, so the picture box is `var(--insMsW) * 520 / 384` tall and the photo is exactly the Media size; a Banner card is `--bnPad + that - 6px`, so its date, title and CTA stay on the Thumbnail cards' lines (checked at every size). Default Media size is 56, so the default photo is 56 (was about 59).
+
 ### v3414 · Overview header module, Insights group: Footer On / Off with its four modules inside; no Style row
 
 - "Tweak that as a Inisght footer, ON OFF, IF on put the health / past / wearable / checin inside": the Insights group has a Footer row (On / Off), the Overview's own Tweak (Insights › Footer, `stInsFoot`: On = Activation, Off = Off). Health profile, Past results, Wearables and Check-in sit under it, indented (`data-dpin`), shown only while the Footer is On. Off hides the Unlock more insights tiles in the bento's Insights card.
