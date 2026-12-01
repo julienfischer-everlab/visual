@@ -5,6 +5,55 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3444 · Insight visuals photo picker and big preview, Unlock more tiles on Card interactive, module titles one size, menu copy hardened
+
+**Insight visuals (Modules → Insights → └ Insight visuals).**
+- Photo picker:
+  - Asked: "I need to be able to see the photo and select the one I want, and also have an option to add one more photo ... it's going to be added directly in the library as well".
+  - The Photo row is now a grid of thumbnails (`.ivPhPick`): the service photos, then your photos (blue dot), then an Add photo tile.
+  - Add photo stores the picture in `window.EvMyPics` (`everlab:myPics`, event `everlab:myPics`). The Assets library lists it under a new "Your photos" group.
+- Big preview:
+  - Asked: "a grey big card, edge to edge, and show the visual big, like three times more than the one selected".
+  - The lead text is replaced by `.ivBig`, a grey card with the render at 560 wide and "Service · Name" under it.
+- Overlay elements:
+  - Asked: "Increase the padding by 10% inside, and increase the corner radius by 20%".
+  - `box(e)` in EvInsVis sizes each element's tile 10% bigger than its drawing (plus PAD), with the drawing centred in it.
+  - The corner is `(corner + PAD) × 1.2`; a ring stays a circle.
+  - The same box is used for the render, the slots' placement and the thumbnails.
+
+**Unlock more insights (the Insights widget footer).**
+- Title: "Put this title H4. And yeah, should be white". It is still the Title group H4. The instance `.ovInsCtxTg` takes the card's own ink (`color: inherit`) instead of H4's secondary ink.
+- Tiles:
+  - Asked: "this is a Card interactive, right? I have a hover state".
+  - The tiles carry `evCardI evCardI-secondary evCardIs-md`, so their rest, hover and press come from the Card interactive master. Their own colours are gone.
+  - A done tile has no hover or press.
+- Dot status (Tile status → Left · Dot):
+  - Asked: "The active one should have white text ... the orange one ... white text as well, but the entire card should have an opacity of 50%".
+  - Every tile's words are primary ink. A tile still to do is at 50%.
+- Hover:
+  - Asked: "you can make a CTA ghost appear on hover. Oh, just a chevron icon right".
+  - In Dot mode, a to-do tile comes to full strength on hover (and on focus) and shows a chevron (`.ovInsCtxGo`) at its right end.
+  - In Icon mode the chevron stays hidden, because the + / ✓ badge holds that end.
+
+**Module titles (Insights, Primary card, Schedule module pages and the Overview).**
+- Asked: "The action plan and the recent insights have two different sizes ... The gap between the layout module gaps is not respected on the action plan ... this should be everywhere".
+- Font:
+  - The demos' skeleton drew in the doc's system font. `.moSk` is now in the app's face (Saans).
+- Size:
+  - Every Action plan title (the skeleton's `.moSkApT` and the Overview's `.dvSecPlan`, now an H2 Title group) takes Recent insights' style: Body 500 Medium, 20/24.
+  - It does this through the Title group's own `--tgFs` / `--tgLh`, because the master sets font-size with `!important`.
+- Gap:
+  - Title to cards is `layout/module/gap`: 16 at XS, 20 at S, 24 at M, 28 at L. It was 16, or 12 on the phone.
+  - Recent insights already used the same gap.
+
+**The module demos' menu.**
+- Asked: "What happened at the menu?" (the sidebar's icons at their raw size).
+- The demo's sidebar is a copy of the app's, styled by `__nvSideCss`, which is defined later in the page.
+- `side()` now retries until that function exists.
+- `nvSideCss` rebuilds its sheet when an earlier pass found no icon rule.
+- The broken state could not be reproduced here: source, dist, a direct `#module-insights` landing and the Heart nav setup all draw the menu right.
+
+
 ## v3443 · Text styles page, Insights only in the bento, Dot tile status, Insight visuals under Insights, blur +32, font fix
 
 **Text styles (Design system → Foundations → Text styles, `#text-styles`).**
