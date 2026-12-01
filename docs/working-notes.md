@@ -5,6 +5,11 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3422 · Primary card types: the Journey example on a step the Activation card really stands on
+
+- "Can you match this card on the primary card types example by something that really exists, because this case doesn't exist? The questionnaire shouldn't be completed if it's actually the wrong text as well, so pick the one from the module collection": the Journey type's example (`MODS.mhp.types()`, `bk`) was the Activation step made from Book a blood test. Once the collection had reworked the steps, that step's words (We're collecting your historical records) and its mini card (Questionnaire Completed, Get your first insight Next) were a case that never happens.
+- It is now the step the Activation card stands on in the collection: the builder's step when the builder is on the Activation card (`window.__moDemoCur`), else the one last saved (`everlab:moDemo:mhp` `gst`), moved past a Passive step or one it can't show, as the builder does (`EvPcSteps.showable`). With neither, the first questionnaire still to do, else the first step it can show. Its words, its CTA and its mini card's rows are that step's own.
+
 ### v3421 · Doctor's plan (Diagnostic): the three services, as their service detail pages name them
 
 - "Just put the service that we have on the service detail. Put three services here: the microbiome, the DEXA MRI, pathology (advanced blood test)": the Diagnostic plan's rows (`_hpCard.DR.diag`, the default of `EvPcProd` `drd`) are now Microbiome & Gut Health Assessment, Whole Body MRI & CT Chest, Advanced Blood Testing (the service detail pages' titles: `SVC.gut`, `SVC.mri`, `SVC.path`). Three rows, so no "+ N more".
