@@ -5,6 +5,44 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3442 · The Schedule's own system (Modules → Schedule), the green dot on a new insight's CTA
+
+**Asked.** "Duplicate the system created for Insights and put it on the schedule … add items, organise the item, reorder the item … I need a controller: 1, 2, 3, 4, 5. If … the quantity of the item is more than the maximum, I need to see 'More' on the top right. Also, this schedule should always be the one on the bottom of the second column." Then: "What about this page? I told you two times to fix this page." And: "For the CTA version, if it's new, the CTA should have a green dot inside."
+
+**The master: `window.EvSchList`** (next to `window._bkCard`). It works like `EvInsList` for the Insights.
+- Bookings live in `everlab:schListMaster` (`{ items }`). Quantity and Max live in `everlab:schMaster` (`{ q, max }`, default 2 / 2).
+- Each item has `t` (text), `st` (status: `up` Coming up, `soon` Today, `live` Happening now), `ty` (type: View, Directions, Prepare, Join call), and the date fields `dd`, `mm`, `hh`.
+- The API: `list()`, `put(L)`, `cfg()`, `set(k, v)`, `row(x)` (an item as a `_bkCard` row), `view(q, mx)` (the first Max of Quantity items, `more` when Quantity > Max), `ui(host, { limit, onAdd })`, `has()`, `hasCfg()`.
+- Every write fires `everlab:schList`.
+
+**The page (Modules → Schedule, `MODS.mbk`).**
+- The demo sits in the Overview skeleton: Primary card on the left, Insights at the top of the second column, the Schedule at its bottom (`M.skSch`).
+- Panel rows:
+  - Quantity: None, 1–5.
+  - List: the editor. Each row has a grip to drag it into a new order, its text, and a trash button. Opening a row shows Text, Status, Type, Day, Month and Time. Add item and Reset sit under the list. Rows past the Quantity are dimmed.
+  - Max: 1–5.
+- When the Quantity is above the Max, "See more" sits at the top right.
+- The picks are saved to the master. The Collection pages (States, Row variations) stay.
+
+**Every page uses it ("Documentation is the master").**
+- On the Overview:
+  - Its bookings are the master's list. Each one still opens as the row it stands for, and Tweaks' State still lights the first.
+  - Items (`#stSchN`) now offers 0–5 and takes the module's Quantity on load and whenever it changes.
+  - The Schedule's Max is the module's.
+- The Overview header bento's Schedule cell draws from the master unless a state is picked there.
+- In the builder:
+  - The Schedule amount offers None and 1–5, and defaults to the module's Quantity.
+  - The phone widget and the live copy draw from the master.
+
+**Green dot.** A new insight's CTA (`d.lab === 'new'`) carries `.ovInsCtaDot`, an 8px circle in `--t-fg-sentiment-positive-primary-100`, 8px before the words. The aria-label adds ", new". This is checked on the Source + count version ("● 6 insights").
+
+**Checked.** In Playwright on source and dist:
+- Quantity 5 / Max 3 shows 3 rows and See more, at the bottom of the second column.
+- Quantity 2 / Max 3 shows 2 rows and no See more. Quantity 0 shows the empty state.
+- Editing text, status, type and date, and reordering, all redraw the widget.
+- The Overview and the builder's live copy follow, and the setup survives a reload.
+- No page errors.
+
 ### v3441: one Insights style per version (not per amount)
 
 - "the style needs to be applied for the entire version, not only per item":
