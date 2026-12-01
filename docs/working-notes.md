@@ -5,6 +5,17 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3449: Insight visuals General style (Shadow overlay), overlays 20% bigger, Insights demo fills its column
+
+"Add a tweak that affects all visuals. The tweak will be shadow, and if I turn on the shadow, it just adds a little shadow behind the overlay. Put this tweak group on top of visuals. It's like general style shadow overlay: yes/no." / "What's wrong here? Why is it not feeling the width?" / "Overall, the overlays should be 20% bigger."
+
+- **General style · Shadow overlay** (Modules -> Insight visuals, first group of the panel, Yes / No shown as the Toggle master). One setting for every visual: `everlab:insVisSty` `{ sh }` (localStorage, `__evMasters`, `EvShared` like the other masters), Off unless set, saved at once (not through the visuals' Save / Discard draft). `EvInsVis.style()` / `EvInsVis.setStyle(o)`; `setStyle` asks every visual (and its id@photo variants) to draw again, each card's picture takes its new render as it lands (`everlab:insVis`). The render signature carries the flag, so a change never shows a stale cached render.
+- **The shadow**: `chipOf(..., sh)` fills the tile's rounded shape with a shadow under it before the tile itself: `rgba(0,0,0,.36)`, blur 32, 10 down on the 2x canvas (16 and 5 as seen). Renders only; the overlay pickers' thumbnails stay flat.
+- **Overlays 20% bigger**: `SC` 1.1 -> 1.32 (1.1 x 1.2). Placement unchanged (`at`, `po`); the largest (Wave) still sits inside the 816 x 480 canvas in every slot.
+- **Insights demo width**: in the module skeleton the demo article had the module demos' fixed width (`W[b][0]`, 528 at L) as an inline style, so in the bento's right column (672) the widget stopped short of the Schedule under it. `.moSkGrid > .moSkPcDk + .moPlCol > .moSkSlotDk > .moDemoCard > .moDemoIt.moDemoIt{width:100% !important}` (and its `.moDemoCard` 100%): the column's width, as on the Overview. The phone skeleton and the other demos are untouched.
+
+Checked (source and dist, 2000 wide): Insights page at Auto and M, widget 672 = column = Schedule; footer shown with None yet. Insight visuals: General style group on top, toggle saves `{"sh":true}`, renders redrawn with the shadow (side by side Off / On), overlays larger.
+
 ## v3448: Collection builder, no insights and no schedule removes both (any state)
 
 "Why is the insight under "if the schedule is off"? I told you: if no insight and no schedule, remove the insights totally."
