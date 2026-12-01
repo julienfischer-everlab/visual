@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3438: Unlock more group on the Insights module (the footer rule up front)
+
+- "Where's the rule for the footer to be displayed?": in v3437 the rule row sat near the bottom of the Style group. The mins panel now has its own **Unlock more** group (`uA = mk('Unlock more')`, between Items and Style). It holds:
+  - Footer (Activation / Informative / Off);
+  - Footer if less than (1–5, Always; default 3);
+  - a live line (`.moInsFootH`) saying what the rule means now, for example "The footer shows with None yet to 2 insights; from 3, hidden";
+  - the three tile states (Health profile, Health data, Past results) and Tile icon.
+- The rule and its line show only while Footer is Activation (the rule governs the Activation footer).
+- dist 16,773,632 bytes.
+
 ### v3437: Insights footer if fewer than X, None yet placeholder, widget titles, Builder phone widgets
 
 - **Footer rule** (Tweaks → Insights → Unlock more, and the Insights module's Items panel): "Footer if less than" 1 · 2 · 3 · 4 · 5 · Always, default 3 (`stInsFootN`, saved in `everlab:insMaster` as `fn`). `__insCtxAdd` shows the Activation footer when `fx === 'all' || nI < +fx`; None yet always counts as 0.
