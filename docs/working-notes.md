@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3427 · Overview header page gone; a Journey card's steps: View (read-only tree) / Edit (Phases)
+
+- "Kill the overview header page demo": Modules › Overview header is out of the Modules list (`DMOD`), so it is no longer in the nav, the Modules select or the Overview bento's Modules. Its code stays.
+- "Push this list of steps as view-only: a segmented tab on the top, View or Edit. This is the View one, and Edit is the other one where you can edit the step on the primary card collection builder ... just for journey type": in the Collection builder, a Journey card's steps (`EvPcTy.typeOf` = jny: Activation and its copies) open on a View / Edit tab (`.moPhMd`, kept in `everlab:moPhMd`, View by default).
+  - View is the tree the Overview header page had (the doc panel's `.dpTree` look): Step, then each phase a header; a step with sub-steps its ring (filled as the step shown goes through them) and its sub-steps indented; a branch group its tabs (the editor's own `.moPhBrPk`, so a tab takes that branch); a step that can't be shown dimmed with Passive; the step shown lit. Clicking a step shows it (`DM.gst`; in a branch, that branch taken). Read only otherwise. The Persona tab stays above it.
+  - Edit is Phases as before (rename, drag, ···, add, branches).
+  - Service, Recommendations and the others have no tab: their editor as before.
+
 ### v3426 · The Activation tweak group removed
 
 - "Kill that. We don't need": the Activation group (Health profile, Past records, Check-in and Wearable as four cards, "Click a card to move it on, or its ··· to pick a value") is gone from the Overview's Tweaks, and from wherever it was lent (the Modules panels, `lend` G3). It is hidden by one rule (`#tkJnyActGrp{display:none !important}`); its markup stays, because the journey code still fills it and moves it. The User journey and Insights · Preview groups are unchanged.
