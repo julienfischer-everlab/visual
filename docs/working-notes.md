@@ -5,6 +5,62 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3443 · Text styles page, Insights only in the bento, Dot tile status, Insight visuals under Insights, blur +32, font fix
+
+**Text styles (Design system → Foundations → Text styles, `#text-styles`).**
+- Asked: "make sure we have all of the styles somewhere ... a table or something I can manage, test, and demo. I want to demo a style in the middle, and I can switch the tweak on the right to test the font".
+- The page is drawn by `czDoc('tx')` from `window.EvType`, the app's own text styles (the `.ts-*` classes and their tokens).
+- Playground:
+  - The sample sits in the middle, drawn in the style's class.
+  - Its properties are at the right: Category, Style, Breakpoint (Page, XS, S, M, L, through `data-ct-bp`), Sample text, Theme.
+  - Under the sample: its spec line, its Figma check, and the class and declarations.
+- "Every style" table:
+  - 96 styles grouped by category.
+  - Columns: an "Ag" sample in the style, the name and class, font and weight, size / line height per breakpoint, tracking and caps, Figma check, Used (how many UI rules are mapped to it).
+  - Clicking a row loads it in the playground. A filter shows only the styles that differ from Figma.
+- Figma check:
+  - Source: Core DS25 › Typography (33219:35106). Its 96 spec lines are mapped in page order, kept as `TXF` in the page.
+  - Every style is in both places.
+  - 28 differ, flagged with the Figma value:
+    - mostly weight: Figma's page says Regular for Display 300–100, Display secondary 400, Headlines secondary 800–200 and the "Medium" Label Mono styles;
+    - Display/400's line height;
+    - Body/600/Regular cap's line height;
+    - Label Mono 400 cap size and line height;
+    - Label Mono 100/50 Medium uppercase.
+  - Nothing was changed: the user decides which side is right.
+- The nav has a new Foundations group on top.
+
+**Overview: Insights never below the bento.**
+- Asked: "Following the primary card logic, this recent insight cannot appear below here".
+- With the Overview header bento up (`html.ovOhB`), the page's own Insights section (`.dvSecIns`, `.ovInsEmpty`, …) is always hidden. Before, it was hidden only when the bento's Insights flag (`ovOhBIns`) was set.
+- The Insights now live only in the bento's right column, as the card's setup has them, or nowhere. The case seen was a full-width primary card with "Recent insights" under it, plus a duplicate when the bento's Insights were on through pairing.
+
+**Unlock more tiles: Tile status.**
+- Asked: "If it's completed, just put a green dot. If it's not completed, put an orange dot ... Remove the right side".
+- New Tweak `stInsTileSt`: Right · Check, Plus (the default) or Left · Dot.
+- Dot puts an 8px dot at the tile's left, `--t-fg-sentiment-positive-primary-100` when done and `--t-fg-sentiment-warning-100` otherwise, and hides the right-side state (`html.insTsDot`).
+- It is saved with the Insights setup (`everlab:insMaster`, `tst`). In the Insights module's panel it sits in the Unlock more group, under Tile icon.
+
+**Modules menu.**
+- Asked: "This should be a sub-level of Insights".
+- Insight visuals now sits under Insights as "└ Insight visuals", in the nav, the dropdown and the Modules home table, and is out of Other.
+
+**Insight visuals.**
+- Asked: "increase the blur effect background by 32px ... on the overlapping element".
+- The overlay tiles' blurred ground goes from 128 to 160 on the canvas. The no-filter fallback goes from /24 to /30.
+
+**Font.**
+- Asked: "The font is the medium one?". Yes: the 570 weight token.
+- The Schedule's module demo (`.moOv:has(> .ovBk)`) and `.evEmpty` now wear the app's face (Saans stack). They fell back to the doc page's system font, which looked heavier.
+- The Empty state anatomy now says Body 300 Medium, 16 / 20.
+
+**Checked (Playwright, source and dist).**
+- Text styles: 96 rows, 28 differ. The style, breakpoint (XS 36/36, L 56/48 for Headlines secondary 800), row click and filter all work.
+- Overview with the bento: no Recent insights below.
+- Dot: green when done, orange otherwise, nothing on the right.
+- Menu order: Insights, └ Insight visuals, Schedule.
+- No page errors.
+
 ## v3442 · The Schedule's own system (Modules → Schedule), the green dot on a new insight's CTA
 
 **Asked.** "Duplicate the system created for Insights and put it on the schedule … add items, organise the item, reorder the item … I need a controller: 1, 2, 3, 4, 5. If … the quantity of the item is more than the maximum, I need to see 'More' on the top right. Also, this schedule should always be the one on the bottom of the second column." Then: "What about this page? I told you two times to fix this page." And: "For the CTA version, if it's new, the CTA should have a green dot inside."
