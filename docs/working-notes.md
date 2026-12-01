@@ -5,6 +5,19 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3433 · Module gaps on the layout tokens; Insights copy from the Version; full list dimmed past the amount; chip blur 64
+
+- **Module gap token** `--ctModGap` = Figma `layout/module/gap` 16 / 20 / 24 / 28 (XS / S / M / L), defined beside `--ctGap` (`layout/container/gap/xl` 24 / 28 / 32 / 36) in the same media queries and `data-bp` / `data-ct-bp` rules.
+- **Overview** ("each module should have the same gap between ... the title group of the module, and the content of the module. Use the layout module gap"; "the bento should have the layout module gap as well between the grid"):
+  - Bento grid: `#dOver{--bnGap:var(--ctModGap)}` (was 20 at every size), so every grid gap of the bento (`.ohB`, `.dvTop`, the Services 2 × 2, the lead row) is 20 / 24 / 28 at S / M / L. XS: `.ohB.ohB-xs{gap:var(--ctGap)}`, since the primary card, Insights and Schedule stack there as modules of their own (24).
+  - Title group to content: `#dOver .dvSec{padding-bottom:0;margin-bottom:var(--ctModGap)}` (was 22 at XS from a padding, 18 above). It covers Action plan, Plan ahead and the Insights module's "Recent insights" (to its carousel or context card), and the Insights page's own demo too (16 at XS, 24 at M).
+  - Between modules: already `--ctGap` (the v3268 container gap block). Measured now: bento to Action plan and Action plan to Plan ahead 24 / 28 / 32 / 36.
+  - Not changed: the Schedule card's eyebrow to its rows (27, inside the card, a card header rather than a module title group) and the Action plan grid's own gap (20).
+- **Insights copy follows the Version** ("When it's V1, force the copy to be V1 ... I don't want to touch this"): `EvInsList.copyOf` reads the Insights page's Version (`everlab:insVer`): V1 "New insights from your {service}", V2 "Insights from your {service}". The Copy field is gone from the editor. Picking a version and taking it from the store draw every insight again (`everlab:insList`).
+- **The full list at every amount** ("For all quantities, just show the list, the full list. When it's 3 ... opacity 25 on the last 2"): `EvInsList.ui` draws every insight, those past `limit()` with `.insLsOff` (opacity .25); None yet shows them all at 25%. The List row is shown at every amount on the Insights page and in the Builder.
+- **Overlapping chips' blur** ("Increase the blur effect by 32px on the design system assets inside overlapping elements"): `EvInsVis` `BLUR` 64 → 128 on the 2x canvas (32 → 64 as seen); the no-filter fallback downscales by 24 (was 12).
+- Checked (src and dist): the gaps at XS / S / M / L; the list at None yet (6 of 6 dimmed), 3 (last 3 dimmed), 5+ (none); V2 changes every row and card to "Insights from your …"; the blood render's chips.
+
 ### v3432 · Insights: carousel Card size S / M / L / XL (Card interactive sizes)
 
 "Below the list-format carousel, I need the carousel card size ... all the sizes of the card interactive. I want S, M, L, XL."
