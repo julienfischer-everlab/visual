@@ -5,6 +5,12 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3430 — Insights list: no Context, a free Subtitle, Pathology blood test
+
+- Insights list editor: **Context** removed ("Remove the context in the insights"); the picture is its service's visual.
+- **Subtitle** (was Date; "Add some freedom in the date. The date should be a subtitle"): free text in `sub`, the date until written. `EvInsList.cards()` gives it to every format: the carousel's line above the title (`date` / `d`, the H4 Title group's top line) and the inline list's line under it (`subH`), so the editor shows what the card shows. Empty: no line.
+- The blood service named **Pathology blood test** (`EvInsVis.SVCS` blood; copy "New insights from your pathology blood test").
+
 ### v3429 — Insights list by service (copy V1 / V2), H4 Title group cards one size down, questionnaire photos, Save setup footer
 
 - **Insights list editor** (EvInsList.ui, every page): no Text, Subtext, Source or Picture field any more ("The text should disappear"; "You don't need the picture field"). Each insight: **Copy** V1 "New insights from your {service}" / V2 "Insights from your {service}" (`cv`), **Service** (`svc`; optgroups Services, then Questionnaire or check-in, from `EvInsVis.SVCS`), **Image** for Questionnaire / Check-in only (`qp`, five photos), Date (`d` and `date`, the date the card shows), Insights, CTA, Label, Visual, Context. A label and its field on one row (`.evInsLsE .tkImE label`: grid 72px / 1fr). The row's title is the copy.
