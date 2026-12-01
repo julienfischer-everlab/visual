@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3425 · Insights: every overlay picture is its service's Insight visual; Assets library: remove an asset (Removed, Restore)
+
+- "On the insights, I want every image that has the overlapping element to be tied to the service source of truth image": an insight's picture is no longer a fixed render. Unless the insight has its own photo or a visual picked in the Insights list, it shows its service's visual from Insight visuals: the first of the service, `EvInsVis.of(ill)` through `svcOf` (rec → Past records, tube → Blood test, doc → DEXA, quiz → Questionnaire, watch → Watch, sync → Oura).
+  - Change that visual and every insight from the service follows (`img[data-iv]`, the cards and the rows that read them).
+  - Its photo (Banner, Bg) is the visual's photo too.
+  - A picked visual that was deleted falls back to the service's.
+  - The fixed render shows only until the visual is drawn.
+  - The Picture select's renders read "… · its service visual".
+- "The asset library. I want to be able to kill some image": every card in the Assets library ends with a bin. Once arms it (Remove?), twice takes the asset out of the library. A Removed toggle by Replaced only (with its count, and "N removed" in the stats) lists them, each with Restore. The removed list is kept in the shared store (`assetKill/list`, read live) when it can be written, so it holds for everyone, and in this browser (`everlab:alKilled`). It only leaves the library: the app still shows the file where it is used.
+
 ### v3424 · Insight visuals: the overlay tiles blurred 32px, the element 2px inside its tile
 
 - "Overlapping element should have a blur effect and add 2px of padding inside the small element. The blur should be 32px": the visual's canvas is the render at 2x (816 wide, shown at about half that on the cards), so both numbers are set at the size the picture is seen. The blur behind each tile is 64 canvas px (`BLUR`, was 16), so it reads as a real frosted glass over the photo. Each tile is its element plus 4 canvas px all round (`PAD`), its corner grown by the same, and the element drawn inside it, so the wave no longer touches the tile's edges. The slots place the tile, padding included. The thumbnails (pickers, library) follow.
