@@ -5,6 +5,17 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3450: Insights Media size split: Media size · S M L and Media size · XS
+
+"The media size should be different for mobile, XS, and SML, so have media size SML and media size XS."
+
+- **Two rows** (Tweaks → Insights, and Modules → Insights' Style group, next to each other): `stInsMedSz` relabelled **Media size · S M L** (48 / 56 / 64 / 72 / 80, default 56, unchanged); new `stInsMedSzX` **Media size · XS** (same steps, default 48, what the phone's inline rows showed before). Saved with the Insights setup (`everlab:insMaster`: `mszx`), mapped on the module page (`.moInsMszX`, `data-imszx`).
+- **How it reaches the phone**: the change handler writes `--insMsXW` on html. At XS (`body[data-bp="xs"] [id="dOver"]`, Auto under 600, a module's phone preview `.moOv.moXs`, the XS card layout `.moOv.moInsLayCd`) `--insMsW` becomes `var(--insMsXW)`, and the inline rows' picture `--insInlVs` too (set on `.ovIllWrap`, so it beats the inline value the List format code puts on `.ovcar`). Written with `[id="dOver"]`, not `#dOver`, so moCss does not copy it onto every `.moOv` (desktop previews keep S M L).
+- **The S M L rules read the variable**: the five size classes' row rules (grid column, media box, icon disc `--md-s`) now use `var(--insMsW)` in place of their fixed px (each class still sets `--insMsW`, so S M L is unchanged); that lets the card layout at XS, which wears the desktop row rules, take the XS size.
+- What follows XS: mini cards' picture (height from `--insMsW`), Section · Inline rows' picture, the card layout's rows (module preview and the real Overview at XS). The hidden-at-XS **Visual size** (32 / 48 / 56) still drives the Inline rows at S M L only.
+
+Checked (source and dist): XS mini cards 65 -> 108 tall (48 -> 80), Inline rows 48 -> 80, card layout rows 48 -> 80; L stacked rows follow S M L only (56, 72, 72 with XS 80, 48); Overview (versionSel 9) at XS, card layout, XS 80 -> rows 80. Panel shows both rows.
+
 ## v3449: Insight visuals General style (Shadow overlay), overlays 20% bigger, Insights demo fills its column
 
 "Add a tweak that affects all visuals. The tweak will be shadow, and if I turn on the shadow, it just adds a little shadow behind the overlay. Put this tweak group on top of visuals. It's like general style shadow overlay: yes/no." / "What's wrong here? Why is it not feeling the width?" / "Overall, the overlays should be 20% bigger."
