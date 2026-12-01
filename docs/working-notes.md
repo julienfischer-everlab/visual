@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3451: Builder phases as sub tweak groups; module pages' Isolate action
+
+"add a tweak group around each pahse as sub tweak group" / "Add an action to Isolate the module in a simple Section viewport without any viewport enviroenemnt. Add Actino next to the select collection buildeer and arrows"
+
+- **Phases as Sub tweak groups** (Collection builder panel, Steps, Edit): each phase (`section.moPh`, and a branch group `.moBrB`) is its own rounded card inside the Steps group, the panel's Sub tweak group look (`sdSubG`: radius 12, the group's 4.5% ground over it). Drawn behind the phase as `::before` (inset 4 × 3, z-index -1 under `isolation:isolate`), so the phase's markup, its drag and drop and the drop lines (`.moPhDropPB::before`, excluded) are untouched; 8 between two phases. Section padding 12 10 14 (side insets kept small: "Complete blood test · 2 sub-steps" still on one line).
+- **Isolate** (module pages with a skeleton, `M.sub`: Primary card, Insights, Schedule ...): a Secondary toggle after the arrows in the page bar (`.moIsoB`, `order:9`, lit blue when on; hidden on the Collection / Canvas pages). On: `el.moIso`, the demo card (`.moDemoCard`) moved by `demo()` into a plain section (`.moIsoSt`, before `.moSk`) instead of the skeleton slot; the skeleton, its Overview frame, the live copy and the phone hidden; the module at its own width (the bar's chip: L 528, XS 361), `zoom:1`, centred in `calc(100vh - 280px)`. Off: back into the slot, the live copy and skeleton as before. Kept for every module page (`everlab:moIso`); a page opened with it on draws into the section at once.
+
+Checked (source and dist): Primary card at L (528 × 460 alone, no skeleton) and XS (361), Insights at L with its Unlock more footer, Off brings back the live copy and the skeleton (insights 672 in its column); phases three cards (282 / 438 / 162 tall), no label cut.
+
 ## v3450: Insights Media size split: Media size · S M L and Media size · XS
 
 "The media size should be different for mobile, XS, and SML, so have media size SML and media size XS."
