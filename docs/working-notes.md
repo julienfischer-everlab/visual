@@ -5,6 +5,43 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3445 · Insights empty state on the Media icon, Unlock more as H5, the builder's 0 / 0 rule, a phone card under the carousel, the overlays' blur fixed
+
+**Insights widget with 0 insights.**
+- Asked: "remove the dashed line and put a media icon centred above the title. Future Insight will appear here".
+- `__insNone` draws the Media master's icon (`EvMedia.icon`, Secondary, md 44, a line-chart glyph) above "Future insights will appear here". The dashed border is gone.
+- Asked: "remove the divider just above the Unlock more insights". The footer's `border-top` is gone everywhere.
+
+**Unlock more insights.**
+- Asked: "should be H5, and also reduce the progress on the right side by 4px".
+- The title is the Title group H5, still in the card's own ink (the rule now targets any level).
+- The ring is 16px (was 20).
+
+**Builder (Modules → Primary card): Insights and Schedule amounts.**
+- Asked: "If it's zero insights and zero schedule, you hide both widgets totally"; "If it's more than 0 insights and 0 schedule, the schedule widget should be there with an empty state message".
+- Before, Schedule None turned both widgets off on its own.
+- Now both widgets are off, and the card is full width, only when Insights is None yet and Schedule is None. Either click recomputes it.
+- When only one of them is zero, both widgets show and the empty one shows its empty state. The copy now receives `stSchN = 0` (it used to skip 0), so the Schedule shows "You don't have any appointments yet".
+
+**Phone: Unlock more insights in its own card under the carousel.**
+- Asked: "should be in a card just below the carousel if the section is displayed".
+- `window.__insCtxCard(n)` builds the card (`.ohInsCtxCard.ovInsCtxOv`, 16 padding, module gap above) under the footer's own rule: Footer on, and fewer insights than "Footer if less than" (or Always).
+- Used by:
+  - the Insights module's phone carousel (MODS.mins draw);
+  - the Overview header bento's phone Insights cell, which now uses the module's own card instead of a second one;
+  - the Overview's own phone sections, via `__insCtxOv` after `.dvDots`, shown at XS and S only and hidden in the bento layout (`ovOhB`).
+
+**Insight visuals: the overlays' blur and placement.**
+- Asked: "I don't see any blur on the background on the mini overlays. I need the 64 blur".
+- The cause: the blur layer was the photo alone. Blurred, it faded to near-transparent, so the sharp photo showed through every tile.
+- Now the scene is put on its ground (#1c1c1e) before blurring, and each tile is filled with that ground before the blur goes on.
+- `BLUR` is 128 on the 2x canvas (64 as seen).
+- Asked: "The top-left image should be a little bit more on top ... increase the image overlapping by 10%. Increase the scale up by 10%".
+  - The elements are drawn at `SC = 1.1`. What lies over the photo is ×1.1 (`po(w)`: what sticks out).
+  - The top left element sits 30 higher (centre 150 on the canvas, was 180).
+  - Thumbnails stay at scale 1.
+
+
 ## v3444 · Insight visuals photo picker and big preview, Unlock more tiles on Card interactive, module titles one size, menu copy hardened
 
 **Insight visuals (Modules → Insights → └ Insight visuals).**
