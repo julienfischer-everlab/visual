@@ -5,6 +5,17 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3448: Collection builder, no insights and no schedule removes both (any state)
+
+"Why is the insight under "if the schedule is off"? I told you: if no insight and no schedule, remove the insights totally."
+
+Two causes, both fixed:
+
+- **The copy read a stored On / Off, not what the panel shows.** The panel's Amount shows the builder's own pick, else the Insights page's (`stInsData` no = None yet) and the Schedule page's (`EvSchList.cfg().q`). The stored `everlab:moBldW` `ins` / `sch` could still be 1 while the panel showed None yet + None, so the copy kept the Insights widget. New `window.__bwEff()` returns `{ i, s, none }` from exactly the panel's sources; the desk copy (`none0`, `lvShowI`, `lvShowS`) and the phone / tablet branch (`el._mhpPh`, its `on` and the Insights amount) follow it. Rule: both None, neither widget and the card the whole width; any other mix, both widgets, the empty one with its empty state.
+- **A hero rule beat the hide.** `html body:not([data-bp="xs"]) #dOver .dvTop .ovInsCard.ovInsHero...` (display flex !important) outranked the old hide, so the hero card dropped under the full-width card. New html class `lvNone` (set with `none0`) and `html.evEmbed.lvNone body #dOver#dOver :is(.ovInsCard, .ovInsCtxOv, .ohInsCtxCard, .ohIns, .ohSch, .dvSecIns, .ovsecIns, .ovInsEmpty, .dvRail, .ovIns1, .railNav, .dvDots, .ovInsFbW, .ovBk, .ovBkTabs)` hides both at any depth (two ids for the weight).
+
+Checked (source and dist, 1521 and 1200 Auto, XS): None yet + None (clicked, or derived from the Insights page with Schedule None stored) shows nothing beside or under the card; 2 + None, None yet + 2 and 3 + 1 show both, the empty one in its empty state; XS phone the same (0, 2, 2 widgets).
+
 ## v3447 · Insights on the phone: Layout · Carousel or Card
 
 - Asked: "create a tweak layout: XS one card exactly the same as the desktop, and the other one is a carousel. When it's a carousel, the Unlock more insights is a different card below".
