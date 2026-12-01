@@ -5,6 +5,17 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3431 · Insights page panel: Version 1 / 2 on top, Items, Style (no big Tweaks group)
+
+"I need two versions on the top ... for each version, I should be able to save the collection of tweaks ... I want a tweak group items ... the number of items, the list of items, the way to add insights and reset. Below, another tweak group, which is the style. Put everything else under that."
+
+- **Panel** (Modules → Insights, `moDoc` `k === 'mins'`, right after the `DP` mount): the one `aside.moCtl` the panel took as a block in a "Tweaks" group is split into three blocks: a header-less group with **Version** (`.moInsVer`, `data-iver` 1 / 2), **Items** (Quantity, the n row relabelled; List, `.moInsLsR` relabelled, with its Add insight and Reset), **Style** (every other row: Health profile, Health data, Past results, Insights processing, Glow, the INSC rows, Background, Overlay). The "Tweaks" group is removed. Rows are moved, not rebuilt: their wiring (`el.querySelector`) is unchanged.
+- **Versions** (`everlab:insVer` = `{ v, s: { '1': {...}, '2': {...} } }`): Save setup saves the Insights master as before (`EvInsM.save(n, { dm })`) and then a snapshot into the version picked: `m` (the whole Insights master, its saves by amount too), `ls` (the Insights list as stored), `n`, `dm`, `at`. Picking a saved version writes its master back to `everlab:insMaster` and its list through `EvInsList.put`, clicks its amount (which brings that amount's own setup back) and puts its demo states back, so every page uses the version picked. A version that isn't saved yet keeps the setup as it is; Save setup then keeps it as that version. Version 1 counts the setup saved before versions existed as its own.
+- The page opens on the active version's saved amount and states. The footer line names the version: "Version 2 · Saved 1 Dec, 15:31 for 3 insights: every page uses it" / "Version 2 · Not saved yet: Save setup keeps this one as Version 2". Fixed "Not saved for None yet yet".
+- `everlab:insVer` joins `MASTERS` (loader `window.__insVerSy`), so it is shared through the store like the other doc masters.
+- Checked (src and dist): V1 at 2 insights with Chevron Off saved; V2 at 3 with Chevron On and Media Off saved; switching back and forth restores each, and a reload opens on V2 at 3.
+- Answered: the carousel card's title is the Title group master's H4 (Headlines/400): 18/22/570 with its top line 14/18/380 at M·L, 14/18 at XS, the same values as `EvTitle.html({ level: 'h4' })` at each breakpoint.
+
 ### v3430 — Insights list: no Context, a free Subtitle, Pathology blood test
 
 - Insights list editor: **Context** removed ("Remove the context in the insights"); the picture is its service's visual.
