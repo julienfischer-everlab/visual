@@ -5,6 +5,18 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3453 · Questionnaire back in Phase 1; the isolated bento in dark and light
+
+- **Questionnaire** ("We also have the questionnaire, which is to complete ... Can we put it between past record and first insights"): a built-in Activation step `quiz` (EvPcBj), "1 · Questionnaire".
+  - Its card reads "Unlock your first insights", "Tell us about your health in a few quick questions", CTA "Start questionnaire"; the action is `prof`, the Health profile questions.
+  - Its mini card row says "To complete" while it is the step shown and "Completed" once First insights ready is shown. Past records reads "3 records" on both steps.
+  - It is listed in HWK and as an option of `stPcBjSt`.
+  - A one-time migration per persona set (`seedQuiz`, flag `psv4`) puts it right before First insights ready in the saved phases, or hides it when the set already has a step or group of its own called Questionnaire.
+  - Health profile and Past records stay Passive, so the builder lands on the Questionnaire.
+- **Isolate in both colour modes** ("The isolated view should also handle the dark mode and light mode. Why is it so different?"). v3452 made the live copy's page transparent, which let the frame's own white canvas through. The cards are translucent and made for the Overview's page colour, so they washed out.
+  - The isolated copy now paints the Overview's own `--pageBg` behind the bento: #0f0f0f in dark, #ffffff in light. It follows the theme toggle like the rest of the copy.
+  - Checked against the non-isolated view at L: the same bento, the same colours.
+
 ### v3452 · Phase cards aligned with the tab, Past records back, Health profile always completed, Isolate shows the whole bento
 
 - **Phase cards** (Builder · Steps): "The phase group should start the same on the segmented tab on the top". Each phase card's inset is now 10px on both sides, so its edges line up with the View / Edit tab above it (card 12px 16px 14px, its frame `::before` at 4px 10px). Long step names may now truncate a little sooner in a narrow panel.
