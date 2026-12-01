@@ -50,7 +50,8 @@ const tagOf = ref => /\.(mp3|m4a|wav)$/i.test(ref) ? '' : ';as=' + ref.replace(/
 const OUT = ['async/hero.webp', 'overview/svc-microbiome-cover.webp', 'overview/plan-nutrition.webp', 'welcome/everlab-mark-spin.webp',
   'overview/svc-microbiome.webp', 'overview/avatar.png', 'plan/activity-hero.webp', 'overview/plan-physical.webp', 'overview/plan-dexa.webp',
   'overview/plan-mri.webp', 'overview/screening-bg.jpg', 'overview/plan-consult.webp', 'gift/living-room.webp', 'overview/task-cover-c.webp',
-  'reports/globe.webp', 'overview/status-consult.webp'].map(x => 'assets/' + x);
+  'reports/globe.webp', 'overview/status-consult.webp',
+  'overview/avatar-steven.webp', 'overview/hero-doctor.webp', 'overview/hero-consult.webp', 'overview/plan-path.webp', 'overview/hero-dexa.webp', 'overview/tl-skin.webp', 'overview/tl-colon.webp'].map(x => 'assets/' + x);   // written many times: beside the page too (v3440, room for the Schedule editor)
 { const ext = {}; OUT.forEach(r => { const f = path.join(root, r), d = path.join(root, 'dist', r); if (!fs.existsSync(f)) return; fs.mkdirSync(path.dirname(d), { recursive: true }); fs.copyFileSync(f, d); ext[r] = d; });
   fs.writeFileSync(path.join(root, 'dist', 'external.json'), JSON.stringify(ext, null, 1)); console.log('external ' + Object.keys(ext).length + ' pictures beside the page (dist/assets/, dist/external.json)'); }
 src = src.replace(/assets\/[A-Za-z0-9_\-./]+?\.(webp|png|jpe?g|gif|svg|mp4|webm|mp3|m4a|wav)\b/g, ref => {

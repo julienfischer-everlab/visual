@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3440: footer at 1 insight, Unlock more H4, held sub-steps by click, panel clean-up, 500 KB freed
+
+- **Footer at 1 insight** ("It's supposed to show even with one item"): an amount's own saved setup (`everlab:insMaster.byN[n]`) turned the Footer off at 1. `EvInsM.load` now applies the Footer and its rule (`foot`, `fn`) from the top level for every amount. The Builder's live copy re-pushes the panel's Footer and rule 80 ms after it loads an amount.
+- **Unlock more insights** is now a Title group H4 (`EvTitle.html({ level: 'h4', cls: 'ovInsCtxTg', slot right: the % and its ring })`).
+- **Held sub-step by click** (Builder → Steps, Edit): clicking a sub-step of a step before the active one holds it (purple). It sets the step Optional and pins that sub-step, and the active step stays. Clicking it again releases it. Checked on the default card: Lifestyle questionnaire active, then Book held, then Attend held, then released.
+- **Insights module panel**: Common layout and Insights processing rows killed (the demo's feedback card is off). The carousel's Card size is renamed "Card size · XS". Stacked rows are 4 apart (`.ovInsTrack` gap 4).
+- **Schedule title** always shown on the desk bento (`.ovBk > .ovBkH` flex, not XS).
+- **Module select** re-synced to the page shown on every `dnApply` (the menu was found on Primary card while Insights showed; not reproduced in 60 s of use).
+- **Size**: 7 more pictures written many times are files beside the page (`tools/build.js` OUT: avatar-steven, hero-doctor, hero-consult, plan-path, hero-dexa, tl-skin, tl-colon). They were published once with the files map. dist went from 16.77 MB to 16,276,461 bytes.
+
 ### v3439: Insights media size 72
 
 - "Add 72": Media size is now 48 · 56 · 64 · 72 · 80 (`stInsMedSz` in Tweaks, the module's Media size row, `html.insMs72`). The stacked rows' media is 72 square, its grid column 72, the icon disc `--md-s` 72.
