@@ -5,6 +5,10 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3426 · The Activation tweak group removed
+
+- "Kill that. We don't need": the Activation group (Health profile, Past records, Check-in and Wearable as four cards, "Click a card to move it on, or its ··· to pick a value") is gone from the Overview's Tweaks, and from wherever it was lent (the Modules panels, `lend` G3). It is hidden by one rule (`#tkJnyActGrp{display:none !important}`); its markup stays, because the journey code still fills it and moves it. The User journey and Insights · Preview groups are unchanged.
+
 ### v3425 · Insights: every overlay picture is its service's Insight visual; Assets library: remove an asset (Removed, Restore)
 
 - "On the insights, I want every image that has the overlapping element to be tied to the service source of truth image": an insight's picture is no longer a fixed render. Unless the insight has its own photo or a visual picked in the Insights list, it shows its service's visual from Insight visuals: the first of the service, `EvInsVis.of(ill)` through `svcOf` (rec → Past records, tube → Blood test, doc → DEXA, quiz → Questionnaire, watch → Watch, sync → Oura).
