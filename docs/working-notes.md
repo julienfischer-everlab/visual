@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3441: one Insights style per version (not per amount)
+
+- "the style needs to be applied for the entire version, not only per item":
+  - `EvInsM.slot()` now returns null, so no setup per amount any more. Every amount uses the version's setup (the top level of `everlab:insMaster`).
+  - `EvInsM.save` writes the top level and drops `byN`.
+  - The status line reads "Version N · Saved <when>: every amount and every page use it".
+  - Older per-amount saves are ignored, so changing the Quantity no longer swaps the style.
+  - Versions keep their own snapshot (`everlab:insVer` s[v].m), as before.
+
 ### v3440: footer at 1 insight, Unlock more H4, held sub-steps by click, panel clean-up, 500 KB freed
 
 - **Footer at 1 insight** ("It's supposed to show even with one item"): an amount's own saved setup (`everlab:insMaster.byN[n]`) turned the Footer off at 1. `EvInsM.load` now applies the Footer and its rule (`foot`, `fn`) from the top level for every amount. The Builder's live copy re-pushes the panel's Footer and rule 80 ms after it loads an amount.
