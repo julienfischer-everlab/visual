@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3432 · Insights: carousel Card size S / M / L / XL (Card interactive sizes)
+
+"Below the list-format carousel, I need the carousel card size ... all the sizes of the card interactive. I want S, M, L, XL."
+
+- **Tweak** `stInsCarSz` (Tweaks → Insights, right under List format, shown with Carousel only: `.tkInsCarSz`): S, M, L (default, the size since v3429), XL = the Card interactive master's `evCardIs-sm/md/lg/xl` (`ISIZES`: padding space/xs, sm, md, lg and corner radius/lg, 2xl, 3xl, 4xl; measured 12, 16, 20, 24 for both). The master also has 2XS and XS; left out, as asked.
+- Cards take it when drawn (`window.__insCsz()` in `mk`) and again on change (the List format `ap()` swaps the size class on every `.ovcar > .ovExp`, Inline still removes it).
+- **Insights page** (Style group) and the **Builder** (Insights group): a "Card size" row from `INSC` (`moInsCarSz`, `data-icsz`, shown with Carousel only), driving the same Tweak. Saved with Save setup (`EvInsM` `csz`), so each version keeps its own.
+- Checked (src and dist): S 12/12, M 16/16, L 20/20, XL 24/24 padding / corner on the cards; Inline hides the row in the panel and in Tweaks.
+
 ### v3431 · Insights page panel: Version 1 / 2 on top, Items, Style (no big Tweaks group)
 
 "I need two versions on the top ... for each version, I should be able to save the collection of tweaks ... I want a tweak group items ... the number of items, the list of items, the way to add insights and reset. Below, another tweak group, which is the style. Put everything else under that."
