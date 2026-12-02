@@ -5,6 +5,12 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3491: Insights flow Welcome, one result intro per service (Tweaks → Content → Service)
+
+- "Do you manage a way to have every intro page per service?", "I just want to tweak. I can switch the page on the intro welcome and the Insights flow": the Intro / Outro screens of the Insights flow (key `ar:…`, the Welcome / What to expect, EvScrOv) get a **Service** row at the top of Tweaks → General layout → Content: Template, Advanced Blood Testing, Past records, DEXA scan, Whole body MRI, Heart CT, VO2 max, Skin check, Microbiome (`window.EvSvcIntro`: tag, title, line, picture key).
+- A pick fills Tag, Title and Line and the picture (`vis: 'svc:<EvSvcImg key>'`, Medium Picture; `ArPic.rec` resolves `svc:` ids to the service's photo); the fields stay editable, the pick is kept with them (`svc` in EvScrOv), Save keeps it on the screen (or in its context). Template: the template's words and picture again. Button untouched.
+- Checked: on the Insights flow's Welcome, Whole body MRI → tag "Whole body · 40 minutes" and the MRI photo; Template → "89 biomarkers analysed" and the hero again.
+
 ### v3490: Flow panel, Add branch between the report's screens
 
 - "The add branch doesn't work for some items. It worked until the beginning of the list, but not in the middle of the list": the rows from Doctor note to Checkout are the report's own screens (sub-steps of Everything else we checked, `sc: 'rec'`), drawn flush like pages; the Add branch line was only drawn between top-level pages, so none there.
