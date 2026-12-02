@@ -5,6 +5,13 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3487: Connect wearables, incomplete or complete (two sub-steps, the held one shown)
+
+- "Connect your wearables. Can be incomplete or complete, one or another": `seedWear2` (once per Activation set, `psv7`) makes Connect wearables a step with two sub-steps, like Past records and the Questionnaire: `wear` **Optional** (status Incomplete, `sst todo`) and `wearok` **Completed** (`sst done`, added with base `wear`), group `gwear` named Connect wearables, both Never active (the card still stops on the Questionnaire), the group Optional (`d.opt.gwear`) and held on Optional (`d.pin.gwear = 'wear'`).
+- Which one the card shows: the held sub-step, set in Phases with its ··· "No need to be completed to continue" (purple), as for Past records' Ready in 4h. Optional: the dim outlined circle and "Optional"; Completed: the green tick and "Completed".
+- A held sub-step left Incomplete on an Optional step is drawn dim (`['lock', its name]`), not as the step to do now.
+- Checked, fresh and from a saved set: at the Questionnaire and at First insights ready, Connect wearables = Optional (dim); held on Completed = Completed (tick); the other rows unchanged.
+
 ### v3486: Insights empty state carousel at 80%, cards 32 shorter, timeline 3 rows; Activation Phase 1 + Connect wearables (Optional)
 
 - "Scale down this carousel by 20%": `--nvZ: .8` on `.ovInsNone.ovInsNoneV`; `.nvCar` and `.nvDots` take `zoom: var(--nvZ)` (title, card and dots drawn at .8); `.ovInsNvPh` is `calc(192px * var(--nvZ))` wide (154), still 32 from the right; the words' padding is `32 + 192 × nvZ + 64 − kP`; min-height = (carousel 192 + dots 30) × nvZ so the dots stay inside the card.
