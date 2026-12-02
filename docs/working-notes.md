@@ -5,6 +5,10 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3458 · "Insight activation · new flow" page killed
+
+- "You can kill this flow activation inside new flow. Kill that": the page menu's Standalone flow group no longer lists "Insight activation · new flow" (`act`). "Insight activation" (`ina`) stays. If something still asks for `act` (an old reference), the page change sends it to the Overview (`9`) instead of starting the Activation journey (`window._act.start()`). The Activation code (`window._act`, its Flow panel, `#activation`) stays in the file, but nothing starts it any more. The Journey primary card called Activation (`bj`) is a different thing and is unchanged.
+
 ## v3457 · Modules select: "Primary card + Bento"
 
 - "Rename that by Primary Card (plus Bento)": the Modules page select's Overview group now lists the Primary card builder (`mhp`) as "Primary card + Bento" (the `NEST` names). The Modules home table (`NM`) uses the same name, so the two agree. The page's own H1 (Overview primary card builder) is unchanged.
