@@ -5,6 +5,30 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3505 — Insights story on the Concierge's pacing; Concierge (sheet); story tweaks
+
+- "for insight onboarding, I need the exact same pacing as the concierge onboarding, dont reinvete the wheel. its just change of UI card in slides and COntent and img bg": `EvInsStory.ctl` rebuilt on the Concierge onboarding's carousel numbers (`res.cc`: `tAt`, `goV`/`vSwap`, its swipe, `svcFrom`'s grid, `teamFrom`'s hold).
+  - **On its own:** a step's glass pieces (`.isxR`) come in 200 ms after its title, 140 ms apart. Each rises from 14 below, blur to sharp, as `.hpCcSgC` does.
+  - **Hold:** 3200 ms once built (patterns 5.55 s, biomarkers 4.43 s). The plan holds 2600 ms after its button (6.55 s), as the specialists do.
+  - **Leaving:** all out together (.4 s, 8 up), then the next title and visual 450 ms later, from the last step round to the first.
+  - **Titles:** the incoming one waits .4 s after the leaving one (was .06 s).
+  - **Dot, swipe or arrow:** the visual goes up 40 and fades (280 ms, less if a drag already faded it). The title changes at once, and the next visual rises from 40 below 200 ms later (520 ms).
+  - **Swipe:** the titles follow the finger 1:1. The current one is gone by 64 and the next comes in beside it, with the edges masked. The visual fades with the drag (down to .25). Past 48 it moves on; short of that it springs back.
+  - **Containers and fades:** containers are `.isxV.on` / `.in` / `.out`, reset at once (`.isxRst`) when put away. The fades sit on the glass pieces, never on their box.
+  - **Patterns card:** the card is one glass piece.
+  - **Confirm plan:** now a transition, so it can leave with the rows.
+  - **Tweaks:** Step time removed (the pacing is the Concierge's); Autoplay kept.
+- **Player cleanup:** each sheet stops only its own player. A redraw's closing sheet no longer stops the new one's or keeps its own running.
+- "Also create a standalone page using the SAME content and exp but inside a sheet" (Concierge flow screenshot): new page **Concierge (sheet)** (`ciSh`, `#concierge-sheet`).
+  - It is the same screen, `_hp.past(1, true)`, in the Sheet wrapping that the Overview's Concierge card uses (`hpBs hpPrSh`: a bottom sheet on the phone, the floating modal on the desk).
+  - Its Flow is the Concierge's (Intro, Bubble speech, Services, Specialists).
+  - Buttons: Try concierge, then Try it later.
+- "Push down the content to be 64px from footer": the sheet's body fills the space left and sits at its foot, with no bottom padding of its own. `.isxSh` keeps 64 under the dots, phone included (the old rule skipped `data-ph`). Measured 64 at XS and M.
+- "Increase biomarker card padding +8px": `.isxBi` padding is 8 more on screen on every side (`calc(8px / --isxZ)`).
+- "scale up all visual by 1.2x": `--isxZ` .6667 → .8.
+- "Remove the badge Optimal etc. just keep the range": `.isxBi .bioR > .st` hidden (`!important`: the Biomarker master's `:is(#phone, .evBio)` rules carry ID weight). The range sits alone, centred on the card.
+- "+12px padding card": `.isxCard` padding is 12 more on screen (`calc(16px + 12px / --isxZ)`).
+
 ### v3504: the Insights story page is a sheet; both CTAs pills
 
 "Insight story as a sheet." Then: "Both CTA full rounded."
