@@ -5,6 +5,13 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3490: Flow panel, Add branch between the report's screens
+
+- "The add branch doesn't work for some items. It worked until the beginning of the list, but not in the middle of the list": the rows from Doctor note to Checkout are the report's own screens (sub-steps of Everything else we checked, `sc: 'rec'`), drawn flush like pages; the Add branch line was only drawn between top-level pages, so none there.
+- Now (`__flowPanel`, `unit(r)`: a row with an id, not top, not a level-2 sub-step, not a copy or an `alt-` entry point) the line sits between two screens of the same page too, after a screen's own sub-steps (Goal 1's habits); a branch after a screen is drawn there; its "Add a page" lists the screens of that level only (moved in, no copies); the More menu's "Add branch below" works on a screen; a screen moved into a branch takes its sub-steps with it.
+- The report follows it: `rcOffP` skips a screen in a branch not picked (Confirm plan and Checkout never), as the flow skips a page.
+- Checked on the shared setup: lines after Doctor note, Goal 1, Goal 2, Goal 3, Confirm plan; a click after Goal 1 adds Branch #1 / #2 there; Add a page offers Doctor note, Goal 2, Goal 3; Goal 2 moved in with its two habits.
+
 ### v3489: XS Schedule gone at 0; Wearables footer two lines at XS
 
 - "If 0 schedule on the access, you can remove the entire module with the title as well": `window.__schMod` (the phone's Schedule module, H2 Title group + card) marks itself `ovSchNone` (and `hidden`) when its card has no rows (`.ovBkL` / `.ovBkSl`); CSS hides it and the cell that holds it (`.ohC` in the bento, `.moPhW` in the module skeleton), so no title, no card, no gap. With bookings, as before.
