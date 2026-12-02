@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3464 · Insights Version 3 on the phone, equal row padding, Isolate centred, header title gap
+
+- **Version 3 at XS** ("For version 3 on Insights, keep the exact same card, then the SML ... we're not going to have an H2 outside the card. It's just the card directly"). `window.__insLayM()` returns `'card'` whenever `__insV3()` is on, and the module draw (`MODS.mins.draw`, `lc = ph && (V('stInsLayM') === 'card' || __insV3())`) takes the phone's Card layout for Version 3 too. So the bento's Insights cell on the phone is the same V3 card as S/M/L, with no "Recent insights" section title. A Version pick fires `everlab:insFmt` (the format listener now hears `everlab:insVerPick`).
+- **`window.__insFmt` was overwritten.** The List-format block ended with `window.__insFmt = ap;`, which replaced the Format-in-use function with one returning nothing. It is now `window.__insFmtAp`, and `__insFmt` keeps its logic (Hero on the phone's Card layout).
+- **One Insights card under the bento.** `html.ovOhB [id="dOver"] > .ovInsCard` is hidden, like the section and carousel already were: the bento draws its own. The phone's Card layout (and Version 3) showed a second card under Schedule.
+- **V3 rows' padding** ("Make sure the padding under list interactive is the same at the top and bottom, then the left and right"): `.ovInsV3I > .ovInsV3R.evLi{--liPy:var(--liPx)}`. The top and bottom came from another container's padding (20 against 12 at M); now 12 on all sides.
+- **Isolate centred** ("The bento is weirdly positioned on the bottom here. It should be centred on the screen"): `html.evEmbed.lvIso body #dOver` is a column flex box with `justify-content:safe center` and `min-height:var(--lvVisH)`. `el._lvVis` writes the copy's visible height (the frame's part inside the window) into `--lvVisH`, on resize, scroll, `skFit` and every `lvSync`.
+- **Header title gap** ("Feel like the header title doesn't have padding"): at S/M/L the first block after `.ovTop` (`.dvTop` or the bento `.ovOhBW`) gets `margin-top:var(--ctGap)`, except in Isolate.
+- Checked (Playwright, dist): M and XS with Version 3 show one V3 card with rows at 12 on every side. XS has no section title and no second card. Version 1 at XS keeps its Recent insights carousel.
+
 ### v3463 · Insights Version 3 rows, the version in the builder, Insights versions page
 
 "Just use the same badge as the version 2. And put the 12 in normal colour." · "this item should have a list gap item token, should be listed as interactive, and should be regular on the left side for the title." · "In the Primary card + Bento, I should be able to handle the version on the Insights as well, alongside the amount." · "Have a sub-subpage here when you expose the three different types: just a demo of the three different cards next to each other."
