@@ -5,6 +5,29 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3480: Page types Banner style (Overlapping / Static), the Insights empty state's two columns, Insights Onboarding (Learn more's sheet, a standalone page), the Intro's rows 24 higher
+
+- **Banner style** ("an overlapping banner or a static banner. If it's static, there are no rounded corners on the below section. When you scroll, the banner goes away on the top ... the title should be below in the content area"). A new Header group row, `bs`: Overlapping (`ovl`, the default) or Static (`static`). It shows only with Banner = Image.
+  - It lives in the Page types master (`EvScrDemo`: `C`, `S0`, the sync's hide rule, kept out of the unsaved marks like `bn`) and in the Sheet master (`EvSheet`: its `GRP` Header group, `HIDE`, `kOk`, `S0`, `o.bs`). Every sheet's Tweaks gets the row.
+  - **Static in the Page types demo** (`SB`): no Header overlap (no `hoHero` / `hoSheet`), no banner card. A `.sdStBan` (280 tall) goes right after the header group, or before the title when the title was taken out (`.sdTiOut`). Its previous sibling (the nav) sits over its top (`.sdStBanOn`, the banner's negative margin). The Header title is under it and not fixed. M and L Page / Full modal: the picture is a card (`.sdStBanCard`) at the head of the title's container, the title under it.
+  - **Static in EvSheet** (`data-shbs="static"`, alongside `data-shbn`): the non-banner layout with `.evShBanSt` (the picture, 280) at the top of the scroll, then `.evShHtW` (the H1 Title group, 24 above it) and the body. No `EvOverlap.bind`, no rounded `hoSheet`.
+- **Insights empty state, Visual** ("Reduce the width of the card of the visual slide by 48px", "The card shouldn't have any border", "the skeleton should be a rectangle", "a column on the left with the title group, the eyebrow, and the CTA. The CTA is always on the bottom", "The visual should be 32px from the edge of the card on the right").
+  - The carousel column is absolute on the card: `top: var(--kP)`, level with the eyebrow; `right: 32px`; 208 wide. The visuals are 208 × 192.
+  - The words column takes the rest: `.ovInsNone` padding-right `32 + 208 + 64 − --kP`, `min-height: 236`, so the card holds the carousel; Learn more stays at the foot.
+  - No border on the visuals' cards; skeleton bars have 2 px corners.
+  - XS (and a narrow Auto window): back in the flow, under the words.
+  - Measured at L (card 588 × 314): 32 from the right, top level with the eyebrow, 64 from the words, Learn more and the carousel both 24 from the bottom.
+- **Insights Onboarding** ("When I click Learn More, create a sheet experience with a banner on the top ... a CTA on the bottom. Got it ... create this sheet as a standalone page. Call this page 'Insights Onboarding'").
+  - `window._insOnb` (`open`, `close`, `isOpen`): an `EvSheet` (ctx `insOnb`, class `ioSheet`) in its own layer, `.ioHost`. The host is fixed over the app's viewport and framed at XS and S like `.aqWrap.aqDesk` (`--vwC`, `--bpW`, `--bpTop` / `--bpBot`, the 56 corner clip).
+  - Banner: `EvSvcImg.insOnb`, falling back to `qzCouch` (the sofa photo) until the mockup photo is added. The title over it is the empty state's Title (`#stInsEmT1`).
+  - Body: a lead line; How it works (H2), three static List item rows (`EvListI`, an icon disc plus the H3 Title group): Capture patterns, Spot what to focus on, Get a personalised plan; a note card.
+  - Footer: Got it alone (`secondary: false`).
+  - Its Tweaks: `.tkShSet[data-sh-ctx="insOnb"]`, the Sheet props, with `data-sh-def="bn:image fa:one"`. An `EvCtx` entry (`up('.ioHost .evSh.ioSheet')`) hands Tweaks to it while it is up; a change draws it again (`evsheet:tweak`).
+  - Page menu: Standalone flow → Insights Onboarding (`insOnb`; the docs go first). `__pageVal` reads `html.ioOn`. Its hash is `#insights-onboarding` (a reload opens it; closing clears it). Another page closes it.
+  - Learn more (`.ovInsNvMore`) opens it (was the insights flow).
+  - Checked at L (a 544 × 640 modal, `data-tk="insOnb"`, Got it closes it and clears the hash) and XS (a bottom sheet in the 393 frame).
+- **Intro rows** ("Reduce the margin top above the bullet point content by 24px"): M and L, the intro body holding rows (`.hpGfBody:has(.hpGfDet)`) has `padding-top: 16px` (was 40).
+
 ## v3479: the Visual empty state without the phone (256 × 192 cards, 48 from the right, no 70/30)
 
 - "Remove the frame of the phone, keep only the body, and make this card wider. The card should be 256 wide and 192 high. The text on the top should be regular in one line, and the carousel below. The margin-top and margin-bottom of the card should be 24px"; "the carousel system on the right side is 48 px from the right side. The left column should be adapted"; "There is no 70/30% anymore."
