@@ -5,6 +5,23 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3479: the Visual empty state without the phone (256 × 192 cards, 48 from the right, no 70/30)
+
+- "Remove the frame of the phone, keep only the body, and make this card wider. The card should be 256 wide and 192 high. The text on the top should be regular in one line, and the carousel below. The margin-top and margin-bottom of the card should be 24px"; "the carousel system on the right side is 48 px from the right side. The left column should be adapted"; "There is no 70/30% anymore."
+- Layout: `.ovInsNone.ovInsNoneV` is a wrapping flex row with `gap: 24px 64px`.
+  - The words and Learn more sit in a new `.ovInsNvC` column (`flex: 1 1 160px`); it takes whatever is left.
+  - `.ovInsNvPh` is now just the carousel column: `flex: 0 0 256px`, `margin-right: calc(48px - var(--kP, 24px))`, so it sits 48 from the card's right edge whatever the card's padding.
+  - Too narrow for both columns (XS), the carousel drops under the words.
+  - Measured: L 588 card → words 196 wide, gap 64, carousel 48 from the right; S 552 → words 160; XS 361 → stacked, 24 between.
+- No device: `.ovInsNvDev`, `.ovInsNvVp` and `.ovInsNvSt` are gone, and so is the 2× stage. Everything is drawn at real size now, since the visuals have no small type any more.
+- Each slide: `.nvT` (14/20, regular, one line, a 20 px box), 24, then the `.nvVis` box at 256 × 192 on all three slides. `.nvDots` sit 24 below (6 px dots, the slide shown 18 wide).
+- The visuals' cards sit on the Insights card: `rgba(255,255,255,.05)` with a 1 px `.06` inset; light mode `rgba(0,0,0,.04)` / `.06`.
+  - Signals: a skeleton label, the chart (clip-grown), a three-line key.
+  - Biomarkers: three 64 px rows (14 × 3 range dashes, a 40 × 12 status).
+  - Timeline: four 40 px cards, a 24 px rail, 24 px thumbnails.
+- The subline clamp is now 3 lines (was 2), since the words column is narrower. Fewer words bring it back to two.
+- The loop was watched live for 13 s: one redraw right after the setup clicks, then 1 → 2 → 3 → 1, 4 s each.
+
 ## v3478: Insights Max shown, Unlock more rows with Grid only, no Empty state card, the empty state's phone as a carousel
 
 - **Max shown** ("below the quantity, I need quantity max shown ... 1, 2, 3, 4, 5, 5+. This is going to define when the 'See more' appears on the top right"). Primary card + Bento, Insights group: a `Max shown` row under Amount (`moInsMaxB`, `data-bwmx`), shown once there are insights. It sets both `stInsLimD` and `stInsLimX` (one Max for every size). Those selects now offer 1 to 5 and 5+ (value 6, the default); `__insLim` reads 6 as every one (99). Modules → Insights keeps its own Max · S M L / Max · XS rows, now with 5+. Checked: Amount 5, Max 3 → 3 rows and See more; Max 5 or 5+ → no See more; Amount 4, Max 2 → 2 rows and See more.
