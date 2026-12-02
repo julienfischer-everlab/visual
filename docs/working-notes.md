@@ -5,6 +5,13 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3475: Max in the bento panel; Wearables card sized up; V3 count of every insight
+
+- **Where See more shows** ("where to see more if the number of items exceeds the limit"): Version 3's See more sits in the title's right slot. It shows only while the Amount is over the Max (5 with Max 3, 3 with Max 2). Modules → Primary card + Bento → Insights now has Max · S M L and Max · XS beside Amount, the same Tweaks as Modules → Insights, so it can be seen there.
+- **Wearables footer card** ("Size up the card here and put the text regular"): the Card interactive master's xl size (padding and corner `--kP` / `--kR`, 24 at this size; 68 tall). The grid tile's own 8 / 12 padding no longer overrides it. "Unlock more insights" at the regular weight token.
+- **Version 3 count**: the span adds up every insight in the Amount, including the ones past the Max (`window.__insAllItems`), e.g. 43 with five insights shown three at a time.
+- The title is the Title group master at H2 (`EvTitle`, `data-lv="h2"`, 20 / 24). "N new insights" is a tertiary-colour span inside it. INSIGHTS above is the card's own label.
+
 ### v3474: Insights "Followed by" word; Version 3 title "Your weekly health update"
 
 - **Followed by** ("another word that follows the name of the service ... DEXA scan analysis, or report, debrief, results"): each insight in Modules → Insights → List has a Followed by select under Service: None, Analysis, Report, Debrief, Results, Review, Summary. `EvInsList.nmOf(it)` = the service's name + its word. It feeds the copy (New insights from your DEXA scan analysis), the source name (`cards().src`: Source + count's title) and Version 3's rows.
