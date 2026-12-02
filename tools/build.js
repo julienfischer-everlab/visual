@@ -47,7 +47,7 @@ const tagOf = ref => /\.(mp3|m4a|wav)$/i.test(ref) ? '' : ';as=' + ref.replace(/
 // page, not data URIs: dist/index.html has to stay under the artifact's 16 MB.
 // Copied to dist/assets/... and published as the artifact's own files at the
 // same paths (dist/external.json lists them for the publish's files map).
-const OUT = ['async/hero.webp', 'overview/svc-microbiome-cover.webp', 'overview/plan-nutrition.webp', 'welcome/everlab-mark-spin.webp',
+const OUT = ['overview/ins-onb.webp', 'async/hero.webp', 'overview/svc-microbiome-cover.webp', 'overview/plan-nutrition.webp', 'welcome/everlab-mark-spin.webp',
   'overview/svc-microbiome.webp', 'overview/avatar.png', 'plan/activity-hero.webp', 'overview/plan-physical.webp', 'overview/plan-dexa.webp',
   'overview/plan-mri.webp', 'overview/screening-bg.jpg', 'overview/plan-consult.webp', 'gift/living-room.webp', 'overview/task-cover-c.webp',
   'reports/globe.webp', 'overview/status-consult.webp',

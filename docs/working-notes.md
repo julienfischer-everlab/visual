@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3492: Insights Onboarding in the Intro template's style, the phone photo as its banner
+
+"Use the same style as the intro template." (with the phone-in-hand photo and the How it works rows)
+
+- **Banner**: the phone in a hand, `assets/overview/ins-onb.webp` (1418 × 1158, 151 KB), `EvSvcImg.insOnb`, the sheet's banner (the sofa stand-in is gone). The build keeps it as its own file (OUT list in tools/build.js), so the page grows by about 300 bytes; the artifact publish carries it in its `files` map.
+- **Rows master**: `window.EvItRows` (next to `EvSvcImg`) is now the Intro / Outro template's rows: `IC` (its filled icons: find, calm, talk, plus focus, a target with its ring cut out, and plan, a clipboard with its tick cut out) and `html(rows, cls)` → `ul.arDbcL` (a 52 disc, the title over its line). The template's What to expect (`dbcBullets`) reads its icons from `EvItRows.IC`; the sheet's How it works draws `EvItRows.html(ROWS, 'ioRows')`.
+- **CSS**: the template's row rules now read `:is(.arSheet, .ioSheet) .arDbc…` (one set of numbers for both). `.ioSheet` sets `--ar-ink` (white in Dark, black in Light). The sheet's own `.ioRow` / `.ioIc` rules are gone.
+- Checked at L, XS and XS Light: banner 393 × 280 at XS, rows 52 discs, 18 between rows and between disc and text, 12 inset, ink white / black.
+
 ### v3491: Insights flow Welcome, one result intro per service (Tweaks → Content → Service)
 
 - "Do you manage a way to have every intro page per service?", "I just want to tweak. I can switch the page on the intro welcome and the Insights flow": the Intro / Outro screens of the Insights flow (key `ar:…`, the Welcome / What to expect, EvScrOv) get a **Service** row at the top of Tweaks → General layout → Content: Template, Advanced Blood Testing, Past records, DEXA scan, Whole body MRI, Heart CT, VO2 max, Skin check, Microbiome (`window.EvSvcIntro`: tag, title, line, picture key).
