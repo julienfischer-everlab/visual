@@ -5,6 +5,25 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3455 · Overview Tweaks trimmed to what the modules don't own; Braze off by default; empty state card; builder page fixes; overlays −10%
+
+- **Overview Tweaks** (CSS only; the selects stay in the page because the module pages drive them):
+  - Insights: only Amount ("On the overview, I just need to be in control of the amount of insights ... The rest is handled by the module by itself").
+  - Scheduled: only Items ("Same for schedule. just the amount").
+  - Primary card: only Object (which card of the collection) and its step rows: Activation state, Microbiome, MRI, Blood test step, State ("switch between the primary card collection ... and the steps as well").
+  - Bento: gone (`.tkBentoGrp`; "You can remove the bento ... the primary card is handled by a specific module").
+  - Past result card: gone (`.tkRecPart`).
+- **Braze marketing card off by default** ("appears by default, and when I see, the tweak is off").
+  - `#stOvOff` starts as `cc`, so the section switch is off.
+  - The Overview header module's bento (journey Overview) used its own `bz` pick and drew the Hero marketing cell whatever the switch said. `ovOhB` now sets `bz: off` while `cc` is switched off, and redraws when the switch changes.
+- **Insights, Empty state card** (Yes/No; "a card full width and with a dashed line, like a dashed divider border token, divider token colour").
+  - A new Insights module control (`INSC` `moInsEcd`) sets the Tweaks select `stInsEmCd`, which toggles `html.insEmCd`. It is saved in the Insights master (`ecd`).
+  - `.ovInsNone` becomes a full-width card: 1px dashed `--t-components-divider-100`, radius `--kRin`, in the Overview, the module's instances and the copies.
+- **Builder page**:
+  - With Isolate on, the page title (`.dhBT`, "Overview primary card builder") is hidden at every breakpoint. The builder element itself carries `.moIso`, so the rule is now `.moIso .dhBT`.
+  - The doc pages' live right panel is fixed to the page's edges (`top: var(--barH)`, bottom 0, right 0) and takes the full height while the doc scrolls under it ("The right panel should always be fixed, taking the whole height of the screen").
+- **Insight visuals**: every overlay chip 10% smaller (`SC` 1.32 → 1.188; "Reduce the overlay size by 10% ... For all of these systems").
+
 ### v3454 · Intro template: rows +32 at S M L, the footer stacked on the phone; the Overview bento's right column as the module's
 
 - **Intro / What to expect (V3, `.arDbfWt`)** ("add margin-top: 32 on the content bullet point. on S M L"): `.arDbcL` gets `margin-top: 32px` at S, M and L. This comes on top of the stack gap and, at M/L, the title group's 16 below.
