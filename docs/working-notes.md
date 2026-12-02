@@ -5,6 +5,12 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3489: XS Schedule gone at 0; Wearables footer two lines at XS
+
+- "If 0 schedule on the access, you can remove the entire module with the title as well": `window.__schMod` (the phone's Schedule module, H2 Title group + card) marks itself `ovSchNone` (and `hidden`) when its card has no rows (`.ovBkL` / `.ovBkSl`); CSS hides it and the cell that holds it (`.ohC` in the bento, `.moPhW` in the module skeleton), so no title, no card, no gap. With bookings, as before.
+- "Put two lines here: title, subtitle, and put the orange dot on the right side on XS": the Wearables footer (`__insCtx`, Footer style Wearables) wraps its words in `.ovInsCtxWL`; at XS (`body[data-bp=xs]`, `.moXs`, Auto under 560) the card is a grid: Unlock more insights (16/24) over Connect wearables (14/20, secondary), the dot in a column of its own at the right, centred on the two lines. S / M / L unchanged (one line, dot before the words).
+- Checked: XS footer 342 × 88 (title row 1, words row 2, dot at the right); desktop unchanged; an empty Schedule module and its cell `display: none`, one with a row shown.
+
 ### v3488: Connect wearables, the flow's start (Not completed, white circle)
 
 - "The flow should start here, on the non-completed steps. The state should be the non-completed. The circle should be white": `seedWear3` (once per Activation set, `psv8`) takes Passive off Connect wearables' first sub-step (`wear`, the card can stop on it, selectable) and names it **Not completed**; its Completed sub-step (`wearok`) stays Passive. Fresh sets get the same from `seedWear` / `seedWear2`.
