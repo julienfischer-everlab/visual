@@ -5,6 +5,12 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3482: Welcome rows 24 under the line (the screen you were looking at), Suggested items folded fully rounded
+
+- **Wrong screen before.** v3480 / v3481 moved the "gift" Intro list (`.hpGfBody .hpGfDet`), but the screenshot is the insights flow's **Welcome** (`.arSheet.arWtw`: badge, title, line, `.arDbfWt > ul.arDbcL` rows, See results). Only reproducible with the shared setup: a local run opens the defaults (the gift card), so the probe now loads `tweaks/shared` (`everlab:tkAll`) and the `masters/*` docs from the artifact's database into localStorage before the page boots.
+- **The gap.** Line to rows was header `padding-bottom` (inline, 56 at S, 72 at L) + the stack's `-16px !important` + the rows' `margin-top: 32px` (S/M/L) = 72 / 88. Now at S/M/L (not the phone layout): `.arPgW > .arHt:has(~ .arStack.arDbfWt)` padding-bottom `40px !important`, rows margin-top 0: 24 under the line ("Reduce the margin top above the bullet point content by 24px", then "still reduce by a 24px"). XS keeps its bottom-stacked rows (`margin-top: auto`).
+- **Suggested items, folded.** The Line header (`.t3CiHd`, radius 30 30 0 0) keeps square bottom corners when its list is gone; folded (`.t3SgGrp.t3SgCol`) it is `var(--t3R)` (28) all round ("rounded on all edges when it's collapsed"); the rule needs `html` and the doubled `.t3CiHdW` to beat `html :is(#tl3, .tlSide) .t3CiHdW.t3CiHdW:not(.t3CiHdF):not(.t3CiHdB) > .t3CiHd.t3CiHd` (the top-only corners).
+
 ### v3481: Insights carousel polish, explainer sheet closes in the live copy, Static banner on the container top, Intro rows, Flow branch band
 
 - **Carousel (Insights empty state, Visual).** 5 s a slide ("Keep 1 more second in the slide delay"): a 15 s loop, every keyframe moved so the fades, the chart's growth and the rows keep their seconds. Slide title Body 300 regular (16 / 20), 12 above its card ("Make the title closer by 12px"); `.nvCar` 224 (20 + 12 + 192).
