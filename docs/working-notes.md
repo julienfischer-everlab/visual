@@ -5,6 +5,17 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3499: Insights story slide 2 on the real Biomarker item, three cards
+
+"Use our real biomarker item inside 3 cards."
+
+- Slide 2 (Know what matters most) dropped its own ApoB / Vitamin D card (`isxBr`, `isxRng`, `isxBdg`, `isxWhy`, gone with their CSS). It is now `.isxBis`, three `.isxCard.isxBi.evBio` cards, each holding `window.EvBio.row({ name, st, val, date })`, the Insights page's Biomarker item (name, value | date, the range bar with its marker, the status badge): ApoB out of range, LDL cholesterol suboptimal, Vitamin D optimal. They come in one after another (`isxR`, `--k` 0/1/2).
+- Card: padding 0 16 (the row's own 16 top and foot), corner 24 like the plan rows, no rule under the row.
+- Over the video the row is the dark mode's in both themes: `.isxBi` pins `--rg*` and the `--t-*-range-*` badge tokens to their dark values; the name is #f2f2f2, the sub 60% white, the marker line light.
+- Light mode: the banner fades to white under the UI, so the 12% white glass (v3498) disappeared there. In Light the story cards and plan rows now use `rgb(36 34 32 / .78)` glass, keeping the white text and chart readable.
+- Checked in the Insights Onboarding sheet, Dark and Light: three cards 51 tall on screen, badges and colours as above. No errors.
+
+
 ### v3498: the Insights story's cards on the services tiles' glass
 
 "Use the same card style as the services one. No border no shadow."
