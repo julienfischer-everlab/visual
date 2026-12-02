@@ -5,6 +5,20 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3478: Insights Max shown, Unlock more rows with Grid only, no Empty state card, the empty state's phone as a carousel
+
+- **Max shown** ("below the quantity, I need quantity max shown ... 1, 2, 3, 4, 5, 5+. This is going to define when the 'See more' appears on the top right"). Primary card + Bento, Insights group: a `Max shown` row under Amount (`moInsMaxB`, `data-bwmx`), shown once there are insights. It sets both `stInsLimD` and `stInsLimX` (one Max for every size). Those selects now offer 1 to 5 and 5+ (value 6, the default); `__insLim` reads 6 as every one (99). Modules → Insights keeps its own Max · S M L / Max · XS rows, now with 5+. Checked: Amount 5, Max 3 → 3 rows and See more; Max 5 or 5+ → no See more; Amount 4, Max 2 → 2 rows and See more.
+- **Unlock more rows with Grid only** ("only show when it is grid"). Modules → Insights → Unlock more: Health profile, Past results, Tile icon and Tile status show only with Footer style Grid. Health data stays with Wearables, because the Wearables card reads it (Connect / Connecting / Connected). The quantity rule (the three task rows only with None yet) and the Grid rule are now one condition, so neither undoes the other.
+- **No Empty state card** ("Remove that on the insight"). The Yes / No row is gone from Modules → Insights and from Tweaks, along with `html.insEmCd` and its CSS. Older saves that still carry `ecd` are ignored (`set1` skips a missing select).
+- **64 between the columns** (Visual empty state). The text column's right padding is `calc(30% + 60px - .4 * var(--kP, 24px))`. With the phone at `70% + 4px` of the card, the text ends exactly 64 before it, whatever the card's padding. Measured: 63.98.
+- **The phone as a carousel** ("Just focus on the centre visual ... Need a carousel navigation below, and each card should have a small title above"; "all visuals have the same size"; "fade in, fade out"; the chart grows "left to right", biomarkers and timeline "row by row").
+  - No screen headlines. Three slides stacked in `.nvCar`: a small title (`.nvT`: "Capture patterns", "Spot what to focus on", "Get a personalised plan"; up to two lines, set in a fixed 52 px box so the visual stays at the same height), then one `.nvVis` box of the same size on every slide (304 × the width, stage px; 126 × 152 on screen at L). Under them, `.nvDots`, the slide shown as a wide white pill.
+  - One 12 s loop, 4 s a slide (`nvFd`, delays 0 / -8 s / -4 s so nothing waits on a fill): fade in, hold, fade out.
+  - Slide 1: the signals card. Its three curves are revealed together left to right by a `clip-path` on `.nvChW` (`nvGrow`); the end dots are HTML, so they stay round.
+  - Slide 2: the biomarker card, its three rows in turn (`nvR1` to `nvR3`).
+  - Slide 3: the timeline's four cards top to bottom (`nvR1` to `nvR4`), no doctor's note row.
+  - Reduced motion: slide 1, still. Light mode: dark title and dots (`nvDtL`).
+
 ### v3477: Insights empty state Visual: two columns, a phone of three screens
 
 ("Put the visual on the right side. It can bleed outside the card ... the title ... with a simple two-line subline and 'Learn More' at the bottom of the card ... First column: 70%, Second column: 30% ... the mobile should sit from 24px on the top of the card ... show a few screens"; "This can be the first screen ... The biomarker one: show more biomarkers, like three biomarkers. The title can be very generic.")
