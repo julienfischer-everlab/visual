@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3471: Questionnaire back on Activation; Add branch between phases; phase cards with a gap, the current one blue; fainter sub-step line
+
+- **Questionnaire** ("The activation card: the questionnaire is missing. The questionnaire has two states: not completed and completed, dropped off and completed. The flow on this activation card will start at the questionnaire not completed"): `seedQuizGrp` (psv5, once per Activation set, never a copy's) makes Questionnaire one step with sub-steps Not completed (`quiz`), Dropped off (`sqdrop`, status drop) and Completed (`sqdone`, status done, passive), right after Past records. Health profile and Past records being passive, the card starts on Questionnaire · Not completed. The set v3470 reset had the Questionnaire in Removed: it comes back (the reset's signature: psv4, quiz and plan hidden, no own phases). v3470's reading of "this questionnaire is not related to this" was wrong.
+- **Add branch between phases** ("I need to be able to add a branch between the face ... two setups or three setups ... On branch one, I can have three steps, and on branch two, I can have ten steps"): in Edit, `.moPhInsBr` between every two blocks of the Steps panel (a phase, a branch group); a press adds a phase there (`addPhase(o, at)`) and makes it a branch group with a sister (`addBranch`): Branch #1 and #2, each its own phase to fill; + adds a third (at most three now). The branch card, tabs, condition and Add phase to Branch #n were there already (a phase's ··· → Add a branch).
+- **Phase cards** ("What is this divider between the face? Remove this. I just want a gap between the card face"): two phases' grounds overlapped 6 px (`.moPh + .moPh { margin-top: -6px }`), the doubled 4.5% read as a band; in the Steps panel no overlap now, 8 between the cards.
+- **Current phase blue** ("I want the current phase to be highlighted in blue, the current block phase"): `section.moPh.moPhCur::before` blue 12% with a 1px blue ring.
+- **Sub-step line** ("Indentation shouldn't bleed into the item on top ... less opaque by 60%"): `.moPhSubLi::before` top 0 (was -6), .136 white (was .34).
+
 ### v3470: each primary card its own phases; Activation restored; Insights V3 See more; mini card blur 32; no Insight activation page
 
 - **Each card its own phases** ("Every time I change the card on the top, the content below should relate to the card on the top that is selected. If I save this card, I save only this card"). Copies of a card (EvPcCards.add) used to share the steps store (`everlab:pcSteps`) of the card they were made from, so editing the phases of a copy of Activation (the user's "Check-in" copy) rewrote the Activation card itself. Now `EvPcSteps` resolves the store by the card in hand:
