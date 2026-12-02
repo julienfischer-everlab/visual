@@ -5,6 +5,11 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3474: Insights "Followed by" word; Version 3 title "Your weekly health update"
+
+- **Followed by** ("another word that follows the name of the service ... DEXA scan analysis, or report, debrief, results"): each insight in Modules → Insights → List has a Followed by select under Service: None, Analysis, Report, Debrief, Results, Review, Summary. `EvInsList.nmOf(it)` = the service's name + its word. It feeds the copy (New insights from your DEXA scan analysis), the source name (`cards().src`: Source + count's title) and Version 3's rows.
+- **Version 3 title** ("Change the title of the insights widget to 'Your weekly health update' and, as a span, '38 new insights'"): `__insV3T` is "Your weekly health update", then the grey span (`.ovInsV3W`) "N new insights". N is the sum of the counts in the rows shown (6 + 24 + 8 = 38 with past records, pathology blood test and DEXA scan; 35 with the default third, Apple Watch). The phone's H2 (`__insMod`) uses the same title.
+
 ### v3473: Flow panel branches
 
 "Where's the flow branch system here?": the Flow panel (left, on a flow) now branches. It works on the flows that can be rearranged: the insights flow (`ar`), Send a gift (`sgf`) and the Check-in (`qci`).
