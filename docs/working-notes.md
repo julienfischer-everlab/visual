@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3488: Connect wearables, the flow's start (Not completed, white circle)
+
+- "The flow should start here, on the non-completed steps. The state should be the non-completed. The circle should be white": `seedWear3` (once per Activation set, `psv8`) takes Passive off Connect wearables' first sub-step (`wear`, the card can stop on it, selectable) and names it **Not completed**; its Completed sub-step (`wearok`) stays Passive. Fresh sets get the same from `seedWear` / `seedWear2`.
+- The circle: a held sub-step left Not completed is drawn white again (the v3487 dim rule dropped); on the step itself the row is `act` (white outlined circle, Not completed).
+- A group still to come (the Questionnaire after Connect wearables) shows only the sub-step it is held on, else Next / Later; it used to take its own Completed sub-step's status and read Completed. `EvPcSteps.pinOf` exposed for it.
+- The step's button (Connect wearables, action `wear`) opens the Health data connect flow (`_hp.ina('data')`); Past records reads 3 records on it, as on the Questionnaire.
+- Checked, fresh and from the v3487 set (Phase start on it): at Connect wearables: Health profile Completed, Past records 3 records, Connect wearables Not completed (white), Questionnaire Next, First insights ready Later; at the Questionnaire: wearables Not completed (white), Questionnaire Not completed, First insights Next; held on Completed: the tick.
+
 ### v3487: Connect wearables, incomplete or complete (two sub-steps, the held one shown)
 
 - "Connect your wearables. Can be incomplete or complete, one or another": `seedWear2` (once per Activation set, `psv7`) makes Connect wearables a step with two sub-steps, like Past records and the Questionnaire: `wear` **Optional** (status Incomplete, `sst todo`) and `wearok` **Completed** (`sst done`, added with base `wear`), group `gwear` named Connect wearables, both Never active (the card still stops on the Questionnaire), the group Optional (`d.opt.gwear`) and held on Optional (`d.pin.gwear = 'wear'`).
