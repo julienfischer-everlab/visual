@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3473: Flow panel branches
+
+"Where's the flow branch system here?": the Flow panel (left, on a flow) now branches. It works on the flows that can be rearranged: the insights flow (`ar`), Send a gift (`sgf`) and the Check-in (`qci`).
+- **Add a branch**: hover the line between two pages and press "Add branch", or open a page's ⋯ menu and choose "Add branch below". A block appears after that page: a segmented tab Branch #1 / Branch #2, + for a third, and ⋯ (Rename, Remove this branch, Remove branching).
+- **Pages per branch**: under the tab sit the picked branch's pages. "Add a page to Branch #k" either moves a page of the flow into it, or adds a copy of any page (one page can be in two branches). A page in a branch has ⋯ → Move to Branch #j, or Move out of the branch. Pages drag within their branch. Double-click a tab to rename it.
+- **The flow follows the picked branch**: the other branches' pages count as off (`__flowOffOf`), so the flow skips them, as it does a hidden page.
+- **Removing**: removing one of three renumbers the rest. Removing one of two, or the whole branching, keeps the remaining (or picked) branch's pages in the flow and deletes the other branches' copies.
+- **Data**: kept in the flow's arrangement (`everlab:flowArr`): `a.br [{ id, after, n, sel, nm }]`, `a.brIn { page: { b, k } }`. A page dragged into Not used leaves its branch.
+- First insights / Past records found is not a rearrangeable flow yet, so it has no branches. It moves to the insights flow framework with #483.
+
 ### v3472: Insights footer Wearables version; Isolate on the L container
 
 - **Footer style** ("There are two versions of the footer: the insights as a tweak, more like a grid, or just wearables-focused"): Tweaks → Insights → Footer style `#stInsFootSty` Grid (the 2 × 2 under Unlock more insights, as before) or Wearables. Wearables is one Card interactive (the grid's tile, `.ovInsCtxWI`): "Unlock more insights" on the left, the dot and "Connect wearables" on the right (orange `--t-fg-sentiment-warning-100` to do, green once connected and then not pressable, "Connecting your wearables" while processing). It presses like the grid's Wearables tile (`__insAct`, `data-ins="data"`). Built in `window.__insCtx`, so the in-card footer, the XS card under the carousel and the live copies all follow. Kept in the Insights master (`everlab:insMaster`, `fsty`), redrawn on change, mirrored into the builder's live copy like every Tweak. Controls: Modules → Insights → Unlock more (Footer style, shown while Footer is Activation) and Modules → Overview header (under Footer).
