@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3486: Insights empty state carousel at 80%, cards 32 shorter, timeline 3 rows; Activation Phase 1 + Connect wearables (Optional)
+
+- "Scale down this carousel by 20%": `--nvZ: .8` on `.ovInsNone.ovInsNoneV`; `.nvCar` and `.nvDots` take `zoom: var(--nvZ)` (title, card and dots drawn at .8); `.ovInsNvPh` is `calc(192px * var(--nvZ))` wide (154), still 32 from the right; the words' padding is `32 + 192 × nvZ + 64 − kP`; min-height = (carousel 192 + dots 30) × nvZ so the dots stay inside the card.
+- "Reduce the height of the card by 32 pixels": `.nvVis` 192 → 160 (128 drawn), `.nvCar` 224 → 192. The biomarker card fits it: rows 26, divider margin 6, text lines at +16.
+- "Keep only three rows in this timeline": `s3` without the DEXA row.
+- "Add a step ... before questionnaire. Add a step: Connect wearables ... should be optional": `EvPcBj` gets `wear` (Phase 1, between Past records and the Questionnaire; `seedWear` places it once (`psv6`) in every saved Activation set, before the Questionnaire's step or group, Optional (`d.opt.wear`) and Never active (`d.skip.wear`), so the card still stops on the Questionnaire.
+- Mini card rows: an Optional step with nothing set now says **Optional** (dim circle, `['lock', 'Optional']`), passed or to come (was empty when passed, Next / Later when to come); an Optional step before its phase's start is no longer forced Completed (`always` = fix, or preHome unless Optional).
+- Checked: carousel 154 wide (right 32), cards 154×128, timeline 3 rows; phases fresh and from a saved set: Health profile · Completed, Past records · 3 records, Connect wearables · Optional, Questionnaire · Not completed, First insights ready · Next; at Ready: Questionnaire Completed, wearables still Optional.
+
 ### v3485: Insights empty state visual 192 wide; biomarker card 2 rows + divider + 3 text lines
 
 - "192px width": `.ovInsNoneV .ovInsNvPh` 208 → 192 (and the words' column padding `calc(32px + 192px + 64px - var(--kP))`), so every slide's card is 192 × 192, still 32 from the card's right edge.
