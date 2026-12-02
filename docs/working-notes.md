@@ -5,6 +5,20 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3460 · Overlay over the top edge, presets keep the Modules row, skeleton Action plan, XS Schedule module
+
+- "The top-left overlay should overlay the top as well, not just the left": in the Insight visuals library (`EvInsVis`, `at('tl')`), the top-left chip now sits out above the photo's top edge by as much as it sits out at the side: y = max(2, 57 − po(h) − 20% h). It was a quarter of the way down the photo. Every render is drawn again with it (they are drawn in memory, not stored).
+- "The preset should save the setup that we have on the row below": a preset's snapshot (`snapNow`) now holds the doc page's row as well.
+  - It records the module page shown (`_doc.cur()`, e.g. Primary card + Bento), its sub-page in the module's select (`everlab:moSub:<key>`, e.g. Collection builder) and Isolate (`everlab:moIso`).
+  - Picking the preset (`putSnap`, not a page's star put on as it opens) shows that module, then sets its sub-page and Isolate (`docRowPut`).
+  - The preset reads as changed when the row differs (`same`).
+- "Put the action plan as a skeleton for the primary card plus Bento screen": the builder's live copy (`lvSync`, `k === 'mhp'`, `html.lvApSk` in the copy) hides the Overview's Action plan (its title, its cards, Plan ahead). In its place, a container gap under the bento, sits the module skeleton's Action plan (`EvOvSk.ap`: the H2 title and a 2 × 3 grid of grey cards).
+- "On XS, break the module having a title and card below, the same as recent insights ... the container gap between the primary card, recent insights, and schedule": at XS the Schedule is a module of its own (`window.__schMod`).
+  - The H2 Title group "Schedule" is above the card (See more in its right slot when the card has more; it presses the card's own). Its type is copied from Recent insights' (20 / 24 / 570).
+  - The card has no Schedule eyebrow (`.ovBkMod > .ovBkH` hidden).
+  - Between them is the module gap. Between the primary card, Recent insights and Schedule is the bento's XS container gap (16).
+  - Used by the Overview header module's phone bento (the Overview) and by the builder's XS phone.
+
 ## v3459 · Bento cards hug their content; "Past records found" and its Flow
 
 - "Every card here should be at least its content. You should never fix the height ... or fill height if the column is smaller than another column": on the desk no card in the bento can shrink below its content any more.
