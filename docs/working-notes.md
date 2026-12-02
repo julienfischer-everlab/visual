@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3466 · Timeline: Suggested On / Off, a collapsible Suggested items group
+
+- **The Tweak** ("In the timeline view, in the timeline item, create a tweak group: suggested on and off. If you see on, just put them in a group, the same way we handle the 'Your next debrief is in 81, 87 days' (the header on the top). The header will be 'Suggested item,' and then the list below. Make this suggested section collapsible"). Tweaks -> Timeline item -> **Suggested** (`stT3SgGrp`, On / Off, Off by default). It is `T().sgg` and is in the timeline's redraw list.
+- **On.** Every list (Now, Next, Later) shows its suggested items in a group after its own items. Those are Dr Lu's suggestions (`sug`) and any item marked Suggested in the Collection (`isSg`). `sgOn` is true for every list, `sgIn` and the in-list badge (`sgB`) are off, and `sgX` / `sgL` take each suggested item out of its list into its list's group (`SG`). The group is `sugBloc(L, t)`: the check-in card's frame and header style (`ciHdC(T().cih)`, the same as "Your next check-in is in 187 days"). The header is a button (`.t3SgTg`, `data-a="sgcol"`) with the lightbulb icon, "Suggested items", the count and a chevron. An empty group is not drawn.
+- **Collapsible.** A click (or Enter/Space, it is a real button) folds or unfolds the list (`.t3SgCol`, `aria-expanded`). The chevron turns, and the list fades in when opened (no motion with reduced motion). Each list's state is kept in `everlab:t3SgCol` (this browser).
+- **Off.** Unchanged: the Collection's Suggestion format and each list's Suggested group, as before.
+- Checked (Playwright, dist, M and XS): On shows "Suggested items 3" (Liver panel recheck, Whole body MRI, Advanced lipid panel) in the check-in style. It folds to its header (50px) and opens again, and Off removes the group.
+
 ## v3465 · Insights Version 3: date as a subtitle, title above the card on the phone, no empty area; Save card only in Edit
 
 - **Date as a subtitle** ("Put the date as a subtitle"). A V3 row's slot is `.ovInsV3Tx` (the name, then the date under it in secondary, Body 200), then the count pill. `.ovInsV3L` now has two columns (`minmax(0, 1fr) auto`).
