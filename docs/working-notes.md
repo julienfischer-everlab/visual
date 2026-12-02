@@ -5,6 +5,11 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3483: Insights (Version 3) footer at the card's foot
+
+- **"foooter alwats on the bottom if enought space".** The V3 Insights card (`.ovInsCard.ovInsV3On`, flex column) put its footer (`.ovInsCtx`, Unlock more insights / Connect wearables) right under the rows; when the bento cell made the card taller than its content, the room sat under the footer. Now `.ovInsV3On > .ovInsV3{flex:1 0 auto;}`: the block of eyebrow, title and rows takes the room, the footer sits at the card's foot (24 under it, the card's padding). A card that only hugs its content is unchanged (no room to share).
+- Checked at 1600 with the shared setup and the card 160 taller: rows at the top, footer 24 from the bottom.
+
 ### v3482: Welcome rows 24 under the line (the screen you were looking at), Suggested items folded fully rounded
 
 - **Wrong screen before.** v3480 / v3481 moved the "gift" Intro list (`.hpGfBody .hpGfDet`), but the screenshot is the insights flow's **Welcome** (`.arSheet.arWtw`: badge, title, line, `.arDbfWt > ul.arDbcL` rows, See results). Only reproducible with the shared setup: a local run opens the defaults (the gift card), so the probe now loads `tweaks/shared` (`everlab:tkAll`) and the `masters/*` docs from the artifact's database into localStorage before the page boots.
