@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3503: Insights story title group 320 max
+
+"Title group max width 320px."
+
+- `.isxTs` (the stack of the three steps' title groups) is now `max-width: 320px`, centred, in the Insights Onboarding sheet and on the Insights story page.
+- Title and line both sit inside the 320: the `.isxT` 32px side padding and the title's -32px bleed are gone. Long titles wrap, balanced ("Turn insights / into action").
+- Checked: sheet and page, each visible group 320 wide (title 320, line 320). No errors.
+
+
 ### v3502: Flow panel versions replace branches
 
 "Instead of branch in flow create a versioning system at the top. Page need to be able to copy from another version like duplicate page to Version X."
