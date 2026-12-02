@@ -5,6 +5,19 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3496: Insights story UI 1.5 times smaller, the sheet's photo fading like the primary card's Top radial
+
+"Reduce the UI by 2 times, a 1.5 scale down. UI element on the slider. Make the header more fade out, similar to the primary card fade-out gradient radial."
+
+- **Story UI** (the master's `.isxUi`, so both the Insights Onboarding sheet and the Insights story page):
+  - Scaled by `--isxZ` (default .6667) from its foot (`transform-origin: 50% 100%`), so it stays anchored on the photo's foot.
+  - The 345 card now shows 230 wide (171 tall for the patterns card).
+- **The sheet's top photo** (`.ioSheet.isxOn .evShBanSt > .evShBanStImg`) wears the primary card's Top radial mask (`.hpOvCard.pcmRad > .pcMediaFull`): `ellipse 130% 100% at 50% 0%`, solid to 22%, then .86 / .66 / .44 / .25 / .11 / .03, gone at 100%. This replaces the Concierge's 47% / 112% one.
+- Checked:
+  - L: UI 230 × 171 at 157,147 in the 544 sheet.
+  - XS: UI at 81,157.
+  - Title group, dots and CTAs where they were.
+
 ### v3495: Insights Onboarding, the photo back on top with a radial fade, everything centred, CTAs side by side
 
 "That's wrong. The image should be on the top. Forget about the left column. I abandon this idea. The image should be on the top, and the text should be below, the same as the Concierge screen. The CTAs should be next to each other. Basically, everything needs to be centred in this environment, and the top should be a radial gradient image."
