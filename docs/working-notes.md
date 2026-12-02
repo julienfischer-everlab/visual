@@ -5,6 +5,21 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3459 · Bento cards hug their content; "Past records found" and its Flow
+
+- "Every card here should be at least its content. You should never fix the height ... or fill height if the column is smaller than another column": on the desk no card in the bento can shrink below its content any more.
+  - The page's own bento column (v3454): the Insights card is `flex: 1 0 auto` (was `1 1 auto` with `min-height: 0`, which let it be squeezed and clipped) and `min-height: min-content`; the Schedule is `min-height: min-content`.
+  - Every card of the column (Insights, Schedule, services, tasks, the lead row, the Past result card): `flex-shrink: 0`, `min-height: min-content`, no `max-height`. The column itself: `min-height: min-content`, `height: auto`.
+  - The lead row's two-row grid: rows `minmax(min-content, 1fr)` (were `minmax(0, 1fr)`, equal rows that could clip).
+  - The module bento (`.ohB`, the Overview header module and the Overview): a cell's card is `flex: 1 0 auto; min-height: min-content` (was `1 1 auto; min-height: 0`).
+  - Only the card that fills (the Insights, or the primary card when the right column is taller) grows. I could not reproduce the clipped Insights card from the screenshot: in my runs the row already grew. These rules make clipping impossible whatever drives the row.
+- "Rename that by past records found": the page menu's Standalone flow lists Past records as "Past records found"; the page registry label too.
+- "I need a flow for that. Each screen is a flow, a page on the flow": Past records found has its own Flow panel (`__flowPanel('pastRec')`; the registry entry now has `flow: 'pastRec'`, without which `EvCtx.flow` hid it).
+  - Intro: We found your records, We organised them, Part of your profile, So we can interpret them.
+  - Your records: Records over time, Your past records are in.
+  - The lit row follows the timed intro as it plays: each beat calls `__prxFlUpd`.
+  - Pressing a row shows that screen: We found replays the intro from its start; the other three lines are shown on their own with their visual (grid, frame, chart); the last two are steps 2 and main.
+
 ## v3458 · "Insight activation · new flow" page killed
 
 - "You can kill this flow activation inside new flow. Kill that": the page menu's Standalone flow group no longer lists "Insight activation · new flow" (`act`). "Insight activation" (`ina`) stays. If something still asks for `act` (an old reference), the page change sends it to the Overview (`9`) instead of starting the Activation journey (`window._act.start()`). The Activation code (`window._act`, its Flow panel, `#activation`) stays in the file, but nothing starts it any more. The Journey primary card called Activation (`bj`) is a different thing and is unchanged.
