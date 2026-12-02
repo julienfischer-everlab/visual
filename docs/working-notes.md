@@ -5,6 +5,49 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3494: the Insights story (the Concierge's story for Insights), merged into the Insights Onboarding sheet
+
+"Okay, duplicate the concierge experience. I want to do the same thing with the insights to explain what the insights are ... a photo in the background and then some UI overlapping the photo. The slider just moves left and right. I want to tell a mini story." Then: "This experience should replace the content in the modal, so find a way to merge the Concierge experience/Insights into the sheet."
+
+- **The master, `window.EvInsStory`** (next to the standalone full modals, after Past records):
+  - `ui()`: the three steps' UI, the empty state's three made real:
+    1. a patterns chart card (LDL cholesterol, deep sleep, resting heart rate; Bloods / Records / Wearable);
+    2. a biomarker card (ApoB above range, vitamin D optimal, their ranges, why it matters);
+    3. the plan (doctor debrief done, microbiome test, VO2 max).
+  - `slides(id)`: the three title groups (EvTitle H1, centred) and the dots.
+  - `ctl(root, {swipe, start, onStep})`: the player. The step is on `data-isx`, going back on `data-isx-back`. It plays on its own every Step time, and also moves with the dots, a swipe left or right (48px) and the arrow keys.
+  - Also `toIns()`, `cta()` and `COPY` (the Tweaks inputs).
+  - Copy:
+    - "Every result, read together" / "Bloods, past records and wearables in one place, so changes show up early."
+    - "Know what matters most" / "Each insight shows the biomarkers to watch, in range or not, and why."
+    - "Turn insights into action" / "Your doctor turns what we find into a plan made for you."
+- **Motion, the Concierge's**:
+  - The title slides 32px with blur (.9s / 1.1s); the UI slides 40px.
+  - The UI rows come in one by one, and the chart's three lines draw left to right.
+  - The dots are 6px, 20px when on.
+- **Insights Onboarding sheet** (`_insOnb`):
+  - The body is the slides (the lead, How it works and the note are gone).
+  - The story UI goes into every banner (`.evShBanSd`, `.evShBanSt`, `.evShBan`), and the player sits on the `.evSh`.
+  - Footer: Explore insights (closes, then opens the Insights tab) and Maybe later.
+  - New defaults: `tt:0 sh:full fa:stack` (with `bn:image bs:static bpo:l`).
+  - From M up: the photo is the 320 side column with the UI over its foot (288 wide), and the slides are centred in the 544 column.
+  - On a phone: the top banner is 340 tall with the UI over it, fading into the sheet; the sheet is Full height.
+  - The nav title is cut with an ellipsis before the Close.
+  - The story Tweaks group shows with the sheet (`tweaks: ['insOnb', 'insSt']`).
+  - Changing the story's words in Tweaks redraws the sheet.
+- **Insights story page** (`window._insSt`, `#insights-story`, page menu "Insights story"):
+  - The same master as an EvSolo full modal, dark, laid out with the Concierge's numbers: the photo is `40% + 64` tall, then the Concierge's fade and its desk radial mask (1280 max). The UI sits 20 above the photo's foot; the title group starts 52 under it; the dots are 44 under that.
+  - Footer: Explore insights / Maybe later (the `.hpSec` style).
+  - Its Flow is the three steps. It is registered as a full page with `tweaks: ['insSt']`, and wired into `__soloClose`, `__pageVal`, `tkExtra`, the hash handlers and the page switch.
+  - Its display rule sits next to Suggestion's, before `body[data-bp] .aqWrap.aqDesk`, so XS frames it in the phone.
+- **Tweaks**:
+  - Insights story group: Autoplay, Step time (2–10s, 4.5), Titles and Subs 1–3, Button, Replay.
+  - Insights empty state: "Learn more opens" Sheet (default) / Full modal.
+- Checked:
+  - XS, M, L, and Light (the story page stays dark).
+  - Autoplay, the dots, swipe, the arrow keys, Maybe later, Explore insights (lands on Insights).
+  - The `#insights-story` link and Learn more → Full modal.
+
 ### v3493: Sheet Banner position Top / Left / Right (a 320 side banner from M up)
 
 "Can you create a modal with the banner on the left side? ... The banner can be 320px max width, fixed width, and the content on the right side. Add this in the page type on the sheet variation banner, top left or right." (three references: the picture flush with the modal's left side, the whole height, the nav, title, text and buttons on the right)
