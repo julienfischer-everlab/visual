@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3506 — Insights story visuals: 32 from the sides, 48 over the title group
+
+- "All visuals should be 32px, 48px to the title group" (XS screenshot, the plan step high in the photo, far from the title).
+- **Where the UI sits:** `.isxUi` no longer goes in the sheet's banner. It sits in `.isxUiAt`, a zero-height box just before `.isxTg` in the body. Every step's visual (bottom-aligned) ends 48 over the title group, whatever the sheet's height, and still overlaps the photo's foot, as the Concierge's does.
+- **Width:** 32 in from the sheet's sides on screen. The body's `--evShPx` is counted back, the .8 scale is kept, and the width is capped at 400 on the desk.
+- **Measured at XS (393):** L32, R32, gap 48 on all three steps; dots 64 over the footer.
+- **M:** the floating modal is 544 wide, so the visual is capped at 400 (72 per side). Step 3 reaches 27 under the modal's top there.
+
 ### v3505 — Insights story on the Concierge's pacing; Concierge (sheet); story tweaks
 
 - "for insight onboarding, I need the exact same pacing as the concierge onboarding, dont reinvete the wheel. its just change of UI card in slides and COntent and img bg": `EvInsStory.ctl` rebuilt on the Concierge onboarding's carousel numbers (`res.cc`: `tAt`, `goV`/`vSwap`, its swipe, `svcFrom`'s grid, `teamFrom`'s hold).
