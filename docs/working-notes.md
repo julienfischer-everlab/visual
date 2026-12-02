@@ -5,6 +5,18 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3470: each primary card its own phases; Activation restored; Insights V3 See more; mini card blur 32; no Insight activation page
+
+- **Each card its own phases** ("Every time I change the card on the top, the content below should relate to the card on the top that is selected. If I save this card, I save only this card"). Copies of a card (EvPcCards.add) used to share the steps store (`everlab:pcSteps`) of the card they were made from, so editing the phases of a copy of Activation (the user's "Check-in" copy) rewrote the Activation card itself. Now `EvPcSteps` resolves the store by the card in hand:
+  - `ctx(k)` while a card is drawn (`HPC.bjFill` wraps `bjFill0`; `EvMini.todo` wraps `todo0`), else the builder's card (`window.__pcBuildCard` / `__pcBuildVis`, Modules → Primary card), else the Overview's Object (`#stPcObj`).
+  - A copy's set is `D[copyKey]` (and `copyKey~none` / `~p299` for the persona sets), first made from the set it showed till then. Every API call made with a copy's own key reads its own set (the API wrapper), e.g. `PcMedia.phaseOnly(o, pid)`.
+  - `cloneSet(from, to)` on a copy, `dropSet(k)` on delete.
+- **Migration, once (`D._own`)**: each copy of Activation keeps the sets it showed; then Activation's set for the persona in use (the one the copy's edits went into) is its own again: two phases (Get your first insights: Health profile, Past records, First insights ready; Go deeper: Add other results, Complete blood test, Lifestyle questionnaire, Insights), no Questionnaire ("this questionnaire is not related to this"), Your plan in Removed. The earlier exact Activation setup lived only in the user's browser and had been overwritten, so this is the built-in one minus those two.
+- **Insights Version 3: See more** ("if the amount exceeds the limit ... see more of the same-day schedule"): `.ovInsV3More` in the V3 title's right slot (and in the phone module's H2), shown on `html.insLimMore`; on the title's first line; a press goes where the card's See more goes. The rows already follow the Max (`__insLim`).
+- **Mini card blur 32px** ("Make sure the mini card has a blur background, 32px"): over the Top radial picture (`.pcmRad`) it was 64; now 32 like the Card master's Blur/md every other mini card has.
+- **Insight activation off the page menu** ("Kill the insights activation from the standalone page"): its `addTo` gone; its sheet still opens from the Insights card's Unlock more.
+- Pitfall: a new caller that reads phases for a card should pass the card's own key (or wrap in `EvPcSteps.ctx(card)`), not `EvPcCards.base(card)`, or it reads whatever card is in hand.
+
 ## v3469 · Insights Version 3 with no insights: the card's top padding above Unlock more
 
 - "If 0 inside, make sure the padding on the top is respected." With 0 insights the page is in its empty state (`html.insEmpty`): the Version 3 block is hidden (its rows still in it) and Unlock more is the card's first part. The v3466 rule (footer 12 under the rows) still matched, so the title sat 12 from the top against 24 at the sides.
