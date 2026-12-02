@@ -5,6 +5,41 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3507 — Title groups +48, story cards 292, plan-row padding, Footer navigation padding rule, the patterns chart, the story's own video
+
+- **Title group +48.** "Let's change the rule about the concierge and the insight story. increase the title group max width by 48px".
+  - Insights story: `.isxTs` max 320 → 368. At XS it is the body's 361.
+  - Concierge onboarding: `.hpCcT` side padding 32 → 8. The title column at XS goes from 297 to 345.
+- **Story cards 292 wide.** "The ratio is good, but reduce the width of all cards on this slider. The width should be 292".
+  - `.isxUiAt > .isxUi` is `min(292px, the sheet less 64)` on screen, at the same .8 scale.
+- **Plan rows, even padding.** "Make sure the padding is consistent across these cards".
+  - `.isxPl > li` was 8 left, 16 right and an effective 24 above and below (content-box min-height).
+  - Now `box-sizing:border-box; min-height:88px; padding:24px`: 19.2 on screen on every side, the row as tall as before.
+  - The touch moves to `right:34px`, still centred on the checkbox (dx 0).
+- **Footer navigation padding.** "Container padding, the one that is left-right, you can apply on top and bottom for every footer navigation" (Figma: `layout/container/padding/left-right` on the footer navigation's vertical padding). The footer navigation now has its left-right padding above and below its buttons; on a phone the Footer home (34) sits under it.
+  - Sheet master `.evShFt`: `var(--evShPx)` top and bottom. On a phone the bottom is plus `--evHome`, and `.evShFt > .evFtHome` gets that top margin, because `:has(> .evFtHome)` zeroes the padding. Desk 24 → `--evShPx`.
+  - Full modal `.arFoot`:
+    - Top: `var(--ctPadX)`.
+    - `--ar-foot-bottom` base (was 40): `--ctPadX + --evHome`.
+    - Phone (was `--sfFoot` 24 + home): `--ctPadX + --evHome`.
+    - Bottom sheet: `max(--ctPadX, --ctPadX + --evHome - --evShGap)`.
+    - `.arFoot > .evFtHome`: `margin-top: --ctPadX - --arFtGap`. `--arFtGap` is set beside each footer gap: 10 base, 4 hp, 12 hpCcAt, 4/8 sgm.
+  - Also changed: check-in `.qciFt`; Page types demo `.pftFt` / `.pftNav` (its zero under-nav rule removed); `.sdFt` and its home; `.glDemoFoot`; `.mdDk .mdFoot`.
+  - The Step flow's own "Footer safe bottom" (`--sfFoot`, 24) is retired: its control and token row are removed and its doc text now states the rule.
+  - Measured: phone sheet and full modal 16 over and 16 under the buttons, then the 34 home. Desk 24 / 24.
+- **The patterns chart.** "Increase the height to 32px. Make sure the dot reaches the end of the line on the chart, and put a dashed vertical line at the end of the line chart. And make sure the lines start at the same vertical. Make the legend bigger. We can stack the dot and the legend".
+  - Height: `.isxChW` is 32 taller on screen (`84px + 32px / --isxZ`).
+  - Lines: edge to edge (viewBox `8 0 264 96`), so they start under "6 months ago" and end at the right edge. End dots sit at 100%.
+  - `.isxVl`: a dashed vertical at the end, over "Today".
+  - Why the dots missed the line ends: the dash draw (`pathLength=1` with `non-scaling-stroke`) fell short on the stretched chart. It stopped 8% before the end, and 13% once the lines ran edge to edge.
+  - The draw is now a left-to-right `clip-path` reveal (1.5 s, .45 s in). Each end dot rides the reveal's edge on its own line (`ride()`: WAAPI keyframes sampled along x, same timing) and lands on the line's end: dx 0 / dy 0.
+  - Legend: stacked one a row, dot and name, 16/20 (was 12/16 in one wrapped row).
+- **The story's own video.** "The insights story: just change the image to this one. Made this video" (Sunny phone slow slide).
+  - The user's 786×1178, 5 s, 3.9 MB MP4 (with sound) is re-encoded for the 16 MB page: 520 wide, H.264 high, CRF 30, no sound, faststart. That is 158 KB, written once as `window.__isxVid`.
+  - `EvInsStory.video()` plays it (was `window.__ccVid`), framed `object-position: 50% 12%` (the phone in the hand high in the frame). The Concierge keeps its own.
+  - dist is now 16,656,254 bytes.
+  - A small source MP4 is committed under `assets/overview`, as `concierge.mp4` is: the build inlines it from there.
+
 ### v3506 — Insights story visuals: 32 from the sides, 48 over the title group
 
 - "All visuals should be 32px, 48px to the title group" (XS screenshot, the plan step high in the photo, far from the title).
