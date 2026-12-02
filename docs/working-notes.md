@@ -5,6 +5,20 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3501: Flow panel branches, a branch between a page and an in-line screen, Move to any branch
+
+"branch between these 2 impossible.." (Everything else we checked, then Doctor note). Then: "need option to move to other branches".
+
+- The cause: the Insights flow lists the recommendation screens (Doctor note, the goals, Recommendation summary, Clinical, Blood panel, Lifestyle, Confirm plan, Checkout) in place of their "Here's what we recommend" row, in line with the pages and not as sub-steps (`sub` false). `__flowPanel` still treated them as screens of the page before them ("Everything else we checked"). So there was no Add branch line between the two, a branch added below "Everything else" landed after Checkout, and a page moved into a branch dragged these screens in with it. The Check-in flow's fixed screens between its questions had the same problem.
+- The fix: `line(r)` = a top page, or a unit screen that isn't a sub-step. Each line row is its own place in the line:
+  - Add branch on the line after it (after its own sub-steps).
+  - A branch below it renders right after it.
+  - It joins a branch only by its own `brIn`. Sub-steps (`sub`: a goal's protocols, a question's follow-ups) still follow their row.
+- Move to: every row's More menu (any row that can sit in a branch: not a sub-step, not fixed, not in Not used) lists "Move to <branch>" for every branch it isn't in. With several branchings, each item also names the page its branching follows ("· after …"). Moving opens that branch's tab (`b.sel`). Inside a branch: Move to the others, plus Move out of the branch. `brPut(li, bid, k)` writes `brIn[id]`; `brMove` also opens the target tab now.
+- Add a page to a branch now also offers in-line screens (Doctor note…) with the pages. Copies are still for pages only.
+- Checked in the Insights flow (fresh arrangement): the gap after "Everything else we checked" (`·r`) is there; Add branch puts the branching right after it; Doctor note's More menu → Move to Branch #2 puts it in Branch #2 with that tab shown; inside, its menu offers Move to Branch #1 and Move out. No errors.
+
+
 ### v3500: Insights story slide 3, the plan with a tap and Confirm plan
 
 "Change the first one, buy a Advanced blood panel. First in green check. The other ones are extra $199. Need a cursor that tap on the 2nd one --> CTA appear at the end of the list Confirm plan." Then: "The 2x included and 1 extra" (with the Review my plan rows as reference).
