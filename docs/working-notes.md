@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3461 · Insights Version 3
+
+"Create a totally different version for this layout ... a big title group on the top H2 that has two lines: "You've got 12 new insights this week." ... a simple list: title on the left, badge on the right, and date ... on the left of the badge. The badge should be the same width ... a small 0.5px divider for each row."
+
+- **Where**: Modules → Insights → Version → Version 3 (`everlab:insVer` `v: '3'`). `window.__insV3()` reads it; `html.insV3` mirrors it. The Insights card format (`.ovInsHero`) only: `buildOvInsights` adds `.ovInsV3On` and a `.ovInsV3` block before `.ovInsTrack`; the hero's fill key includes `v3`, so switching redraws it.
+- **Block**: the card's eyebrow (`.lbl.ovInsEb`, "Insights"), an H2 `EvTitle` ("You’ve got <12 in positive green> new insights" / "this week." in tertiary), then `.ovInsV3L`: one grid (`minmax(0,1fr) auto auto`, column gap 16), each row `.ovInsV3R` its subgrid, so every badge is the widest one's width and the dates line up on the right. Name one line with ellipsis (Body 300, the source's name: "Pathology blood test", "Apple Watch", no "insights from your"), date Body 200 secondary tabular, badge `EvCtl.badge` tint sm (positive when New, neutral otherwise; the count or Processing). Rows 56 min, 0.5px divider between rows. A row opens the insight like the rest of the card.
+- **Hidden in V3**: the carousel track, dots, More, arrows, the card's own absolute eyebrow, list/stack. The selector carries `:not(#_v3a):not(#_v3b)` so it beats the module copies' `.moOv.moI-*` rules (they showed the carousel under the list and a second eyebrow over the first).
+- **Rows** follow Insights → Amount (5 = 5 rows); the "12" is fixed copy, as asked. The activation footer (Unlock more) still shows under the list when it is on.
+- Checked: the module demo at L (5 rows, badges 108 wide at the same x, dates right-aligned at the same x, card 442 tall, dark and light) and the Overview's bento (1 row + footer), on dist too.
+
 ## v3460 · Overlay over the top edge, presets keep the Modules row, skeleton Action plan, XS Schedule module
 
 - "The top-left overlay should overlay the top as well, not just the left": in the Insight visuals library (`EvInsVis`, `at('tl')`), the top-left chip now sits out above the photo's top edge by as much as it sits out at the side: y = max(2, 57 − po(h) − 20% h). It was a quarter of the way down the photo. Every render is drawn again with it (they are drawn in memory, not stored).
