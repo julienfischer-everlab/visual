@@ -5,6 +5,12 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3469 · Insights Version 3 with no insights: the card's top padding above Unlock more
+
+- "If 0 inside, make sure the padding on the top is respected." With 0 insights the page is in its empty state (`html.insEmpty`): the Version 3 block is hidden (its rows still in it) and Unlock more is the card's first part. The v3466 rule (footer 12 under the rows) still matched, so the title sat 12 from the top against 24 at the sides.
+- The 12px rule now applies only outside the empty state (`html:not(.insEmpty)`) with rows present. When the footer is the first thing in the card (empty state with no "None yet" placeholder, or no rows), it gets the card's own padding above it (`margin-top:var(--kP)`, `padding-top:0`). With the "None yet" placeholder, the existing rule keeps the footer 8 under it.
+- Checked (Playwright, dist, builder live copy, Version 3): 0 insights puts the title at 24 from the top and 24 from the left. With the placeholder, the footer follows it. With 3 insights, the footer is still 12 under the rows.
+
 ## v3468 · An Activation copy's step names on its own card; Grouped at the end = Suggested On, a group at the end of every list
 
 - **Where "Questionnaire" came from** ("What is the question title coming from here? I am checking on my right side"). The card's step list (`HPC.bjRows`, both the card's own `.hpActB` list and the Visual "Timeline to-do" mini module via `EvMini.todo` → `bjList`) read each step's name from the Activation card's Content (`bj:<step>.sn`). The Steps panel reads it from the card being edited (`<card>:<step>.sn`). On an Activation copy, a renamed step ("Check in") showed in the panel while the card still showed the Activation's name ("Questionnaire"). Now `HPC._ro` carries the drawn card's key: `bjFill` sets it from `c.dataset.pcObj`, `EvMini.todo` from its `o`, and `bjRows` names steps from `HPC._ro + ':' + step`. Committing a Step name (Enter, or leaving the field) redraws the card, and the live copy follows.
