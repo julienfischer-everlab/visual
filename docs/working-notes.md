@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3465 · Insights Version 3: date as a subtitle, title above the card on the phone, no empty area; Save card only in Edit
+
+- **Date as a subtitle** ("Put the date as a subtitle"). A V3 row's slot is `.ovInsV3Tx` (the name, then the date under it in secondary, Body 200), then the count pill. `.ovInsV3L` now has two columns (`minmax(0, 1fr) auto`).
+- **The empty area** ("A big empty area here", "fix that"). Between the last row and Unlock more there were 62px: the V3 block's 16 bottom padding, the footer's 4 margin and its 30 top padding, under the row's own 12. With V3 on, the V3 block has no bottom padding when a footer follows (`:has(~ .ovInsCtx)`), and the footer has 0 margin and 12 top padding: 24 in all.
+- **The phone's V3 module** ("Externalise the title here above the card and remove the eyebrow then. The module will be title group and card, the same as schedule title group card"). `window.__insMod(node)` wraps the card, as `__schMod` does for Schedule. The H2 Title group (`EvTitle`, the V3 title from `window.__insV3T()`) sits in `.ovInsModW > .ovInsModT` above the card, the module gap between. The card (`.ovInsMod`) drops its eyebrow and its own title. It applies in the bento's Insights cell at XS when Version 3 is on, and in the builder's phone skeleton.
+- **Save card only in Edit** ("In a view, there's no need to have a save card"). The Steps View/Edit puts `.moPhView` on the module page (journey cards on View). `.moPhView :is(.moCtl, .moCtlIn) > .moDmRm.moDmFt` is hidden. The Collection drawer's own footer is untouched.
+- Checked (Playwright): at XS the H2 is above the card, the card has no eyebrow, and each row shows the name with the date under it. At M the footer sits 12 under the rows. The builder's footer is hidden in View and back in Edit.
+
 ## v3464 · Insights Version 3 on the phone, equal row padding, Isolate centred, header title gap
 
 - **Version 3 at XS** ("For version 3 on Insights, keep the exact same card, then the SML ... we're not going to have an H2 outside the card. It's just the card directly"). `window.__insLayM()` returns `'card'` whenever `__insV3()` is on, and the module draw (`MODS.mins.draw`, `lc = ph && (V('stInsLayM') === 'card' || __insV3())`) takes the phone's Card layout for Version 3 too. So the bento's Insights cell on the phone is the same V3 card as S/M/L, with no "Recent insights" section title. A Version pick fires `everlab:insFmt` (the format listener now hears `everlab:insVerPick`).
