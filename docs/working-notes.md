@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3498: the Insights story's cards on the services tiles' glass
+
+"Use the same card style as the services one. No border no shadow."
+
+- `.isxCard` and `.isxPl > li` (the story's UI over the video: Your patterns, the ApoB / Vitamin D card, the plan rows) now use the Concierge Services grid tile's glass (`.hpCcSgC`): `rgba(255,255,255,.12)` with a 32px backdrop blur, text `rgb(242 242 242 / .9)`, `box-shadow: none`. The 1px inset rim and the drop shadow are gone.
+- Card corner `calc(24px / var(--isxZ, .6667))`, so it is 24 on screen like the tiles whatever the UI scale. The range thumb lost its ring, which was drawn in the old card colour.
+- Checked in the Insights Onboarding sheet on all three slides: background, blur and no shadow as set. No errors.
+
+
 ### v3497: the Insights story plays the Concierge video
 
 "Use the same video as the concierge for this one too."
