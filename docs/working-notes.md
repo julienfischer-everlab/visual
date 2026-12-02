@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3476: Insights None yet: no footer, empty state No result / Visual, the column's height
+
+- **No footer at day 0** ("If day 0, not yet, we don't display any footer"; "The footer shouldn't be here"): `__insCtxAdd` adds the footer only with 1 insight or more. None yet (`ovInsNoneC`, or the page in `insEmpty`) never has one. The Footer if less than hint now reads "1 to N-1; None yet and from N, none".
+- **Empty state: No result / Visual** ("empty state, no result component, or empty state visual ... a mockup of a phone with text that just highlights the benefit of the insights. Idea: a title, a small title, and a small subline"): Tweaks → Insights → Empty state (`#stInsEmTy`), plus Title, Small title and Subline fields shown with Visual (`#stInsEmT1-3`). Also in Modules → Insights, and in Primary card + Bento → Insights while Amount is None yet ("I need the two versions of the no result as a tweak in the primary card bento"). Kept in the Insights master (`ety`).
+  - No result: the component as it was (media icon, "Future insights will appear here").
+  - Visual: the three lines on top, and under them a phone with the Insights card it becomes (INSIGHTS, Your weekly health update, 38 new insights, rows with the green dot pills), cut at the card's foot and fading out. `window.__insNoneVis`; `__insNone` picks the version. Every drawn empty state is redrawn on change.
+- **The empty state back in the bento**: the hero card is redrawn inside the bento's column, and the observer that puts the empty state back only watched #dOver's direct children. It now watches the subtree, so the card no longer comes back with the footer alone. With Version 3 the card keeps its INSIGHTS label over the empty state.
+- **Height** ("The height should fill the height of the column based on the schedule content"): None yet on the desk, the Schedule hugs its content and the Insights card takes the rest of the column (at least 256). The Visual's phone flexes (120 to 240) so it never stretches the bento.
+
 ### v3475: Max in the bento panel; Wearables card sized up; V3 count of every insight
 
 - **Where See more shows** ("where to see more if the number of items exceeds the limit"): Version 3's See more sits in the title's right slot. It shows only while the Amount is over the Max (5 with Max 3, 3 with Max 2). Modules → Primary card + Bento → Insights now has Max · S M L and Max · XS beside Amount, the same Tweaks as Modules → Insights, so it can be seen there.
