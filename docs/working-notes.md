@@ -5,6 +5,10 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3457 · Modules select: "Primary card + Bento"
+
+- "Rename that by Primary Card (plus Bento)": the Modules page select's Overview group now lists the Primary card builder (`mhp`) as "Primary card + Bento" (the `NEST` names). The Modules home table (`NM`) uses the same name, so the two agree. The page's own H1 (Overview primary card builder) is unchanged.
+
 ## v3456 · Insights mini cards: image higher, badge left, a small dismiss
 
 - "Reduce the margin top above the image by 16px. Reduce the gap between the image and the title by 8px": the mini cards' picture (`html.insMini … .ovIllWrap:not(#_n)`) has margin-top -8 (was 8) and margin-bottom -4 (was 4). At XS that puts the picture 12 from the card top (was 28) and the Title group 12 under it (was 20). The Banner variant (`.ovVisBn > .ovImgBg`) is 16 shorter (`- 22px`, was `- 6px`), with margin-bottom 6 (was 14), so its title stays level with the Thumbnail cards' (checked: both titles at 89).
