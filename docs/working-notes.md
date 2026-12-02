@@ -5,6 +5,22 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3500: Insights story slide 3, the plan with a tap and Confirm plan
+
+"Change the first one, buy a Advanced blood panel. First in green check. The other ones are extra $199. Need a cursor that tap on the 2nd one --> CTA appear at the end of the list Confirm plan." Then: "The 2x included and 1 extra" (with the Review my plan rows as reference).
+
+- Slide 3 rows follow the Review my plan rows: the picture (40), the title on one line (15, regular), then either Included with its plain check, or the price with the Checkbox master (`.evChk`).
+  - Advanced blood panel: Included, check in green (the tubes render, `EvSvcImg.path`, contained).
+  - Gut microbiome test: $199, an empty Checkbox. This is the extra.
+  - VO2 max test: Included, check in green.
+- The tap: the Concierge's touch (the `.hpCcCur` look: a 20px frosted dot, 40% white over a 32 blur) comes in from the lower right at 1.4s, glides onto the extra's check and presses at .78 (2.72s). The check takes the Checkbox master's checked look (`rgb(var(--cInk))`, the check showing). At 3.15s Confirm plan comes in under the list, using the Button master (`evBtn evBtnPri evCtl-lg`, kept white by `.evScD`).
+- The play restarts each time the step comes in: `ctl` sets `isxPlay` on the entering `.isxV` (removed and re-added with a reflow), keeps it on the slide that is leaving so its end state holds while it slides out, and drops it from the rest. The last step is held 2.5s longer than Step time so the tap and the button read.
+- With reduced motion, the end state shows at once (extra checked, Confirm plan there, no touch).
+- `.isxV{min-width:0}` keeps the grid at the UI's width (nowrap titles had widened it 8px, off-centre).
+- Removed the old plan-row parts: `isxCk`, `isxTh`, the sub lines.
+- Checked in the sheet: the touch's centre lands exactly on the extra's check, which turns white; Confirm plan opacity 1 by 4.3s; titles fit (176 of 176). No errors.
+
+
 ### v3499: Insights story slide 2 on the real Biomarker item, three cards
 
 "Use our real biomarker item inside 3 cards."
