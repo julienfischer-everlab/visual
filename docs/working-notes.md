@@ -5,6 +5,13 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3456 · Insights mini cards: image higher, badge left, a small dismiss
+
+- "Reduce the margin top above the image by 16px. Reduce the gap between the image and the title by 8px": the mini cards' picture (`html.insMini … .ovIllWrap:not(#_n)`) has margin-top -8 (was 8) and margin-bottom -4 (was 4). At XS that puts the picture 12 from the card top (was 28) and the Title group 12 under it (was 20). The Banner variant (`.ovVisBn > .ovImgBg`) is 16 shorter (`- 22px`, was `- 6px`), with margin-bottom 6 (was 14), so its title stays level with the Thumbnail cards' (checked: both titles at 89).
+- "Put the badge on the left side, and on the right side, I need a very small dismiss icon": the label (`.evInsTag`) sits at top 10, left 10 (was right 10). The card's existing dismiss (`.ocx`, hidden on mini cards until now) is shown as a 20 circle at top 10, right 10. It has a drawn 1em X (it was the ✕ text glyph), the tertiary background and secondary ink tokens, a hover state, and `role="button"` with `aria-label="Dismiss"`. The one-insight XS layout keeps its badge above the title, as before.
+- The dismiss works in the module copies too (the Overview header bento's Insights cell, the module pages). Their capture-phase click handler used to swallow `.ocx` clicks; it now fades the card out and removes it, as the Overview's own carousel does.
+- Found, not fixed: `window.__insFmt` (the Format getter, `stInsPos` / `stInsPosM`) is overwritten further down by the List format applier (`window.__insFmt = ap`), so `__insFmt()` returns undefined. As a result, `html.insMini` is never set on the Overview page itself; the mini cards are only drawn in module copies, which compute their own format. Fixing it would change what the Overview shows, so it is flagged for the user first.
+
 ### v3455 · Overview Tweaks trimmed to what the modules don't own; Braze off by default; empty state card; builder page fixes; overlays −10%
 
 - **Overview Tweaks** (CSS only; the selects stay in the page because the module pages drive them):
