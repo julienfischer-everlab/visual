@@ -5,6 +5,12 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3508 — Insights story: 32 to the footer, 32 card to title; the first card "Past records", no badges
+
+- **32 over the footer.** "On Sheet M L Content 32px from footer", then the phone too ("Content 32px from footer"). `.ioSheet.isxOn .isxSh` padding-bottom is 64 → 32 at every size, so the dots sit 32 over the footer. Measured 32 at XS, S, M and L.
+- **32 between cards and title.** "Card group 32px from content title group". `.isxUiAt > .isxUi` bottom is 48 → 32, so every step's cards end 32 over the title group. Measured 32 on all three steps at every size.
+- **First card.** "Title card Past records. Remove right badges". The patterns card's title is now "Past records" (was "Your patterns"), and its Bloods / Records / Wearable chips (`.isxSrc`) are gone.
+
 ### v3507 — Title groups +48, story cards 292, plan-row padding, Footer navigation padding rule, the patterns chart, the story's own video
 
 - **Title group +48.** "Let's change the rule about the concierge and the insight story. increase the title group max width by 48px".
