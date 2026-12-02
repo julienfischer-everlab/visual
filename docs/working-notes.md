@@ -5,6 +5,17 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3493: Sheet Banner position Top / Left / Right (a 320 side banner from M up)
+
+"Can you create a modal with the banner on the left side? ... The banner can be 320px max width, fixed width, and the content on the right side. Add this in the page type on the sheet variation banner, top left or right." (three references: the picture flush with the modal's left side, the whole height, the nav, title, text and buttons on the right)
+
+- **Page types master**: Header group gets **Banner position** (`bpo`: Top, Left, Right) under Banner style, shown on the sheet types while Banner is Image. Default Top (`S0` of `EvScrDemo` and of `EvSheet`).
+- **The demo** (`EvScrDemo` draw): with Left or Right at M and L (`SD`), the top banner (overlap, card or static) is off and `.sdMod[data-sd]` gets a `.sdSdBan` 320 column at that side, the `.sdScr` beside it (`left` / `right` 320; the margin for a hugging or floating modal). The modal is its Max width + 320 (`min(ctw(sz) + 320px, 100% - 48px)`), so the content keeps its own width. At XS and S the picture stays on top in its Banner style.
+- **EvSheet** (the app's sheets): `o.bpo` or the master / Tweaks value. From M up, Left or Right draws the Static structure plus `.evShBanSd` (absolute, 320, full height) as the panel's first child, with `data-shsd` on `.evSh`. The panel is padded on that side and is `--evShW + 320` wide. The fixed nav and footer are moved over (`left` / `right` 320, `width:auto`, because `.evPhg` is `width:100%`). The top `.evShBanSt` is hidden. A sheet opened on a phone keeps its top banner as before. When the window crosses 720, CSS swaps the side and top pictures (both drawn).
+- **The banner rules** `.evSh[data-shbn] .evShP > .evShScr{padding-top:0}` and the nav's forced gradient now skip a side banner on the desk (`:not([data-shsd]:not([data-ph]))`), so the scroll starts under the nav like a sheet without a banner.
+- **Per-sheet Tweaks**: the row comes with Banner (`kOk`), hidden while Banner is None (`HIDE`).
+- **Insights Onboarding** starts on Left (`data-sh-def … bpo:l`): an 864 × 640 modal, the phone photo 320 on the left, the content 544. Checked at M, L, Light, Right, XS (top banner 280), and a resize from 1440 to 700 and back.
+
 ### v3492: Insights Onboarding in the Intro template's style, the phone photo as its banner
 
 "Use the same style as the intro template." (with the phone-in-hand photo and the How it works rows)
