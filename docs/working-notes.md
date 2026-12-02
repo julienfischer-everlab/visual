@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3497: the Insights story plays the Concierge video
+
+"Use the same video as the concierge for this one too."
+
+- `EvInsStory.video(cls)` builds a muted, looping, inline video from `window.__ccVid` (the Concierge's own video and its Tweaks pick: webm first, mp4 second). `EvInsStory.toVideo(root)` swaps it in for the banner photo (`.evShBanStImg` / `.evShBanSdImg`) and the story page's `.isxMed > img`, keeping the photo's class, so every banner rule (the primary-card radial mask, the size) still applies.
+- Insights Onboarding sheet: `IS.toVideo(sh.el)` before `IS.ctl`. Insights story page: `IS.toVideo(x)` on mount.
+- `object-position: 62% 50%`, like the Concierge's `.hpCcVid`. If no video is set, the photo stays.
+- Checked: in the sheet (L) and on the page, the video plays (readyState 4, not paused), the sheet keeps the radial mask, no console errors.
+
+
 ### v3496: Insights story UI 1.5 times smaller, the sheet's photo fading like the primary card's Top radial
 
 "Reduce the UI by 2 times, a 1.5 scale down. UI element on the slider. Make the header more fade out, similar to the primary card fade-out gradient radial."
