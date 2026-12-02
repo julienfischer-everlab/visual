@@ -5,6 +5,20 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3481: Insights carousel polish, explainer sheet closes in the live copy, Static banner on the container top, Intro rows, Flow branch band
+
+- **Carousel (Insights empty state, Visual).** 5 s a slide ("Keep 1 more second in the slide delay"): a 15 s loop, every keyframe moved so the fades, the chart's growth and the rows keep their seconds. Slide title Body 300 regular (16 / 20), 12 above its card ("Make the title closer by 12px"); `.nvCar` 224 (20 + 12 + 192).
+- **Chart slide.** Lines orange (#ff7a1a), white (#111 in Light), grey (#8a8a8a) ("Use orange, grey, and white"). The key's skeletons were ellipses: `.nvLeg i` (the dots' rule) also caught the `<i class="nvSk">`; now `.nvLeg i:not(.nvSk)`, so they are 2 px rounded rectangles.
+- **Biomarker slide.** No status badge; the range alone, centred in its row; one title skeleton per row (58 / 40 / 66 %). The card a grid (`auto 1fr auto 1fr auto`, one `minmax(0, 1fr)` column), the dividers `.nvBioD` half way between rows, fading in with the next row.
+- **Cards on the Card master LG.** `.nvCard` padding `--t-space-md` 20, radius 20 (radius/3xl) for the chart and the biomarkers; the timeline rows keep their own 12 ("this padding is okay").
+- **Timeline slide.** Rows 41.5 tall so the gaps are 2 less (8.7, "Reduce the gap on this row by 2px"); 16 between picture, skeleton and check (was 10).
+- **Explainer sheet would not close in the module demos.** The live copy eats every click on its document (capture, `preventDefault` + `stopPropagation`) except the builder's fake sheet `.pcGoSh`; `.ioHost` added. X, Got it and the scrim close it there now.
+- **"It's why I see this bug."** `_insOnb.open()` wrote `#insights-onboarding` into the address every time, the live copy's too, so a copy's reload booted into the standalone page. Now only `open(true)` (the page menu's Insights Onboarding, or that hash on load) writes it, and only in the top window; the hash is read only in the top window.
+- **Static banner, the template.** Page types (EvScrDemo): the title under a Static banner starts on the container top token (`.sdStBan:not(.sdStBanCard) + :is(.sdTiOut, [data-hg-part="title"])` padding-top `--ctPadY`: 32 at M, 24 at XS; was 8). EvSheet: `.evShBanSt + :is(.evShHtW, .evShBd)` the same token; the pinned title's ground (`.evPhgHd::before`, 72 up under the nav) only once pinned (`opacity: var(--evShHtK)`), it was a dark band over the picture at rest.
+- **Insights Onboarding uses it.** Its Sheet Tweaks gain `bs`, default `bs:static`. The phone-in-hand photo never reached the container (pasted images are not on disk), so the sofa stand-in (`EvSvcImg.qzCouch`) stays; `EvSvcImg.insOnb` wins once added.
+- **Intro rows.** `margin-top: -24px` on `.hpGfBody:has(.hpGfDet)` at M/L: rows top 475 (was 499) at 1920.
+- **Flow panel branch insert.** The gap li is a 12 px hover band (`::after` ±6), the line draws in on hover / focus, the 24 px pill sits on it; a click anywhere on the band adds the branch (`brClick` falls back to the band's pill).
+
 ## v3480: Page types Banner style (Overlapping / Static), the Insights empty state's two columns, Insights Onboarding (Learn more's sheet, a standalone page), the Intro's rows 24 higher
 
 - **Banner style** ("an overlapping banner or a static banner. If it's static, there are no rounded corners on the below section. When you scroll, the banner goes away on the top ... the title should be below in the content area"). A new Header group row, `bs`: Overlapping (`ovl`, the default) or Static (`static`). It shows only with Banner = Image.
