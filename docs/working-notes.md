@@ -5,6 +5,20 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3495: Insights Onboarding, the photo back on top with a radial fade, everything centred, CTAs side by side
+
+"That's wrong. The image should be on the top. Forget about the left column. I abandon this idea. The image should be on the top, and the text should be below, the same as the Concierge screen. The CTAs should be next to each other. Basically, everything needs to be centred in this environment, and the top should be a radial gradient image."
+
+- **Insights Onboarding** (`_insOnb`):
+  - It opens with `bpo: 'top'` (no side column, whatever the Tweaks hold).
+  - Defaults are now `bn:image bs:static sh:full nt:0 tt:0 fa:fill`: no nav title (the Close alone), no header title, and the two CTAs side by side (Inline fill: Maybe later, Explore insights).
+- **The top picture** (`.ioSheet.isxOn .evShBanSt`, 340 tall) has a transparent ground, and its image wears the Concierge's desk radial mask (`ellipse 47% 112% at 50% 0`: solid to 50%, .55 at 74%, gone at 100%), at every breakpoint. The linear fade (`::before`) is gone.
+- The story's UI stays centred over the picture's foot (345 wide), with the slides centred under it.
+- Checked:
+  - L: 544 × 640. UI at 62, title group at 386, dots at 502, CTAs 242 each at 560.
+  - XS: Full sheet, CTAs 175 each.
+  - The Insights story page is unchanged.
+
 ### v3494: the Insights story (the Concierge's story for Insights), merged into the Insights Onboarding sheet
 
 "Okay, duplicate the concierge experience. I want to do the same thing with the insights to explain what the insights are ... a photo in the background and then some UI overlapping the photo. The slider just moves left and right. I want to tell a mini story." Then: "This experience should replace the content in the modal, so find a way to merge the Concierge experience/Insights into the sheet."
