@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3462 · Phase 2 ends on Insights (On their way → Ready)
+
+"To remove this step on phase 2, the last step should be "Insights" ... Then there are two substeps here: ... "On their way, rotating." ... The last step will be "Completed," like "Ready.""
+
+- **Data (EvPcSteps)**: a one-time seed (`d.insV2`, on the base set `bj` and each persona copy `bj~none`, `bj~p299`) puts Phase 2's `shared` (was "Everything shared") and `deep` (Deeper insights ready) in one group `gins` named **Insights**, sub-steps **On their way** (`shared`) and **Ready** (`deep`). It does nothing when either step is already in a group, removed, or not next to the other in a phase you edited. Keys are unchanged (`shared` is still the journey's default hero step), so the card, the Insights widget's Feedback and the Flow panel keep working.
+- **Mini timeline (`_hpCard.bjRows`)**: a group's current sub-step that is a wait or a result now takes its hand-written circle: On their way the turning loop (processing), Ready the green tick. Before, a group's sub-step was always an outlined To do circle. A sub-step with its own Status (Phases ··· › Status) still wins. The blood test group (Book, Attend) is unchanged (its words are To do / Booked).
+- **Words**: `EvPcBj` `shared` is "2 · Insights on their way" in the step lists; the hand-written fallback row is "Insights"; the Flow panel's Overview row "Overview · Insights on their way". The card's own copy for the step (title, line, CTA) is unchanged.
+- Checked: rows for life (Insights · Next), shared (Insights · On their way, processing), deep (Insights · Ready, done), plan; and a browser with an older Phases save (grouping applied on load); on dist too.
+
 ### v3461 · Insights Version 3
 
 "Create a totally different version for this layout ... a big title group on the top H2 that has two lines: "You've got 12 new insights this week." ... a simple list: title on the left, badge on the right, and date ... on the left of the badge. The badge should be the same width ... a small 0.5px divider for each row."
