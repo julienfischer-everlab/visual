@@ -5,6 +5,30 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3504: the Insights story page is a sheet; both CTAs pills
+
+"Insight story as a sheet." Then: "Both CTA full rounded."
+
+- The Insights story page (`#insights-story`, page menu "Insights story") opens the story's own sheet, the one Insights Onboarding uses (`window._insOnb`: the Sheet master with the video banner, the story UI over it, the slides, Explore insights and Maybe later). It is no longer an EvSolo full modal.
+  - `_insOnb.open(solo, as)` takes the page it is up as ('insOnb' / 'insSt'), and swaps in place when the other page is picked.
+  - As the story page it sets `body.insStOn`, its label "Insights story" and its own hash.
+  - It names its page in the menu (`versionSel`) and gives back the page under it when it closes, as a full modal does. This also fixes Insights Onboarding, whose menu fell back to the Overview.
+  - It exposes `player()`, `redraw()` and `as()`.
+- `window._insSt` is now a thin wrapper (open / close / isOpen / remount) over that sheet. Its Flow panel (the three steps) reads the sheet's player, and the player's `onStep` refreshes it. The Entrance Replay brings the sheet in again from step 1.
+- Wiring changed:
+  - The page switch opens both pages through `_insOnb.open(true, v)`.
+  - The `__soloClose` list and the EvSolo branch drop `_insSt`.
+  - The registry: Insights story is `type: 'modal'` with `tweaks: ['insOnb', 'insSt']`, and Insights Onboarding is on only without `insStOn`.
+  - `__pageVal` checks `insStOn` before `ioOn`.
+- Learn more always opens the sheet. Its "Full modal" choice is hidden (both are the same sheet now).
+- "Both CTA full rounded": `.ioSheet.isxOn .evShFt .evPftB{border-radius:9999px}`, so Maybe later is a pill like Explore insights.
+- Checked:
+  - The Insights story page: sheet up, `insStOn`, menu "Insights story", `#insights-story`, video playing, Flow lists the three steps and follows a dot click, both CTAs 9999px.
+  - Insights Onboarding, then back: swaps, menu and hash follow.
+  - Overview: the sheet goes and the menu reads Overview.
+  - Insights Onboarding's menu now holds "Insights Onboarding" (it read the Overview before). No errors.
+
+
 ### v3503: Insights story title group 320 max
 
 "Title group max width 320px."
