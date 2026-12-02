@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3477: Insights empty state Visual: two columns, a phone of three screens
+
+("Put the visual on the right side. It can bleed outside the card ... the title ... with a simple two-line subline and 'Learn More' at the bottom of the card ... First column: 70%, Second column: 30% ... the mobile should sit from 24px on the top of the card ... show a few screens"; "This can be the first screen ... The biomarker one: show more biomarkers, like three biomarkers. The title can be very generic.")
+- **Left (70%)**: Title, a subline of two lines at most, and Learn more with its arrow at the card's foot (`margin-top: auto`). Learn more opens the insights flow. Tweaks fields: Title, Subline, Link (the link's words; empty hides it).
+- **Right (30%)**: the phone on the card itself (`.ovInsCard:has(.ovInsNoneV)` is positioned and clips), 24 from the card's top, 16 in from its right, bleeding out at the foot. Its screens slide one after another (14 s loop, the first repeated at the end so it never jumps back; none with reduced motion):
+  1. We've noticed a few changes worth acting on: the signals card (Your recent signals, Sep — Nov, 3 patterns identified, three curves pink / green / blue, the axis, a key of skeleton lines).
+  2. Here's what your results show: 3 biomarkers, each a skeleton name, its four range dashes with the marker, and its status (Suboptimal, Optimal, High).
+  3. Review my plan: Dr Lu's notes, then the timeline: the debrief Completed (green), three items checked, with the service photos (`EvSvcImg`).
+- **The screens are drawn at twice their size and halved** (`.ovInsNvSt`, `scale(.5)`). The browser floors small type at 12 px, which had made the 6 to 11 px words 12 and pushed everything out. The slides are clipped to an inner screen (`.ovInsNvVp`), so none show under the bezel.
+
 ### v3476: Insights None yet: no footer, empty state No result / Visual, the column's height
 
 - **No footer at day 0** ("If day 0, not yet, we don't display any footer"; "The footer shouldn't be here"): `__insCtxAdd` adds the footer only with 1 insight or more. None yet (`ovInsNoneC`, or the page in `insEmpty`) never has one. The Footer if less than hint now reads "1 to N-1; None yet and from N, none".
