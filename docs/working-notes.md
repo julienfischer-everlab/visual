@@ -5,6 +5,11 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3484: Max shown lives on the Insights widget's page, not the Primary card module
+
+- **"max shown inisght in the insight widget. not in the primary card module".** The Max shown row (1, 2, 3, 4, 5, 5+) left the Primary card + Bento builder's Insights group (Version and Amount stay there). Modules → Insights now has it in its Items group, right under Quantity, in place of the two Style rows Max · S M L and Max · XS: one Max for every size, writing both `stInsLimD` and `stInsLimX` (the Overview Tweaks rows, so See more at the top right follows). Hidden at None yet (no list to cap). It re-seats itself under Quantity on every sync, because the List row is moved after the panel is built.
+- Checked with the shared setup: Quantity 4 shows the row under Quantity; Max 3 sets both limits to 3; None yet hides it; the builder has no Max row.
+
 ### v3483: Insights (Version 3) footer at the card's foot
 
 - **"foooter alwats on the bottom if enought space".** The V3 Insights card (`.ovInsCard.ovInsV3On`, flex column) put its footer (`.ovInsCtx`, Unlock more insights / Connect wearables) right under the rows; when the bento cell made the card taller than its content, the room sat under the footer. Now `.ovInsV3On > .ovInsV3{flex:1 0 auto;}`: the block of eyebrow, title and rows takes the room, the footer sits at the card's foot (24 under it, the card's padding). A card that only hugs its content is unchanged (no room to share).
