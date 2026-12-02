@@ -5,6 +5,25 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3502: Flow panel versions replace branches
+
+"Instead of branch in flow create a versioning system at the top. Page need to be able to copy from another version like duplicate page to Version X."
+
+- Storage: a flow's store (the report's `#stArFlow` per report Version, or `everlab:flowArr` in this browser) can now hold `{ vers: [{ id, nm, a }], cur }`. `window.__flowArr(key)` and `faPut` read and write the current version's arrangement, so every screen and `__flowOffOf` follow the version picked. An older single arrangement reads as Version 1 and becomes a container the first time a version is added. Helpers: `window.__flowVers(key)` and `window.__flowVersPut(key, C)`.
+- Version bar on top of every rearrangeable flow's panel (the Insights flow, the Check-in): a tab per version (the branch header's segmented tabs), sticky while the steps scroll.
+  - Click a tab to switch.
+  - + adds a new version, a copy of the one up.
+  - More: Rename, Duplicate, Delete (asks first; only when there are two or more).
+  - Double-click a tab to rename it in place.
+- Each page's More menu: Duplicate, then "Duplicate to <Version>" for every other version (a copy right after its page there; if that page was removed in that version, it is brought back instead), Hide, Remove.
+- Branches retired: no Add branch line, no branch block, no Move to Branch. `__flowOffOf` no longer skips branch pages, so a page that was in a branch is in the flow again. The branch code is left unused (`BR = []`).
+- Checked in the Insights flow from a fresh store:
+  - + made Version 2 (a copy), and hiding B12 there left Version 1 untouched.
+  - "Duplicate to Version 2" from Version 1 put "Low vitamin D (copy)" after its page in Version 2.
+  - The version menu offers Rename / Duplicate / Delete, and no branch gaps remain.
+  - Stored as `{"v2":{"vers":[…],"cur":"v2"}}` in `#stArFlow`. No errors.
+
+
 ### v3501: Flow panel branches, a branch between a page and an in-line screen, Move to any branch
 
 "branch between these 2 impossible.." (Everything else we checked, then Doctor note). Then: "need option to move to other branches".
