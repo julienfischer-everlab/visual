@@ -5,6 +5,13 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3485: Insights empty state visual 192 wide; biomarker card 2 rows + divider + 3 text lines
+
+- "192px width": `.ovInsNoneV .ovInsNvPh` 208 → 192 (and the words' column padding `calc(32px + 192px + 64px - var(--kP))`), so every slide's card is 192 × 192, still 32 from the card's right edge.
+- "Have 2 item only and 3 line of text below": the biomarker slide (`s2` in `__insNoneVis`) keeps two rows (skeleton 58 / 40, range with the marker) and adds `.nvBioTx`, three faint lines (100 / 88 / 62 %), last in (nvR3).
+- "Divider between items and less gap": `.ovInsNoneV .nvCard.nvBioC` is now a flex column centred in the card, rows 32 tall, one full-width 1 px divider with 8 above and below, 20 to the text lines. Why the divider never showed: the `.nvCard` rule came later at the same specificity and turned the old grid back into a flex column, so `align-self:center` shrank the dividers to 0 wide and `flex:1 1 0` pushed the rows apart.
+- Checked in Modules → Primary card + Bento (Isolate, None yet, Visual empty state): visual 192×192 at right inset 32; rows 32 / divider 152×1 / row 32 / lines at +20.
+
 ### v3484: Max shown lives on the Insights widget's page, not the Primary card module
 
 - **"max shown inisght in the insight widget. not in the primary card module".** The Max shown row (1, 2, 3, 4, 5, 5+) left the Primary card + Bento builder's Insights group (Version and Amount stay there). Modules → Insights now has it in its Items group, right under Quantity, in place of the two Style rows Max · S M L and Max · XS: one Max for every size, writing both `stInsLimD` and `stInsLimX` (the Overview Tweaks rows, so See more at the top right follows). Hidden at None yet (no list to cap). It re-seats itself under Quantity on every sync, because the List row is moved after the panel is built.
