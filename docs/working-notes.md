@@ -5,6 +5,22 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3454 · Intro template: rows +32 at S M L, the footer stacked on the phone; the Overview bento's right column as the module's
+
+- **Intro / What to expect (V3, `.arDbfWt`)** ("add margin-top: 32 on the content bullet point. on S M L"): `.arDbcL` gets `margin-top: 32px` at S, M and L. This comes on top of the stack gap and, at M/L, the title group's 16 below.
+- **The same intro on the phone** ("the content shouldn't be fixed. The footer shouldn't be fixed ... stacked with the other sections ... placed at the bottom of the screen").
+  - The footer group moves into the body, at its end, with the same mechanism as Footer · Fixed Off (`ffMove`, `.arFootIn`). That mechanism now decides per sheet: `ffWant` is true under `tfFree` or for an `.arWtInCta` sheet at XS / phone. `window.__ffMove` runs as soon as the intro's class changes, and the 400 ms check runs while such a sheet is open.
+  - The body is a flex column with no bottom room for a fixed footer (margin and padding 0). Its `.arPgW` fills it, and the stack fills what is left under the header title (`min-height: 0`: its `min-height: 100%` had overflowed).
+  - The head and rows keep their auto top margin, so the title group, the rows and See results sit together at the foot of the screen. The page scrolls when they are taller.
+  - The footer's fade and ground are off in this mode.
+- **Overview, the page's own bento** (the Activation flow's Overview moments; the persona Overview uses the Overview header module, whose rows are `1fr auto`) ("This doesn't reflect the modular primary that I've set up").
+  - With the hero Insights card shown (`html.insHero`, not empty) and the Schedule in the right column on the desk, the column is a flex column with `gap: var(--bnGap)`.
+  - The Insights card is first and fills the height. The Schedule is under it, hugging its content, with no auto or 24 margins.
+  - The gap between them now equals the bento's column gap (24 at M, 28 at L), as in the module.
+- **Overview header module**: a cell with nothing drawn in it is hidden (`.ohB > .ohC:not(:has(> :not([hidden])))`). An empty Hero marketing cell would otherwise add its padding and a bento gap before the next module.
+
+  In every case reproduced here, the bento → Action plan gap is the container gap (36 at L, 32 at M, 24 at XS).
+
 ### v3453 · Questionnaire back in Phase 1; the isolated bento in dark and light
 
 - **Questionnaire** ("We also have the questionnaire, which is to complete ... Can we put it between past record and first insights"): a built-in Activation step `quiz` (EvPcBj), "1 · Questionnaire".
