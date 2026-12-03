@@ -5,6 +5,11 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3522 — Insights flow: the Doctor note can be dragged out of the recommendations
+
+- "I cant relocated the doctor not up here ??": in the Flow panel the Doctor note (`data-lift`) now crosses between the recommendations and the top steps (Welcome, the insights, Everything else), never past Confirm plan or Checkout. Dropped before a recommendation it is one of them again; anywhere else it is a top step (`order.top` holds `dr`). A step that moved scope is no longer re-added to its old scope's order on drop (the `_full` refill skips ids present elsewhere).
+- The report (`drLift`, `drTop()`): with `dr` in the top order the note is its own step at that place, `REC + .5` in `seqTop()`; `go(REC + .5)` shows the recommendations' screen on the note, Next goes to the step after it, Back to the one before; the recommendations then start past it (`rcOffP('dr')` true while lifted). The panel's Doctor note row opens it there (`recGo('dr')`). Checked: Welcome → Doctor note → first insight, Back to the note, and dragged back into the recommendations.
+
 ### v3521 — Modules → Insights: In situation / Variations; story duo equal; Got it footer; Footer home always on phone sheets
 
 - **Insights sub pages** ("create a Sub page next to Insights dropdown. In situation (this view); Variations (create this view where list all variations an rules)"): the module page's own page select (`.moPgSel`, shown now on Insights though it is `solo`) holds In situation (`b`, the demo as it was) and Variations (`var`). The page select now sits right after the module select on every module page, Previous / Next after it (mopSet and the bar's arrows logic both keep that order).
