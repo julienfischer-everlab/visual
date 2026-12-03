@@ -30492,6 +30492,12 @@ html.ccNoBdg :is(#dOver, .bzFrame) .ovCcBdg { display: none; } html.ccNoSub :is(
 .arSheet.hpSheet .hpSlots { display: flex; flex-direction: column; gap: 18px; } .arSheet.hpSheet .hpSlotG { display: flex; flex-direction: column; gap: 8px; } .arSheet.hpSheet .hpSlotR { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .arSheet.hpSheet .hpSlot { appearance: none; height: 44px; margin: 0; padding: 0; border: 0; border-radius: 12px; background: transparent; box-shadow: inset 0 0 0 1px var(--ar-stroke, oklch(var(--ar-ink) / .1)); color: oklch(var(--ar-ink)); font: inherit; font-family: var(--ar-font); font-size: 14px; font-variant-numeric: tabular-nums; cursor: pointer; } .arSheet.hpSheet .hpSlot:hover { box-shadow: inset 0 0 0 1px oklch(var(--ar-ink) / .32); } .arSheet.hpSheet .hpSlot[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px oklch(var(--ar-ink)); font-weight: 500; }
 .arSheet.hpSheet .hpScr > * { flex-shrink: 0; }
+/* the stacked card (Choose a time's Time zone, Morning, Afternoon), the debrief's pattern: a header on the brand blue, the content in a page-black card set 4 in ("The top header should be a blue accent, and the rest should be just a black background card inside"); radii nested, 24 out, 20 in */
+.arSheet.hpSheet .hpStk { display: flex; flex-direction: column; padding: 0 4px 4px; border-radius: 24px; background: var(--ar-blue-bg2); }
+.arSheet.hpSheet .hpStk > .hpStkH { display: block; margin: 0; padding: 12px 16px 10px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ar-blue-fg); }
+.arSheet.hpSheet .hpStkB { padding: 8px; border-radius: 20px; background: var(--ar-paper); }
+.arSheet.hpSheet .hpStk.hpStkTz > .hpStkB { padding: 0; } .arSheet.hpSheet .hpStkB > .hpF { gap: 0; }
+.arSheet.hpSheet.hpSheet .hpStkB .hpSel select.hpIn { border-radius: 20px; background: transparent; box-shadow: none; } .arSheet.hpSheet.hpSheet .hpStkB .hpSel select.hpIn:hover { background: oklch(var(--ar-ink) / .04); } .arSheet.hpSheet.hpSheet .hpStkB .hpSel select.hpIn:focus-visible { box-shadow: inset 0 0 0 1.5px oklch(var(--ar-ink)); }   /* the select the inner card itself, no second frame */
 /* the welcome, a full bottom sheet (.hpBs on the wrap) or a full modal (.aqFull.hpWelF): a dot near its top, rippling, while status lines are typed in its middle; then the dot bursts into the sphere, centred on the top edge, its lower half showing, and the title is written where the lines were; the CTA under it once it is written */
 .aqWrap.aqFull.hpWelF:is(.aqBpM, .aqBpL) .aqFrame > .arSheet.arSheet.arSheet.arSheet.hpSheet.hpWel { max-width: none; }   /* the desk's full welcome edge to edge, its light to the frame's sides (not the profile pages' 1040 column) */
 .aqWrap.hpWelF .aqFrame > .arSheet.arSheet.arSheet.arSheet.hpWel { display: flex; flex-direction: column; align-items: center; background: var(--ar-paper); text-align: center; overflow: hidden; }   /* the full modal: the frame's whole height (the column's width on the desk) */
@@ -34427,9 +34433,11 @@ window.EvConsent = (function () {
           calW.textContent = ''; calW.appendChild(cal({ month: new Date(2026, 9, 1), min: new Date(2026, 9, 1), max: new Date(2026, 9, 31), open: function (d) { return OPEN.indexOf(d.getDate()) >= 0; }, today: new Date(2026, 9, 23), value: ans.day ? new Date(2026, 9, ans.day) : null, onPick: function (d) { ans.day = d.getDate(); save(true); paint(); ok(); } }).el);
           slots.textContent = '';
           if (!ans.day) { slots.appendChild(h('p', { class: 'hpNote', text: 'Pick a day to see the times.' })); return; }
-          add(slots, [field({ label: 'Time zone', kind: 'select', opts: TZ.map(function (z) { return [z[0], z[1]]; }), value: ans.tz, set: function (v) { ans.tz = v; } })].concat([['am', 'Morning'], ['pm', 'Afternoon']].map(function (g) {
-            return h('div', { class: 'hpSlotG' }, h('span', { class: 'hpLbl', text: g[1] }), h('div', { class: 'hpSlotR' }, SLOTS.filter(function (x) { return x[2] === g[0]; }).map(function (x) {
-              return h('button', { type: 'button', class: 'hpSlot', 'aria-pressed': String(ans.time === x[0]), on: { click: function () { ans.time = x[0]; save(true); paint(); ok(); } } }, x[0]); })));
+          var tzF = field({ label: 'Time zone', kind: 'select', opts: TZ.map(function (z) { return [z[0], z[1]]; }), value: ans.tz, set: function (v) { ans.tz = v; } }), tzL = tzF.querySelector('label');
+          if (tzL) tzL.className = 'hpStkH';   /* its label the card's header, still the select's label */
+          add(slots, [h('div', { class: 'hpStk hpStkTz' }, tzL, h('div', { class: 'hpStkB' }, tzF))].concat([['am', 'Morning'], ['pm', 'Afternoon']].map(function (g) {   /* each part a stacked card, the debrief's ("follow this item pattern ... the double stacked card ... The top header should be a blue accent, and the rest should be just a black background card inside") */
+            return h('div', { class: 'hpStk', role: 'group', 'aria-label': g[1] }, h('span', { class: 'hpStkH', 'aria-hidden': 'true', text: g[1] }), h('div', { class: 'hpStkB' }, h('div', { class: 'hpSlotR' }, SLOTS.filter(function (x) { return x[2] === g[0]; }).map(function (x) {
+              return h('button', { type: 'button', class: 'hpSlot', 'aria-pressed': String(ans.time === x[0]), on: { click: function () { ans.time = x[0]; save(true); paint(); ok(); } } }, x[0]); }))));
           })));
         };
         paint(); scr.appendChild(calW); scr.appendChild(slots); ok();

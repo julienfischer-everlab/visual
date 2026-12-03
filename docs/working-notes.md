@@ -5,6 +5,17 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3531 — Choose a time: Time zone, Morning, Afternoon as stacked cards
+
+"Choose booking, choose a time. I want to follow this item pattern, the debrief card at the bottom with the double stacked card ... do this around the time zone in the morning and afternoon. The top header should be a blue accent, and the rest should be just a black background card inside."
+
+- The Onboarding consult's booking page (`'past.time'` in the Health profile builder) now wraps each of its three parts in the debrief's stacked card (`.t3CiHdW` on the Timeline): an outer card whose header strip carries the part's name, and an inner card holding the content.
+- New `.hpStk` (outer, 24 radius, padding 0 4 4, `--ar-blue-bg2`), `.hpStkH` (the header, 14/20 medium, `--ar-blue-fg`, padding 12 16 10) and `.hpStkB` (inner, 20 radius, `--ar-paper`, the page black in dark and white in light, padding 8). Radii nest: 24 outside, 20 inside.
+- Time zone: the field's own `<label>` moves into the header, so it still labels the select. The select fills the inner card without its own frame; hover tints it and keyboard focus shows a ring.
+- Morning / Afternoon: a `role="group"` card per part with the three slot buttons in its inner card. The selected slot keeps its 1.5 outline.
+- Built from the brand blue tokens (`bg-brand-blue-secondary-100` / `fg-brand-blue-primary-100`), so light mode gets the pale blue and blue ink. Probed at XS in dark and light: the computed colours match the tokens and the label is still tied to the select. No page errors.
+
+
 ## v3530 — Versions on every flow: the Health profile journey and the Membership reveal
 
 "Every time I have a flow, I need to be able to create different versions of the flow." Only the arranged Flow panels (Async report, Quarterly check-in) had versions. The Health profile journey (`jny`) and the Membership reveal timeline (`wtl`, with the Onboarding consult's Step 1, 2, 3 pages) are custom panels whose state lives in hidden Tweaks inputs, so they had none.
