@@ -5,6 +5,10 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3516 · Insights story: the tapped plan row presses
+
+- "When we click on the card on the last slide, you can scale down the card a little bit, like a press state when the cursor clicks on the card": `li.isxPick` takes `isxRowPr` (.42 s from 2.54 s, with `isxPlay`): scale 1 → .97 → 1, the bottom at the touch's press (2.72 s, as the check fills), back with its release. Sampled at XS: 292 → 284 wide at the press, back to 292 by 3.05 s. Reduced motion: its end at once, with the touch and the check.
+
 ### v3515 · Insights story: the biomarkers go down first, the doctor's note comes just after
 
 - "the biomarker should first go down, and then the doctor should come just after, when the last biomarker almost reached the bottom. You can start to show the doctor card coming from the top": the group's move unchanged (.8 s, `cubic-bezier(.65, 0, .35, 1)`, LDL and Vitamin D fading); the note no longer travels with it: it waits .55 s (the cards about 85–95% of their way), then comes from 32 above its place (on screen, `translateY(calc(-32px / var(--isxZ)))`), fading in (.5 s) and settling (.7 s, `cubic-bezier(.22, 1, .36, 1)`). Sampled at XS: the note at 15% as the cards are 94% down, settled one gap (6.4) over ApoB. END(2) 3700.
