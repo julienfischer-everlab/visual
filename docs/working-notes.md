@@ -5,6 +5,25 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3509 — Insights story: the new video, CTAs in the content on M/L, 12 card padding, 48 card-to-title, title 352
+
+- **The new video.** "update the insight story video" (Cinematic phone interaction: 1280×720, 12 s, 6 MB, with sound).
+  - Re-encoded for the 16 MB page: 854×480 (by height, so the 340 banner is covered sharply), H.264 high, CRF 33, no sound, faststart. That is 177 KB, at the same path as before (`window.__isxVid`).
+  - Framed `object-position: 58% 50%` (landscape, the phone right of centre).
+  - dist is 16.68 MB.
+- **CTAs in the content on M/L.** "Put the CTA group inside the Content, not in the footer on M L. Hug content centered".
+  - The sheet's default is the Sheet master's Footer fixed Off (`ff:0` in its `data-sh-def`). On M and L the footer flows in the content, after the body; a phone keeps it fixed (the master forces it).
+  - In the content: no padding above (the dots' 32 is the gap), the buttons hug their words (`flex:none`, 32 a side) and the group is centred.
+  - Measured at M and L: dots to buttons 32, buttons 24 off the sheet's foot, widths 155 / 187, centred (0 off).
+- **12 card padding.** "All cards padding should be 12px on this experience". Every card is 12 on screen (`calc(12px / --isxZ)`):
+  - the patterns card;
+  - the biomarker cards: their row's own 8 padding and −8 side margin set to 0 with `!important`, because the master's `:is(#phone, .evBio)` rules carry ID weight;
+  - the plan rows: `min-height` off, so each row is 40 plus 2 × 15 UI.
+  - The touch is at `right: calc(12px / --isxZ + 10px)`, still on the checkbox.
+  - Measured 12 / 12 / 12 / 12 on every card of the three steps.
+- **48 card to title.** "48px gap between visual and title group": `.isxUiAt > .isxUi` bottom 32 → 48.
+- **Title 352.** "reduce max width by 16px": `.isxTs` max 368 → 352 (Insights story; the Concierge's title group unchanged).
+
 ### v3508 — Insights story: 32 to the footer, 32 card to title; the first card "Past records", no badges
 
 - **32 over the footer.** "On Sheet M L Content 32px from footer", then the phone too ("Content 32px from footer"). `.ioSheet.isxOn .isxSh` padding-bottom is 64 → 32 at every size, so the dots sit 32 over the footer. Measured 32 at XS, S, M and L.
