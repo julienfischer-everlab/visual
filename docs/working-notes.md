@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3510 — Insights story: the footer as before; no sideways scroll
+
+- **Footer as before.** "Keep same footer as previously". v3509's CTA group in the content on M/L is undone: `ff:0` is out of the sheet's `data-sh-def`, and its hug and centre rules are gone. The footer is fixed again at every size, its two buttons filling it (M 242 / 242, L 258 / 258). Dots 32 over it, cards 48 over the title group, at every size.
+- **No sideways scroll.** "avoid horizontal scroll" (XS screenshot: the sheet scrolled sideways, the title off centre and its line cut at the left).
+  - Cause: the titles waiting 32 to a side, and those the finger slides, widened the sheet's scroller, so a horizontal swipe or wheel scrolled it.
+  - `.ioSheet.isxOn .evShScr{overflow-x:hidden}`, `.isxTg{overflow-x:clip}`.
+  - The player puts any sideways scroll inside its sheet back to 0 (a capture `scroll` listener).
+  - Measured at XS and M: scrollWidth = clientWidth (393, 544). After a sideways wheel, a forced `scrollLeft = 80` and a swipe, scrollLeft stays 0.
+
 ### v3509 — Insights story: the new video, CTAs in the content on M/L, 12 card padding, 48 card-to-title, title 352
 
 - **The new video.** "update the insight story video" (Cinematic phone interaction: 1280×720, 12 s, 6 MB, with sound).
