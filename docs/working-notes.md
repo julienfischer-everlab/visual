@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3528 · Insights Variations: no Rules table
+
+"Remove all of that." (screenshot: Modules → Insights → Variations, the Rules table)
+
+- The Variations page (`VARS`, k === 'mins') no longer draws the Rules section (`.moVarRules`, `.moVarTbl`): its `RU` rows and the table are gone, so the page opens on None yet and then the drawn variations (With insights · S M L, · XS, Insights processing, Connect wearables card).
+- The Activation · Documentation page (Primary card) keeps its own Rules table.
+- Checked at M: 0 rules tables, 5 sections, 15 cards, no errors.
+
+
 ## v3527 · V3 rows never cut, XS subtitle in the docs, Connect wearables card rule + docs, Bg decorative tweaks
 
 - **Version 3 rows (S M L)** (screenshot: "Patholo…", "Past re…", "DEXA s…" in the 392 bento card). Each `.ovInsV3L` is measured at its width (ResizeObserver, plus a MutationObserver for new lists, again when fonts load): if a name or a date is clipped in the three columns, the list gets `.ovInsV3Stk` and the date goes under the name (the XS layout); otherwise name · date · count stay on one line. Measured again only when its width changes.
