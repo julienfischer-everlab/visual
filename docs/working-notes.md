@@ -5,6 +5,23 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3536 · Flow panel phases
+
+"In general, on the flow, I would love to create steps like this. We call that a phase. I want to be able to create a phase manually, and I can add a phase, move a phase, and delete a phase as well. If I delete, I need a confirmation to delete." Every `__flowPanel` flow (Insights flow, Check-in, Send a gift, services…) can now group its steps into named phases.
+
+- **Add a phase** (dashed button under the steps): the first phase holds every step; later ones start empty at the end. A step's More also has **New phase from here**. A new phase is named in place right away; double-click the name to rename it later.
+- **Header**: a row in the list (`li.hpFlPh`) with a grip, the name, a step count (sub-steps included) and More.
+- **Move**:
+  - The grip moves where the phase starts.
+  - A step dragged past a header joins that phase.
+  - More → Move up / Move down (arranged flows) swaps the phase and its steps with the one before or after. In other flows it reads Start one step earlier / later.
+- **Delete**: More → Delete, with a confirmation ("Its steps stay in the flow and join …").
+- **Storage**:
+  - Arranged flows keep the phases in their arrangement (`a.ph`), so each version has its own and they are saved with the flow.
+  - Other flows keep them in this browser (`everlab:flowPh:<key>`).
+  - A phase starts on a step id (`go:<page>` without ids). Its first step switched off: it starts on the next one in sight.
+- Checked on the Insights flow (add, new from step, rename, move up/down, header drag, delete with confirm) and on Send a gift (two phases, start earlier ×3). Skill: layout.md, Flow panel → Phases.
+
 ## v3535 · The Overview's Insights at zero on the phone (XS, S)
 
 "On the overview, why is the insights module not there?" At XS the persona's bento (ohDraw, the Overview header module drawn for the journey) hid a widget at zero, an older rule ("If it's zero, we just hide the widget on mobile"). In Activation phase 1 (past records not in yet) there are no insights, so the bento dropped the Insights cell and the Action plan came right after the card. Once the past records are done, the bento forces at least one insight (PD), so it only went missing in phase 1.
