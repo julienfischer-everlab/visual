@@ -5,6 +5,18 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3524 · Insights empty state: Zero state style (UI elements / Bg decorative)
+
+"Have a variations of the empty state insight wudget with the same content and placement but instead of the Slide UI cards, the video bg with a radial effect the bleed below the content on the bottom of the card. Tweak IF 0 insight. Zero state style: UI elements / Bg decorative."
+
+- New select `#stInsZs` (Tweaks → Insights, under Empty state, shown with Visual): `ui` (default, the story's cards) or `bg`.
+- `window.__insNoneVis()` with `bg`: `.ovInsNone.ovInsNoneV.ovInsNoneBg`, an absolute `.ovInsBgV` layer over the whole card (the card already clips: `.ovInsCard:has(.ovInsNoneV)` is relative, overflow hidden), and the 164 visual room kept empty (`.ovInsSt.ovInsStBg`) so the words and the arrow stay exactly where they were.
+- The layer holds `EvInsStory.video('ovInsBgVid')` (the story's own video, `window.__isxVid`, named once), object-fit cover. Mask: `radial-gradient(130% 115% at 50% 0%, #000 34%, …, transparent 100%)`, the video lit at the top and fading under the words to the card's foot; a second radial from the foot (`--zsBg`, #121212 dark / #ece6e3 light) keeps the words readable.
+- The starter observer fills `.ovInsBgV` with the video and skips `.ovInsStBg` (no story player for it).
+- Modules → Insights panel: row `moInsZs` (INSC), shown only with the Visual empty state; Primary card + Bento → Insights: the same row, shown only for None yet + Visual.
+- Checked at M (392×328) and XS (336×322): title at the same offset in both styles, video playing, no errors, dark and light.
+
+
 ### v3523 — Insights flow, Anshul version: Dr Anshul Jain's note and a What next page after each insight
 
 - "on Anshul version review the doctor note screen and match copy with this" / "and for each insight we need a suggestion of product in this format": in the report engine, `ajOn()` is true when the Flow panel's current version is named Anshul (or its arrangement says `cnt: 'aj'`). Flow versions hold no copy of their own, so the version's name switches it.
