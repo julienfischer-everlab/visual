@@ -5,6 +5,17 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3538 · Builder: the live Overview at the top bar's breakpoint
+
+"The problem here: the container doesn't fit with the one on overview" (Modules → Primary card + Bento → Collection builder, M). The builder's live copy of the Overview (`#ov-live` frame, `lvSync`) never got the top bar's breakpoint (`stBp` was left out of `lvCopy`). At M or L it filled the whole stage at its own width, while the Overview page at M is drawn in its 992 px viewport and at L in 1440, so the container and columns differed.
+
+- `lvSync` now puts the top bar's `stBp` into the copy, and re-syncs when the breakpoint changes. The copy then applies the Overview's own rules.
+- Measured at a 2000 px window (Overview → builder copy):
+  - M: dash 992, side 256, dOver 736, bento 656 → identical.
+  - L: dash 1440, bento 1040 → identical.
+  - Auto: the stage, bento 1080 → identical.
+- Isolate keeps Auto in the copy, so its L-max container stays ("Container isolated should be L max").
+
 ## v3537 · Choose a time: one blue card, one black section
 
 "I want only one blue section with the one black section inside. The message I sent you above in red colour in the capture." Choose a time was three stacked cards (Time zone, Morning, Afternoon). It is now one stacked card (`.hpStk.hpStkOne`):
