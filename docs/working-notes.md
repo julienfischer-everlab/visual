@@ -5,6 +5,22 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3527 · V3 rows never cut, XS subtitle in the docs, Connect wearables card rule + docs, Bg decorative tweaks
+
+- **Version 3 rows (S M L)** (screenshot: "Patholo…", "Past re…", "DEXA s…" in the 392 bento card). Each `.ovInsV3L` is measured at its width (ResizeObserver, plus a MutationObserver for new lists, again when fonts load): if a name or a date is clipped in the three columns, the list gets `.ovInsV3Stk` and the date goes under the name (the XS layout); otherwise name · date · count stay on one line. Measured again only when its width changes.
+- **XS: "be careful on XS. The subtitle is below the title."** The module pages' phone card layout (`.moInsLayCd`, Version 3 or Layout XS Card on the phone, e.g. Variations → With insights · XS) now takes the XS rules too: V3 date under the name, and the Wearables footer's phone layout (words left, dot right). Selectors `:is(body[data-bp="xs"], .moXs, .moInsLayCd)`.
+- **Connect wearables card** ("Add documentation about the Connect wearable card. If the wearable is connected already, you don't need to show this card"):
+  - `window.__insCtx` with Footer style Wearables returns nothing once the wearables are connected (`st.data === 'conn'`): no card. Connecting keeps "Connecting your wearables". The Grid footer keeps its Wearables tile (ticked).
+  - Modules → Insights panel: a **Wearables** row (Not connected / Connecting / Connected) bound to `#stInsHd`. On the Overview the persona's journey drives it (`EvJourney.active().wear`).
+  - Variations: a rules row "Connect wearables card" (now: Wearables state · Footer style) and the Footer row notes it; a section **Connect wearables card** with the three states drawn on the real card (M.draw), its footer the master's own HTML forced to Wearables in that state (`wearFix`; `card.dataset.ctxFix` keeps `__insCtxAdd` off it). Connected shows the card with no footer.
+- **Zero state · Bg decorative** ("Push the visual up by 48px, and push up the radial gradient more so we can see more of the text below"; "Put the CTA down on the bottom and use a secondary CTA"):
+  - video `translate: 0 -48px`;
+  - the mask's ellipse 88% tall (was 115%), stops 30 / 56 / 78 / 96;
+  - the bottom radial wash wider and stronger (`--zsBg` to 24%, opacity .86);
+  - the arrow is the Button master's Secondary, icon only, md, at the bottom of the words' row (`align-items: flex-end`). UI elements keeps the ghost arrow, centred.
+- Checked: Variations M (stacks only where names are cut), Variations XS (date under name, phone footer), Wearables section (orange, connecting, no card), Bg decorative dark and light; no errors.
+
+
 ## v3526 · Primary card: Activation · Documentation (every step explained)
 
 "ALso we need the same for the primary card activation --> documentation with all steps explained."
