@@ -5,6 +5,13 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3537 · Choose a time: one blue card, one black section
+
+"I want only one blue section with the one black section inside. The message I sent you above in red colour in the capture." Choose a time was three stacked cards (Time zone, Morning, Afternoon). It is now one stacked card (`.hpStk.hpStkOne`):
+- **Header**: the brand blue, with "Please select a time to continue" (the capture's message, the card's own colour).
+- **Inside**: one page-black section with the Time zone field (label over the select, the slots' 1 px line and 12 radius), then Morning and Afternoon with their times.
+- **Continue with no time**: the same card gets the alert icon in its header (`.hpStkErr`, role alert). No second card any more.
+
 ## v3536 · Flow panel phases
 
 "In general, on the flow, I would love to create steps like this. We call that a phase. I want to be able to create a phase manually, and I can add a phase, move a phase, and delete a phase as well. If I delete, I need a confirmation to delete." Every `__flowPanel` flow (Insights flow, Check-in, Send a gift, services…) can now group its steps into named phases.
