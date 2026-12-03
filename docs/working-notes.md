@@ -5,6 +5,12 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3512 · Insights story: Past records 60 / 40 with the title over the legend; the biomarkers one by one, the group down, the note on top
+
+- **Past records** ("Put the title Past records inside the legend, so you can have the whole space to play with the graph on the first card … 60% width … 40% … a gap 4px bigger"; "Just drop the dashed line vertically"): `.isxDuo` columns `3fr 2fr` (169 / 113 at XS, 60.0%), the gap `calc(8px + 4px / var(--isxZ))` (10.4 on screen); the chart card (`.isxChC`) has no title, its chart grows to the row's height (`flex: 1`), the axis under it; the legend card carries the Past records title over the legend; the dashed Today line (`.isxVl`) gone.
+- **What matters** ("The biomarkers should appear one after each other with a fading"; "the whole group should go down. That will reveal the Doctor Note on the top. While the group goes down, the second and third items on the biomarker disappear with a fade-out"): the three in 400 ms apart (`.isxV2 .isxBi` delay `--k × 400`), held, then `isxS2` (one class): all three translate down by two rows together (.8 s), LDL and Vitamin D fading as they go (.4 s), ApoB landing at the foot; the note comes in on top 150 ms after (.8 s). `isxS1` / `isxS3` gone; END(2) 3400.
+- **The note** ("The doctor's note should have a bigger font and hug her content"): no fixed height (was 70% of the whole), its foot one card and gap above ApoB; the words 22 / 28 (17.6 on screen), the name 17, the role 14.
+
 ### v3511 · Sidebar icons guard; Insights story: two Past records cards, the doctor's note, the plan without its CTA, 16 in every card
 
 - **"menu bug everywhere"** (the desk rail's icons as wide as their rows, labels cut to "O", "H", "Se"): the rail in Modules and in the docs' frames is a copy (`.nvDash`, `.sdDash`) styled by rules copied from the app's at run time (`nvSideCss`). In that browser the copy lost the `.dash .side .nv svg` rule, so each icon took its row (a 20×20 viewBox, no size). Not reproduced here (the published page is the build byte for byte, with every shared master loaded); the copy now holds its icons at 20 by a rule of its own: `:is(.nvDash, .sdDash) .side .nv > svg`. Checked: with the copied icon rule removed, the icons stay 20×20.
