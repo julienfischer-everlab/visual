@@ -5,6 +5,10 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3519 — Insights card: title group and arrow in two columns
+
+- "2 col": under the story visual, the title group takes the left column and the ghost arrow (`ovInsNvGo`) the right one, centred on it, 16 apart (`.ovInsNone.ovInsNoneV .ovInsNvC` row, `flex:none`). The older `.ovInsNoneV .ovInsNvC{flex-direction:column}` written later on the same line had won over v3518's row rule, stacking the arrow under the words with an empty band above it; the card now hugs its content (M 380 → 328).
+
 ### v3518 — Insights card rework, story slide 4 "Discuss my plan", manual arrows
 
 - **Insights card (Overview empty state Visual)**: "Remove the visual, too much / Put visual first / title group left align below / Remove eybro for this empty state / scale up visual by 10% / Put bottom right CTA arrow ghost VS learn more link". The photo/video banner is gone; the story cards (EvInsStory.ui(), played quietly by the card's own observer) sit first in `.ovInsSt` (164 high, scale .682 = +10%), the title group left-aligned below, and an EvCtl ghost icon-only arrow (`ovInsNvGo`, 44) at the bottom right replaces Learn more. The eyebrow is hidden with `html .ovInsCard:not(#_e1):not(#_e2):not(#_e3):has(.ovInsNoneV) > .ovInsEb` (it beat the insEmpty V3 rule). The arrow, the visual and the old link all open Insights Onboarding.
