@@ -5,6 +5,19 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3534 — "Please select a time to continue"; Bg decorative video further left, UI +25% centred; the menu copies' Eva block
+
+- **Choose a time** ("Please select the time to continue. Forget about the colour already here, just for the content."): Continue is always on now.
+  - With no time picked, Morning and Afternoon gather into one stacked card. Its header is the message ("(!) Please select a time to continue", `role="alert"`, the card's own blue, not the capture's red) and both slot rows sit inside it.
+  - With no day picked, the note reads "Please select a day and a time to continue".
+  - Picking a time clears it and the three cards come back.
+- **Insights empty state, Bg decorative** ("Push the video on the left even more, and increase the UI element by 25%. Place this UI element in the vertical centre of the available space above the title, but still on the right side"):
+  - The video is 96px further left and widened to keep covering the right edge.
+  - The story frame went from `.5` to `.625`, anchored at its right middle (`top:50%; translate:0 -50%`).
+  - Its box (`.ovInsSt.ovInsStBg`) now fills the room above the title (`flex:1 1 auto`, at least 164), so the frame is centred in that room.
+- **The menu's copies** ("This is annoying on the left side here. What happened?"): with Tweaks → Dock → Main nav desktop on "With Eva", the copies of the desk menu (Modules' live Overview, the docs' frames) showed the Eva block unstyled: a huge search glyph, a raw input, grey chips. Those copies get the menu's CSS rewritten at run time (`nvSideCss`). When that pass comes up short, only the icons had a static fallback (line 766), so the Eva block was bare. Its rules now read `:is(.dash, .nvDash, .sdDash) .side .sd…` (the sideMin ones kept on the app). Checked with the run-time CSS emptied: search glyph 20px, input transparent.
+
+
 ## v3533 — No-OC home wears the Activation card's background; Insights story renamed Insights onboarding
 
 "For the NOC version, I would love to use the primary card activation background and use exactly the same on this screen here." / "We call that insights onboarding." (screenshot: the page menu's Insights story).
