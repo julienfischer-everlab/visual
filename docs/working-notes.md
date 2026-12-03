@@ -5,6 +5,17 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3530 — Versions on every flow: the Health profile journey and the Membership reveal
+
+"Every time I have a flow, I need to be able to create different versions of the flow." Only the arranged Flow panels (Async report, Quarterly check-in) had versions. The Health profile journey (`jny`) and the Membership reveal timeline (`wtl`, with the Onboarding consult's Step 1, 2, 3 pages) are custom panels whose state lives in hidden Tweaks inputs, so they had none.
+
+- New master `window.EvFlowVer(key, ids)` (just above `const jny`): register the inputs that hold a flow, then `EvFlowVer(key).mount(panel)` draws the same versions bar as the Flow panel (same classes and icons, `window.__flIc`): a tab per version, + new version (a copy of the current one), More → Rename / Duplicate / Delete (delete asks to confirm), and double-click to rename.
+- `hp` holds `stHpW1Ord/Off`, `stHpW2pOrd/Off`, `stHpW3Ord/Off`: each step's page order and the pages switched off. Picking a version writes those values back with `change` + `input` events, so `pageList` redraws and Tweaks keeps them. Dragging or toggling a page saves into the current version.
+- Stored in `everlab:flowVer:hp` and laid over every Tweaks setup put back (a `__tkMig` link), so a restore never undoes the picked version.
+- The bar's CSS is now scoped to `:is(.hpFl, .hpJny)`. Documented in the skill's layout reference, Flow panel section.
+- Probe: add Version 2 → switch Your address off → Version 1 shows it on → Version 2 off again → reload keeps Version 2 with it off. No page errors.
+
+
 ## v3529 · Bg decorative: video left, slides top right; title "Your health, explained / every week"; Save setup keeps the Zero state style
 
 - **Layout** ("put the video more on the left so we have more space to put some biomarker and all of the slide that you can put on the right side. The top right"):
