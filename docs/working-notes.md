@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3511 · Sidebar icons guard; Insights story: two Past records cards, the doctor's note, the plan without its CTA, 16 in every card
+
+- **"menu bug everywhere"** (the desk rail's icons as wide as their rows, labels cut to "O", "H", "Se"): the rail in Modules and in the docs' frames is a copy (`.nvDash`, `.sdDash`) styled by rules copied from the app's at run time (`nvSideCss`). In that browser the copy lost the `.dash .side .nv svg` rule, so each icon took its row (a 20×20 viewBox, no size). Not reproduced here (the published page is the build byte for byte, with every shared master loaded); the copy now holds its icons at 20 by a rule of its own: `:is(.nvDash, .sdDash) .side .nv > svg`. Checked: with the copied icon rule removed, the icons stay 20×20.
+- **Cards 16 on screen** ("all cards on this carousel should be 16px (the padding in the cards)"): `.isxCard`, the biomarker cards and the plan rows `calc(16px / var(--isxZ))`; the touch on the extra's check moved with it.
+- **Past records, two cards** ("one card on the left about the chart, the other card on the right about the legend"): `.isxDuo`, two columns of one width and height (143×174 at XS and M); the chart, its axis and Today line in the left one, the legend centred in the right one (a long name on two lines, its dot on the first).
+- **What matters** ("the second card should disappear, and the first one should go on the bottom. At the end, you should have a doctor note card that takes 70% of the high"): once the three are in (1230), LDL goes (1930), ApoB slides down to the foot as Vitamin D goes (2330), Dr Steven Lu's note comes in over them (2830). `bio(v)` measures one card and its gap (`--isxSt`), the slide (`--isxMv`) and the note's height, (card + gap) × 7/3, so the note is 70% of the whole. Measured: 172 of 245, 70.0%. END(2) 3830; hide() clears `isxS1-3`; the drag's fade takes the note (`pcs`).
+- **The plan** ("Remove the CTA at the end … the item that you click should be the last one … use the good image for blood"): no Confirm plan (its rules gone, END(3) 3600, once the tap is through); the order blood panel, VO2 max, then the gut microbiome extra the touch taps; the blood panel the Plan's and Timeline's own photo, `EvSvcImg.tlPath` (the Timeline's map now reads it there: one copy in dist).
+
 ### v3510 — Insights story: the footer as before; no sideways scroll
 
 - **Footer as before.** "Keep same footer as previously". v3509's CTA group in the content on M/L is undone: `ff:0` is out of the sheet's `data-sh-def`, and its hug and centre rules are gone. The footer is fixed again at every size, its two buttons filling it (M 242 / 242, L 258 / 258). Dots 32 over it, cards 48 over the title group, at every size.
