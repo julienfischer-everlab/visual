@@ -5,6 +5,21 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3526 · Primary card: Activation · Documentation (every step explained)
+
+"ALso we need the same for the primary card activation --> documentation with all steps explained."
+
+- Modules → Primary card + Bento: a new page in the page select, **Activation · Documentation** (`data-mop="doc"`, after Primary card types), drawn by `ADOC` / `adUi` like the Insights Variations page (`.moVar.moADoc` after the box; the builder and the Collection boxes hidden on it).
+- **Rules** table (`.moVarTbl`): One step at a time, Phases (their current names), Mini timeline, Statuses, Ring, CTAs, Insights widget, Personas, Editing; the right column shows what stands now (persona in use, phase names, the number of states).
+- **Every phase** (`EvPcSteps.phases('bj')`, its name the step group's eyebrow, Linear or Any order, its step count), then **every step** in its order: the card drawn by `M.draw` (the Collection page's renderer) at the breakpoint's card width (`W[bp]`), beside it:
+  - its number (a step group one number, a letter per sub-step: 1.4a Questionnaire · Not completed, 1.4b · Dropped off, 1.4c · Completed) and name;
+  - its flags as Badge master tags (Always completed, Passive · never active, Optional, No need to complete to continue, Sub-step), read from `EvPcSteps` (fix, skip, optOf, nb, grpOf);
+  - what it is and when it shows (a written line per built-in step; for steps added in the builder, a line built from their flags);
+  - Eyebrow, Title, Subline, CTA #1, CTA #2 read off the drawn card after `EvPcContent.apply` (so edits in the builder show), each CTA with where it goes (`EvPcBj` targets: Health profile, first insights cover, check-in, deeper insights, Review my plan, Book a consult…), and the Ring (`EvPcBj[8]`, the health information in).
+- Drawn again when the steps, phases (`everlab:pcPhases`) or the persona / breakpoint change.
+- Checked at M (528 cards) and XS (361 cards): 3 phases, 8 + 6 + 1 steps, every step's copy read, no errors.
+
+
 ## v3525 · Schedule items: where it happens
 
 "schedule item need Location street. Like Pitt St, Sydney - 9:00am. IF online: Online call - Today 2:30pm"
