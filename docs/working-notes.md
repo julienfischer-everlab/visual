@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3535 · The Overview's Insights at zero on the phone (XS, S)
+
+"On the overview, why is the insights module not there?" At XS the persona's bento (ohDraw, the Overview header module drawn for the journey) hid a widget at zero, an older rule ("If it's zero, we just hide the widget on mobile"). In Activation phase 1 (past records not in yet) there are no insights, so the bento dropped the Insights cell and the Action plan came right after the card. Once the past records are done, the bento forces at least one insight (PD), so it only went missing in phase 1.
+
+- New Tweak, Overview → Insights: **None yet · XS S**, `#stInsZm`, either Empty state (the default) or Hidden. With Empty state, the bento keeps the Insights cell at zero and draws the module's own empty state (the Empty state Tweak: No result or Visual, and its Zero state style). Hidden brings the old rule back. The Schedule at zero is still hidden on the phone.
+- Same control in Modules → Insights (INSC `moInsZm`, shown at None yet). It is in the Insights master's saved setup (EvInsM `zm`).
+- The bento is drawn again when it changes (with the Layout · XS listener).
+
 ## v3534 — "Please select a time to continue"; Bg decorative video further left, UI +25% centred; the menu copies' Eva block
 
 - **Choose a time** ("Please select the time to continue. Forget about the colour already here, just for the content."): Continue is always on now.
