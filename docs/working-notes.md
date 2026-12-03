@@ -5,6 +5,18 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3525 · Schedule items: where it happens
+
+"schedule item need Location street. Like Pitt St, Sydney - 9:00am. IF online: Online call - Today 2:30pm"
+
+- `EvSchList` items carry `loc` (DEF: Doctor debrief and Onboarding Consultation `Online call`; DEXA `Pitt St, Sydney`; Blood test `George St, Sydney`; MRI `Macquarie St, Sydney`). `EvSchList.locOf(x)`: its own, else its default's (same id and type), else `Online call` for a Join call, `Pitt St, Sydney` for the rest, so saved lists from before keep working. `row()` passes `loc` on.
+- The row's line (`bkRowH`, card and See more sheet): `loc · [Today ]time`, e.g. "Pitt St, Sydney · 9:00 am", "Online call · Today 2:30 pm"; Happening now: "● Online call · Happening now". `bkWhere(x, go)` falls back by the action when a row has no `loc` (Timeline demo rows).
+- XS carousel slide line (`.ovBkCs`): `loc · Today 2:30 pm` or `loc · 2 Nov 9:00 am` (the slide has no date block, so its date stays).
+- The per-item editor (Modules → Schedule) has a Location field after Type; Add item starts on `Pitt St, Sydney`. Tweaks → Scheduled → State's Doctor debrief (Video call / Happening now) is `Online call`.
+- Time format kept as the app writes it ("9:00 am", " · " between parts).
+- Checked at M and XS: "Doctor debrief / Online call · Today 2:30 pm", "DEXA scan / Pitt St, Sydney · 9:00 am"; editor shows Location; no errors.
+
+
 ## v3524 · Insights empty state: Zero state style (UI elements / Bg decorative)
 
 "Have a variations of the empty state insight wudget with the same content and placement but instead of the Slide UI cards, the video bg with a radial effect the bleed below the content on the bottom of the card. Tweak IF 0 insight. Zero state style: UI elements / Bg decorative."
