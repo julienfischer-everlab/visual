@@ -5,6 +5,11 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3517 · Insights card (empty state, Visual): the story's visual as a landscape banner, the words under it
+
+- "Use the same visual here, but maybe put this more like a landscape on the top and the title below, so the same kind of style as the modal": `__insNoneVis` no longer draws the phone body's carousel (`.ovInsNvPh`, its CSS left unused); it draws `.ovInsSt`, the Insights story's own visual (`EvInsStory.ui()`, its video by `EvInsStory.video()`), across the card's top, edge to edge (176 tall, the card's mask its corners; the video fading into the card at its foot like the modal's photo), the story's cards over it as drawn in the modal and shrunk whole (`.ovInsStK`, scale .62, 12 above the banner's foot). The card's padding top is the banner plus its padding, so the eyebrow, title, line and Learn more sit under it, the whole width (no right column now). M: card 392 × 356 (was 256), the cards 181 wide.
+- Its player is the story's (`EvInsStory.ctl`, the same steps, pacing and choreography: Past records, the biomarkers and the doctor's note, the plan's tap), started on every copy of the card as it lands (a MutationObserver, rAF-debounced; a cloned copy set back and given a fresh video). New `o.quiet` on `ctl`: a card's player never takes the arrow keys (`live`). A click on the banner opens the story sheet, like Learn more.
+
 ### v3516 · Insights story: the tapped plan row presses
 
 - "When we click on the card on the last slide, you can scale down the card a little bit, like a press state when the cursor clicks on the card": `li.isxPick` takes `isxRowPr` (.42 s from 2.54 s, with `isxPlay`): scale 1 → .97 → 1, the bottom at the touch's press (2.72 s, as the check fills), back with its release. Sampled at XS: 292 → 284 wide at the press, back to 292 by 3.05 s. Reduced motion: its end at once, with the touch and the check.
