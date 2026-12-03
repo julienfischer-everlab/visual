@@ -5,6 +5,11 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3513 · Insights story: the note's words 2 smaller; Past records' two cards one width again
+
+- **The note** ("Reduce the font size by 2 px"): `.isxDrQ` `calc(22px - 2px / var(--isxZ))`, 15.6 on screen (17.6 in v3512), the line 20.4; the card still hugs its words (155 tall at XS).
+- **Past records** ("Use the same width on the Past records card than the first card"): `.isxDuo` back to `1fr 1fr` (140 / 140 at XS), the title kept over the legend, the gap kept 4 bigger (10.4 on screen); the legend's names on one line but Resting heart rate.
+
 ### v3512 · Insights story: Past records 60 / 40 with the title over the legend; the biomarkers one by one, the group down, the note on top
 
 - **Past records** ("Put the title Past records inside the legend, so you can have the whole space to play with the graph on the first card … 60% width … 40% … a gap 4px bigger"; "Just drop the dashed line vertically"): `.isxDuo` columns `3fr 2fr` (169 / 113 at XS, 60.0%), the gap `calc(8px + 4px / var(--isxZ))` (10.4 on screen); the chart card (`.isxChC`) has no title, its chart grows to the row's height (`flex: 1`), the axis under it; the legend card carries the Past records title over the legend; the dashed Today line (`.isxVl`) gone.
