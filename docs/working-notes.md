@@ -5,6 +5,20 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3533 — No-OC home wears the Activation card's background; Insights story renamed Insights onboarding
+
+"For the NOC version, I would love to use the primary card activation background and use exactly the same on this screen here." / "We call that insights onboarding." (screenshot: the page menu's Insights story).
+
+- **`PcMedia.bgOf(o, st)`** (new export on the primary card's media master): a card's background at a step as the card itself draws it. That is its Imagery picture (Full or Top right), or else its Background (Top right / Full / Top radial) with its pick, falling back to the card's own picture. It returns `{ g, u, v }` (treatment, source, video or not).
+- **The no-OC home** (`nocHome`) lays `PcMedia.bgOf('bj', <the Phase 1 step the member is on, or ready>)` behind the page (`.hpNocBg`, first child of the screen, `z-index:-1` in an isolated `.hpScr`) with the card's own treatments at page scale:
+  - Top radial: the top 70%, `brightness(.62)`, the same radial mask.
+  - Full: the whole page at `brightness(.42)`.
+  - Top right: 72 × 48% at `--pcGlow` with the corner mask.
+  Changing the Activation card's picture or Background in Modules → Primary card changes the home with it. With no Background on the card, the home stays as before.
+- **Rename.** The page menu's "Insights story" is now **Insights onboarding** (its Flow panel title, modal label, sheet label and Tweaks group too). The older menu entry that opens the same sheet from Learn more is now **Insights onboarding · Learn more**, so the two don't share a name. Page keys and hashes (`insSt`, `insOnb`, `#insights-story`, `#insights-onboarding`) are unchanged.
+- Probe (XS, "No OC" version, Activation Background set to Top radial then Full): the layer is at the frame's top, 596/852 tall for radial and full height for Full; the menu lists both renamed entries. No page errors.
+
+
 ## v3532 — No-OC Membership onboarding: the home replicates the Activation card's Phase 1
 
 "This is basically the primary card phase 1 that we need to replicate. On the no-OC version of the membership onboarding." (screenshot: the "Let's get to know you" home: 1 Add your details, 2 Book your onboarding consult, 3 Build your health profile).
