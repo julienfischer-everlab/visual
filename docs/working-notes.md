@@ -5,6 +5,10 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3514 · Insights story: the doctor's note comes down from the top, pushing the biomarkers
+
+- "The doctor note should come from the top by pushing the rest of the biomarker. Pushing down": the note now starts one group-move above its place (`translateY(calc(-1 * var(--isxMv)))`) and travels down with the cards, the same .8 s and curve (`cubic-bezier(.65, 0, .35, 1)`), no delay, fading in over .45 s (no blur). Its foot stays one gap (6.4 on screen) above ApoB's top on every frame, so it reads as pushing them; LDL and Vitamin D still fade as the group goes. END(2) 3250.
+
 ### v3513 · Insights story: the note's words 2 smaller; Past records' two cards one width again
 
 - **The note** ("Reduce the font size by 2 px"): `.isxDrQ` `calc(22px - 2px / var(--isxZ))`, 15.6 on screen (17.6 in v3512), the line 20.4; the card still hugs its words (155 tall at XS).
