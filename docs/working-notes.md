@@ -5,6 +5,17 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3529 · Bg decorative: video left, slides top right; title "Your health, explained / every week"; Save setup keeps the Zero state style
+
+- **Layout** ("put the video more on the left so we have more space to put some biomarker and all of the slide that you can put on the right side. The top right"):
+  - Bg decorative now has its story player too: `.ovInsSt.ovInsStBg` holds `.ovInsStK` with `EvInsStory.ui()`, played by the starter like UI elements (the `ovInsStBg` skip is gone).
+  - The slides sit small at the card's top right (`.ovInsNone.ovInsNoneBg .ovInsStK`: right −12, top −28, scale .5, origin top right). They hang from their foot, so the lift puts the tallest step at the card's top padding (step 2 top 23, step 1 top 52 at M).
+  - The video moves left (`object-position: 85% 30%`), and the mask's radial is centred at 30% (was 50%).
+- **Title** ("Your health, explained / every week"): the Visual empty state's title is filled line by line (`text-wrap: wrap`, not balance), its last two words joined by a no-break space. M: "Your health, explained" / "every week"; XS the same. Both Zero state styles.
+- **Save setup** ("Save setup doesn't work. I select Bg decorative and Save setup"): the Insights saved setup (`EvInsM`, everlab:insMaster) didn't hold the new Zero state style. `stInsZs` is now in its IDS, `now()` (`zs`) and `apply()`, so Modules → Insights → Save setup keeps it (and each Version's copy of the setup). Checked: pick Bg decorative, Save setup, reload → Bg decorative, its button pressed.
+- Checked at M and XS: video playing, slides at the top right, title on two lines, arrow at the bottom; no errors.
+
+
 ## v3528 · Insights Variations: no Rules table
 
 "Remove all of that." (screenshot: Modules → Insights → Variations, the Rules table)
