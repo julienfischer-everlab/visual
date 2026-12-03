@@ -5,6 +5,11 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3520 — Insights story sheet: no footer CTAs; chevron arrows, sm
+
+- "remove CTA all breakpoint": the Insights Onboarding / Insights story sheet opens with `foot: false` (EvSheet), so no Maybe later / Explore insights at any size; the Close (and the swipe on a phone) dismiss it. The Tweaks "Button" row (`stIsxCta`) is gone; `EvInsStory.cta()` stays and falls back to its default. With no footer the dots sit 32 off the sheet's own foot at every size (the M/L 16, measured from the footer, removed).
+- "arrow, use smaller CTA and use chevron": the story's prev / next buttons are the Button master Ghost icon-only at **sm** (36) with the new EvCtl icons `chevL` / `chevR` (Lucide chevrons), was md 44 with arrows. Still hidden under a 460 container width.
+
 ### v3519 — Insights card: title group and arrow in two columns
 
 - "2 col": under the story visual, the title group takes the left column and the ghost arrow (`ovInsNvGo`) the right one, centred on it, 16 apart (`.ovInsNone.ovInsNoneV .ovInsNvC` row, `flex:none`). The older `.ovInsNoneV .ovInsNvC{flex-direction:column}` written later on the same line had won over v3518's row rule, stacking the arrow under the words with an empty band above it; the card now hugs its content (M 380 → 328).
