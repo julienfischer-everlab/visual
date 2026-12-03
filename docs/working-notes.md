@@ -5,6 +5,10 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3515 · Insights story: the biomarkers go down first, the doctor's note comes just after
+
+- "the biomarker should first go down, and then the doctor should come just after, when the last biomarker almost reached the bottom. You can start to show the doctor card coming from the top": the group's move unchanged (.8 s, `cubic-bezier(.65, 0, .35, 1)`, LDL and Vitamin D fading); the note no longer travels with it: it waits .55 s (the cards about 85–95% of their way), then comes from 32 above its place (on screen, `translateY(calc(-32px / var(--isxZ)))`), fading in (.5 s) and settling (.7 s, `cubic-bezier(.22, 1, .36, 1)`). Sampled at XS: the note at 15% as the cards are 94% down, settled one gap (6.4) over ApoB. END(2) 3700.
+
 ### v3514 · Insights story: the doctor's note comes down from the top, pushing the biomarkers
 
 - "The doctor note should come from the top by pushing the rest of the biomarker. Pushing down": the note now starts one group-move above its place (`translateY(calc(-1 * var(--isxMv)))`) and travels down with the cards, the same .8 s and curve (`cubic-bezier(.65, 0, .35, 1)`), no delay, fading in over .45 s (no blur). Its foot stays one gap (6.4 on screen) above ApoB's top on every frame, so it reads as pushing them; LDL and Vitamin D still fade as the group goes. END(2) 3250.
