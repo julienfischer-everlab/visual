@@ -6677,11 +6677,12 @@ window.EvConsent = (function () {
   var SEARCH_MS = 60000;   // the past results search: how long it runs in the background before it is done
   function blank() { return { v: 2, a: { wear: { st: 'not', i: 0, ans: {} }, past: { st: 'not', i: 0, ans: {} }, you: { st: 'not', i: 0, ans: {} }, res: { st: 'not', i: 0, ans: {} } }, pend: {}, notif: false, files: [], when: '' }; }   // when: all complete, how near the call is: '' more than a day off, 'soon' today (under 24 h), 'now' within the hour
   var S = blank();
-  try { var raw = JSON.parse(localStorage.getItem(KEY) || 'null'); if (raw && raw.v === 2 && raw.a) { S = blank(); AREAS.forEach(function (a) { if (raw.a[a.k]) { S.a[a.k] = raw.a[a.k]; if (S.a[a.k].st === 'prog' && a.k !== 'you') S.a[a.k].st = 'not'; } });   /* steps 1 or 2 saved as begun (left part-way): not started, as they have no dropped-off state now */ S.pend = raw.pend || {}; S.notif = !!raw.notif; S.files = raw.files || []; S.when = raw.when === 'soon' || raw.when === 'now' ? raw.when : ''; } } catch (e) {}   // an earlier version's progress (its steps were others) starts again
+  try { var raw = JSON.parse(localStorage.getItem(KEY) || 'null'); if (raw && raw.v === 2 && raw.a) { S = blank(); AREAS.forEach(function (a) { if (raw.a[a.k]) { S.a[a.k] = raw.a[a.k]; if (S.a[a.k].st === 'prog' && a.k !== 'you') S.a[a.k].st = 'not'; } });   /* steps 1 or 2 saved as begun (left part-way): not started, as they have no dropped-off state now */ S.pend = raw.pend || {}; S.notif = !!raw.notif; S.files = raw.files || []; S.noc = raw.noc || {}; S.when = raw.when === 'soon' || raw.when === 'now' ? raw.when : ''; } } catch (e) {}   // an earlier version's progress (its steps were others) starts again
   var SNAP = false;   // a still being drawn (Documentation's flows): nothing saved, nothing announced
   /* a linear flow ("if 2 is completed, 1 is completed: this is a linear flow"): a step begun or done means every step before it done (given the demo's answers if it has none) */
   var ORD = ['wear', 'past', 'you'];
-  function linear(upTo) { var ORD = ['wear', 'past', 'you'], on = false; for (var i = ORD.length - 1; i >= 0; i--) { var k = ORD[i], a = S.a[k]; if (!a) continue; if ((on || (upTo && ORD.indexOf(upTo) > i)) && a.st !== 'done') { a.st = 'done'; a.i = stepsOf(k).length - 1; if (DEMO[k] && !Object.keys(a.ans || {}).length) a.ans = JSON.parse(JSON.stringify(DEMO[k])); } if (a.st === 'done' || a.st === 'prog') on = true; } }
+  var NOOC = function () { var e = document.getElementById('stHpOc'); return !!e && e.value === 'off'; };   /* the no-OC version (Step 2's switch off): no consult in the line */
+  function linear(upTo) { var ORD = NOOC() ? ['wear', 'you'] : ['wear', 'past', 'you'], on = false; for (var i = ORD.length - 1; i >= 0; i--) { var k = ORD[i], a = S.a[k]; if (!a) continue; if ((on || (upTo && ORD.indexOf(upTo) > i)) && a.st !== 'done') { a.st = 'done'; a.i = stepsOf(k).length - 1; if (DEMO[k] && !Object.keys(a.ans || {}).length) a.ans = JSON.parse(JSON.stringify(DEMO[k])); } if (a.st === 'done' || a.st === 'prog') on = true; } }
   function save(quiet) { if (SNAP) return; linear(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (!quiet) document.dispatchEvent(new CustomEvent('everlab:hp', { detail: summary() })); }
   function searching() { var w = S.a.wear.ans; return w.find !== false && w.mc === 'yes'; }   // the past results search: opted in, and a Medicare card to run it on
   function stepsOf(k) { return AREA[k].steps.slice(); }   // a stage's pages, in their order
@@ -6850,6 +6851,7 @@ window.EvConsent = (function () {
     root.addEventListener('focusin', function (e) { var on = akFor(e.target); if (on) akb._t = e.target; akOn(on); });
     root.addEventListener('focusout', function () { setTimeout(function () { if (!akFor(document.activeElement)) akOn(false); }, 0); });
     var stageBars = function (k, frac) {   // the stages done whole, the one on (k) filled by frac of its steps
+      if (noOc()) { var NL = nocList(), j = NL.map(function (c) { return c.a; }).indexOf(A); if (j >= 0) { prog.part(j, frac, NL.length, NL[j].t + ', ' + Math.round(Math.max(0, Math.min(1, frac)) * 100) + '% done'); return; } }   /* no consult: a bar per Phase 1 step */
       prog.part(k, frac, 3, AREAS[k].t + ', ' + Math.round(Math.max(0, Math.min(1, frac)) * 100) + '% done');
     };
     var ctaFx = null;   // the Continue's own fade in (the search page's), stopped by the next page
@@ -6931,8 +6933,16 @@ window.EvConsent = (function () {
         h('div', { class: 'hpOrbP' }, h('i', { class: 'hpOrbCar', 'aria-hidden': 'true' }), INA.map(function (x) { var v = inaSt(x[0]), O = INAO[x[0]];
           return h('div', { class: 'hpOrbD' + (x[0] === inaSel ? ' on' : ''), 'data-k': x[0], role: 'tabpanel' }, h('p', { class: 'hpOrbS' }, O.d[0], h('b', { text: O.d[1] }), O.d[2]),
             h('p', { class: 'hpOrbM' + (v === 'done' ? ' hpOk' : '') , text: v === 'done' ? x[3] : v === 'skip' ? 'Skipped \u00b7 add it any time' : v === 'prog' ? 'In progress' : O.m })); }))); };
+    document.addEventListener('change', function (e) { if (e.target && e.target.id === 'stHpOc' && root.isConnected && root.classList.contains('hpAtHome') && !opts.solo) home(); });   /* the consult switched on or off: the home redrawn */
     document.addEventListener('change', function (e) { if (e.target && e.target.id === 'stInaSty' && inaCtaF && root.isConnected && root.classList.contains('hpAtHome')) inaCtaF(); });   /* the style changed on the home: its CTA (the list's, or the picked orb's) */
     var inaPut = function (k, v) { S.ina = S.ina || {}; S.ina[k] = v; save(); if (window._hpIns && window._hpIns.set) window._hpIns.set(k === 'res' ? 'past' : k, k === 'res' ? 'found' : v === 'done' ? 'conn' : v); };
+    var noOc = function () { return !opts.solo && NOOC(); };
+    var NOC = { prof: { a: 'wear', s: 'About 6 minutes', d: 'Completed' }, rec: { a: 'res', s: 'We search the labs for you', d: 'Past results found' }, wear: { a: 'idt', s: 'Optional, about a minute', d: 'Connected' }, quiz: { a: 'you', s: 'About 5 minutes', d: 'Completed' } };   /* Phase 1's steps and the profile's pages each opens */
+    var nocList = function () { var B = window.EvPcBj || [], E = window.EvPcSteps, ks = null; try { var ph = E && E.phases ? E.phases('bj') : null; ks = ph && ph[0] && ph[0].steps; } catch (e) {} if (!ks || !ks.length) ks = ['prof', 'rec', 'wear', 'quiz', 'ready'];
+      var seen = {}, out = []; ks.forEach(function (k) { var g = k === 'wearok' ? 'wear' : /^sq/.test(k) ? 'quiz' : k; if (!NOC[g] || seen[g]) return; seen[g] = 1; var r = B.filter(function (x) { return x[0] === g; })[0]; out.push({ g: g, a: NOC[g].a, t: r ? String(r[1]).replace(/^\d+\s*·\s*/, '') : g, s: NOC[g].s, d: NOC[g].d }); }); return out; };   /* the Activation card's Phase 1 (Modules -> Primary card), its order and names: Health profile, Past records, Connect wearables, Questionnaire */
+    var nocSt = function (c) { var N0 = S.noc || {}; if (c.a === 'res') return N0.res || ''; if (c.a === 'idt') return N0.data || ''; var st = S.a[c.a] ? S.a[c.a].st : 'not'; return st === 'done' ? 'done' : st === 'prog' ? 'prog' : ''; };
+    var nocReady = function () { var r = (window.EvPcBj || []).filter(function (x) { return x[0] === 'ready'; })[0]; return r ? [r[2], r[3], r[4]] : ['Your first insights are ready', 'From your health profile and your past results.', 'Get your results']; };   /* everything in: Phase 1's last step, First insights ready, its words */
+    var datPut = function (v) { if (noOc()) { S.noc = S.noc || {}; S.noc.data = v; save(); } else inaPut('data', v); };
     var inaGo = function (k) { if (k === 'hp') { area('you', 1); return; } if (k === 'data') area('idt', 1, 0); else area('res', 1, 0); };
     function inaHome(dir) {
       tell(null); landAt = null; backBtn.classList.add('hpNoBack');
@@ -6958,8 +6968,34 @@ window.EvConsent = (function () {
       inaCtaF = function () { var v = inaSel ? inaSt(inaSel) : 'done'; if (!inaOrbsOn() || n === 3 || v === 'done') foot2(CP[2], true, cpGo); else foot2(INAO[inaSel].cta, true, function () { inaGo(inaSel); }); }; inaCtaF();   /* Orbs: the picked step's own CTA (not done yet); the list, or everything in: the home's */
       if (!dir && !opts.snap) enterHome(opts.enterAt);
     }
+    function nocHome(dir) {   /* no onboarding consult ("This is basically the primary card phase 1 that we need to replicate. On the no-OC version of the membership onboarding"): the home's steps the Activation card's Phase 1, the consult gone; the same page, its sphere a part each, the next one lit, the done ones ticked */
+      tell(null); landAt = null; backBtn.classList.remove('hpNoBack');
+      root.classList.toggle('hpW1', S.a.wear.st === 'done'); root.classList.toggle('hpInS1', S.a.wear.st !== 'done');
+      if (A && dir) vFrom = freeze(); var jd = justDone; justDone = null;
+      A = null; ret = null; root.classList.add('hpAtHome'); navT.textContent = ''; navS.textContent = '';
+      var L = nocList(), N = L.length, first = !shown, fin = function (c) { var v = nocSt(c); return v === 'done' || v === 'skip'; }, n = L.filter(fin).length, nx = L.filter(function (c) { return !fin(c); })[0];
+      var W = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][N] || String(N);
+      var CP = !nx ? nocReady() : !n ? ['Let’s get to know you', W + ' quick steps, about 12 minutes. Your first insights come straight after.', 'Continue'] : ['Keep going', 'Next, ' + nx.t.charAt(0).toLowerCase() + nx.t.slice(1) + '. ' + nx.s + '.', 'Continue'];
+      show(function (scr) {
+        var dd = sphere({ cls: 'hpHomeSph', t0: opts.sphT0, vis: 1 }), fr = function (k) { return N ? k / N : 0; }; dd.set(fr(n), false);
+        var prev = opts._lastNo; opts._lastNo = n; if (prev != null && prev !== n) { dd.set(fr(prev), false); setTimeout(function () { dd.set(fr(n), true); }, dir ? 420 : 60); }   /* a step just done: its part lights as the page settles */
+        scr.appendChild(h('div', { class: 'hpHome' }, dd.el,
+          h('div', { class: 'hpQ' }, h('h2', { class: 'hpH', text: CP[0] }), h('p', { class: 'hpD', text: CP[1] })),
+          h('div', { class: 'hpAreas' }, L.map(function (c, i) {
+            var v = nocSt(c), dn = v === 'done', sk = v === 'skip', nxt = !!nx && nx.g === c.g, ed = dn && c.a === 'you', jj = !!jd && (jd === c.a || (jd === 'data' && c.a === 'idt'));   /* the questionnaire done opens to edit, as Step 3 did; the details never (Step 1's rule) */
+            return h(ed ? 'button' : 'div', ed ? { type: 'button', class: 'hpArea hpDone' + (jj ? ' hpJust' : ''), 'aria-label': 'Edit ' + c.t, on: { click: function () { area(c.a, 1, 0); } } } : dn ? { class: 'hpArea hpDone hpLocked' + (jj ? ' hpJust' : ''), 'aria-label': c.t + ', completed' } : { class: 'hpArea hpStill' + (v === 'prog' ? ' hpProg' : '') + (nxt ? ' hpNext' + (jd ? ' hpWake' : '') : ''), 'aria-label': c.t + ', ' + (sk ? 'skipped' : 'not started') },
+              h('span', { class: 'hpNum', 'aria-hidden': 'true' }, dn ? ic(16, P.check, 2) : String(i + 1), jj && dn ? h('span', { class: 'hpNumWas', text: String(i + 1) }) : null),
+              h('span', { class: 'hpAreaT' }, h('b', { text: c.t }), h('span', { text: dn ? c.d : sk ? 'Skipped' : v === 'prog' ? 'In progress' : c.s })),
+              ed ? h('span', { class: 'hpAreaEd', 'aria-hidden': 'true' }, ic(16, P.pen, 1.6)) : null);
+          }))));
+      }, first ? 0 : dir);
+      foot2(CP[2], true, function () { if (nx) { area(nx.a, 1, nx.a === 'res' || nx.a === 'idt' ? 0 : undefined); return; } if (opts.onClose) opts.onClose(); if (window._ar && !opts.snap) setTimeout(function () { window._ar.open(); }, 420); });   /* Get your results: the first insights, as the card's button */
+      paintRail();
+      if (first && !opts.snap) enterHome(opts.enterAt);
+    }
     function home(dir) {
-      if (opts.solo === 'ina') { inaHome(dir); return; }   /* Insight activation: its own home */
+      if (opts.solo === 'ina') { inaHome(dir); return; }
+      if (noOc()) { nocHome(dir); return; }   /* Insight activation: its own home */
       tell(null); landAt = null; backBtn.classList.remove('hpNoBack');
       root.classList.toggle('hpW1', !!(S.a.wear && S.a.wear.st === 'done')); root.classList.toggle('hpInS1', !opts.solo && !(S.a.wear && S.a.wear.st === 'done'));   // step 1 done: the cross (hpInS1: the home before it, no X)
       if (A && dir) vFrom = freeze(); var vt = !!vFrom, jd = justDone; justDone = null;   // from a stage: down (back) or up (a stage done), see show; jd: the card to animate
@@ -7121,6 +7157,7 @@ window.EvConsent = (function () {
     function fwd() {   // the next step, or the area done: back to the home
       var a = AREA[A], st = S.a[A];
       gfSeal = A === 'gift' && stepsOf(A)[I] === 'note' && !opts.snap && !reduced();   /* Send a gift: Their note's Continue (on, or back to Check and pay after a Change) seals it in its envelope */
+      if (noOc() && A === 'res') { S.noc = S.noc || {}; S.noc.res = 'done'; save(); justDone = 'res'; home(1); return; }   /* no consult: Past records' Next back to the home, the step done */
       if (opts.solo === 'ina' && A === 'res') { inaPut('res', 'done'); justDone = 'res'; home(1); return; }   /* Insight activation: Past results' Got it, back to its home, the card done */
       if (A === 'res') { if (opts.ov && opts.solo === 'res' && opts.onClose) { opts.onClose(); return; } if (stepsOf('res')[I] === 'search' && window._hp && window._hp.past) { setTimeout(function () { window._hp.past(1); }, 0); return; }   /* Past results' Next: the Concierge's own page, not a step of this one ("the past result shouldn't have the concierge; if you click on Next on the past result, you go to the concierge standalone page") */   /* opened from the Overview's past results card: Got it just closes it, nothing after ("if the user comes from the Overview and clicks the past result card, Got it closes the modal") */ if (I < stepsOf('res').length - 1) { I++; step(1); return; } if (opts.onClose) opts.onClose(); else home(-1); return; }   // the past results' Got it: the Concierge's introduction; its Go to overview closes   // the past results: Go to overview, the profile closed (the standalone page: its home)
       if (ret != null) { var r = ret; ret = null; I = r; keep(); step(1); return; }
@@ -7145,11 +7182,11 @@ window.EvConsent = (function () {
     /* the rail (the desk): the three stages, each its number (a check once done); the one open highlighted, its steps under it, a dot each (done ink, the one on orange, the rest faint) */
     function paintRail() {
       rail.textContent = '';
-      AREAS.forEach(function (a, i) {
-        var st = S.a[a.k].st, on = A === a.k, L = stepsOf(a.k);
+      (noOc() ? nocList().map(function (c) { return { k: c.a, t: c.t, st: nocSt(c) || 'not' }; }) : AREAS.map(function (a) { return { k: a.k, t: a.t, st: S.a[a.k].st }; })).forEach(function (r, i) {   /* no consult: Phase 1's steps */
+        var a = AREA[r.k], st = r.st, on = A === a.k, L = stepsOf(a.k);
         var it = h('div', { class: 'hpRailI' + (on ? ' hpRailOn' : '') + (st === 'done' ? ' hpRailDone' : '') },
-          h(st === 'done' && !on && a.k !== 'wear' ? 'button' : 'div', st === 'done' && !on && a.k !== 'wear' ? { type: 'button', class: 'hpRailH', 'aria-label': 'Edit ' + a.t, on: { click: function () { area(a.k, 1, 0); } } } : { class: 'hpRailH hpRailStill', 'aria-current': on ? 'step' : null },
-            h('span', { class: 'hpRailN', 'aria-hidden': 'true' }, st === 'done' && !on ? ic(14, P.check, 2.2) : String(i + 1)), h('span', { class: 'hpRailT', text: a.t })));
+          h(st === 'done' && !on && a.k !== 'wear' ? 'button' : 'div', st === 'done' && !on && a.k !== 'wear' ? { type: 'button', class: 'hpRailH', 'aria-label': 'Edit ' + r.t, on: { click: function () { area(a.k, 1, 0); } } } : { class: 'hpRailH hpRailStill', 'aria-current': on ? 'step' : null },
+            h('span', { class: 'hpRailN', 'aria-hidden': 'true' }, st === 'done' && !on ? ic(14, P.check, 2.2) : String(i + 1)), h('span', { class: 'hpRailT', text: r.t })));
         if (on) it.appendChild(h('ul', { class: 'hpRailSub' }, L.map(function (id, j) {
           return h('li', { class: j < I || st === 'done' && j !== I ? 'hpRailPast' : j === I ? 'hpRailNow' : '', 'aria-current': j === I ? 'step' : null }, h('i', { 'aria-hidden': 'true' }), a.sub[a.steps.indexOf(id)]);
         })));
@@ -7384,7 +7421,7 @@ window.EvConsent = (function () {
         if (!ans.conn.length && window._hpIns && window._hpIns.now && window._hpIns.now().data === 'conn') ans.conn = ['apple'];   /* the card already Connected (Tweaks, My account): one device shown connected */
         scr.appendChild(q('', 'Connect your health data', 'Sleep, heart rate and activity from a wearable make your insights sharper. Choose the ones you use.'));
         var box = h('div', { class: 'hpDevs' }); scr.appendChild(box);
-        var ok = function () { var n = ans.conn.length; foot2('Done', !!n, function () { inaPut('data', 'done'); justDone = 'data'; home(1); }, n ? '' : 'Skip for now', function () { inaPut('data', 'skip'); home(1); }); };
+        var ok = function () { var n = ans.conn.length; foot2('Done', !!n, function () { datPut('done'); justDone = 'data'; home(1); }, n ? '' : 'Skip for now', function () { datPut('skip'); home(1); }); };
         var paint = function (fresh, first) {
           /* a 2 x 2 grid ("use 2 2 grid: visual, title, sub, badge: Not connected / Connected"): each device its tile, its name, what it reads, its state as a badge (the status pill master) */
           box.textContent = ''; var has = function (d) { return ans.conn.indexOf(d[0]) >= 0; }, all = [], con = DEVS.filter(has), off = DEVS.filter(function (d) { return !has(d); });

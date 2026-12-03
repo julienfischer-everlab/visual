@@ -5,6 +5,22 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3532 — No-OC Membership onboarding: the home replicates the Activation card's Phase 1
+
+"This is basically the primary card phase 1 that we need to replicate. On the no-OC version of the membership onboarding." (screenshot: the "Let's get to know you" home: 1 Add your details, 2 Book your onboarding consult, 3 Build your health profile).
+
+- **The no-OC version.** The Flow panel's "Step 2 - Book OC" header has a switch (hidden input `stHpOc`, on by default). Off means no onboarding consult: Step 2's pages dim and its name is struck through. The switch is one of the `hp` flow version's inputs, so a "No OC" version keeps it (Tweaks still persist it only on Save, as every Tweak does). A version saved before the switch existed puts the default (on) back.
+- **The home (`nocHome`).** Same page (sphere, Title group, step cards, CTA), but the cards are the Activation card's Phase 1, read from its master: the order comes from `EvPcSteps.phases('bj')[0]` and the names from `EvPcBj` (Health profile, Past records, Connect wearables, Questionnaire). Each opens the profile's own pages:
+  - Health profile → Step 1's pages (`wear`, "About 6 minutes").
+  - Past records → the past results search (`res`, "We search the labs for you" → "Past results found").
+  - Connect wearables → Health data (`idt`, "Optional, about a minute"; Skip for now → "Skipped").
+  - Questionnaire → Step 3's questions (`you`, "About 5 minutes"; editable once done).
+- **Copy.** Nothing done: "Let's get to know you / Four quick steps, about 12 minutes. Your first insights come straight after." Part way: "Keep going / Next, <step>. <its line>." All in: Phase 1's last step, First insights ready, with its own words from `EvPcBj` ("Your first insights are ready … Get your results"), which closes the profile and opens the insights flow.
+- **State.** Past records and Health data are kept in `S.noc` (saved with the profile, `everlab.hp`). `linear()` leaves the consult out of the line when there's no OC, so finishing the questionnaire never marks a booking. The step pages' bars count Phase 1's steps (one per step) and the desk rail lists them.
+- Switching the consult back on redraws the home as the 3-step OC version.
+- Probe (XS, a "No OC" version stored): home "Keep going" with Health profile ✓ and Past records next; Continue → the search → Continue back home with "Past results found"; Connect wearables → Skip → "Skipped", Questionnaire next; questionnaire done → "Your first insights are ready / Get your results". `past` stays not done; a "With OC" version shows the original 3-step home. No page errors.
+
+
 ## v3531 — Choose a time: Time zone, Morning, Afternoon as stacked cards
 
 "Choose booking, choose a time. I want to follow this item pattern, the debrief card at the bottom with the double stacked card ... do this around the time zone in the morning and afternoon. The top header should be a blue accent, and the rest should be just a black background card inside."
