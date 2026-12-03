@@ -5,6 +5,13 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3539 · Bg decorative: video 20% further left, UI cards +20%, 20% higher
+
+"Push the video left 20% so we can see the UI on the right side better. Also, the UI on the right side should scale up by 20% and move up a little bit by 20% as well." The Insights empty state's Zero state style Bg decorative (`.ovInsNoneBg`), at every breakpoint:
+- **Video**: its box is 20% of the card further left and as much wider (`left: calc(-96px - 20%)`, `width: calc(120% + 96px)`), so the right edge stays covered.
+- **UI cards** (`.ovInsStK`): scale .625 → .75 (+20%), and translate −50% → −70% (20% of their height higher than centred in the space above the title). Still anchored on the right.
+- Measured: L cell 392 × 328: video box −174 + 566, stack 274 × 201. A 1055-wide card: video box −307 + 1362.
+
 ## v3538 · Builder: the live Overview at the top bar's breakpoint
 
 "The problem here: the container doesn't fit with the one on overview" (Modules → Primary card + Bento → Collection builder, M). The builder's live copy of the Overview (`#ov-live` frame, `lvSync`) never got the top bar's breakpoint (`stBp` was left out of `lvCopy`). At M or L it filled the whole stage at its own width, while the Overview page at M is drawn in its 992 px viewport and at L in 1440, so the container and columns differed.
