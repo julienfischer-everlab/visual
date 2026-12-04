@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3550: What next shows after every insight (blank page and lost footer fixed), listed in the Flow panel and the step pills
+
+"Where is the product recommendation screen after each insight?" Replayed with the saved "Anshul latest" preset (Flow version named Anshul, persona p2, a branch after Welcome). Three causes:
+
+- **What next rendered blank.** `rxCard(list, null)` appended its second argument unconditionally; with the Lifestyle card style (`stArRxS=card`, the EvCard path) `appendChild(null)` threw and the page stayed empty. `rxCard` now appends the note only when there is one.
+- **The footer was lost on a jump from Welcome / What to expect.** On the phone the intro sets the footer inside the body (`.arFootIn`, intro at XS, `arWtInCta`); `render()` clears the body (`body.textContent = ''`), so jumping from the step pills or the Flow panel deleted the footer: every page after had no Next, so no way into What next. `render()` now puts any `.arFoot.arFootIn` back in its stage before clearing; `__ffMove` sets it in again where it is wanted.
+- **What next was not listed anywhere.** Each insight now has a What next row under it in the Flow panel (`wn:<k>`, sub-row `lv: 2`, moves with its insight, lit when on it) and a smaller "What next" pill under it in the step pills beside the phone (`.aqNavWn`). Both call the new report API `inst.wn(k)` (the insight, then its What next: `wnGo` makes `go()` land on the sub-page). `steps()` gives `wn` (Anshul version on) and `wsub` (on a What next). Version 1 shows none of these.
+
 ## v3549: No OC Thank you and Get your insights cue; Anshul note goal cards, fixed footer, What next after every insight
 
 - **No OC, "Put the 'Get Insights' at the end of step 5 here, but it's not actually a step. It's just a visual clue."** The Health profile home (`nocHome`) ends its step list with a cue row (`.hpArea.hpCue`, sparkles icon, "Get your insights · Straight after"; lit "On their way" once every step is done). It is not a step: no number, no tap.
