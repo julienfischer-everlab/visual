@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3542: no Book OC in the No OC version
+
+"what do you mean there is no BOok a Call for the version with NO OC" (screenshot: the No OC tab still showing Step 2 - Book OC switched on, then Step 3 Build your health profile, All steps complete; and "I dont see that at all" against v3541's description)
+
+- **Why it showed With OC.** The No OC tab is a version the user made as a copy of With OC: its stored values kept `stHpOc` on, so v3541's no-OC rows never came up. `EvFlowVer` now takes a third argument `{ fix, menu }`. For `hp`, `fix` makes a version's name decide: called No OC, `stHpOc` off; called With OC, on. It runs on load (stored versions are corrected and saved) and on rename.
+- **No Book OC at all without the consult.** `html.hpNoOc` hides `#stHpW2pRow` (as well as All steps complete and Past results), so the No OC tab reads Step 1 - Health profile, Step 2 - Connect wearables, Step 3 - Questionnaire, Step 4 - Get your first insights. On the Membership onboarding page the reveal timeline's heading above them reads Phase 1 · First insights instead of Onboarding consult.
+- **Other versions.** A version whose name says neither gets "Add the onboarding consult" / "Remove the onboarding consult" in its More menu (the Step 2 switch is gone when the consult is off).
+- Probed with the user's case (No OC stored with the consult on): loads as Phase 1, With OC unchanged, a new version shows the menu item, reload keeps each version's value.
+
 ## v3541: the No OC version follows Activation Phase 1
 
 "the No OC should reflect the Activation Phase 1 steps. * Health profile * Past record (no need to display here because its on the overview) * Connect wearables * Questionnaires * Get your first insights  Add the Steps in the flow with all sub page related to each steps"
