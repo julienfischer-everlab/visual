@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3544: the No OC home lists every step, Past records back, the card's picture edge to edge
+
+"for this version just use the Primaryc card BG! full width! Why using the orange one below! rwemove that", "Also Blur bg on step card, blur 32px", "The HEalth profile home need to list 4 cards that represent all Step on the flow!", "Need the past record before Connect wearable." (screenshots: the no-OC home with one card, Connect wearables, "One quick steps", the picture stopping two thirds across with the orange glow on the right)
+
+- **Every step on the home.** `nocList` took its steps from the Activation card's saved Phase 1, which in that browser held only Connect wearables. It now lists the flow's steps in a fixed order: Health profile, Past records, Connect wearables, Questionnaire, Get your first insights (titles still from `EvPcBj`). Past records is back ("Need the past record before Connect wearable"), so the intro reads "Four quick steps".
+- **The journey (No OC tab).** Step 1 - Health profile, Step 2 - Past records (`#stHpNocPRow`: its Home, `nrec`, the profile done; its page Past results, `goId('res','search')`), Step 3 - Connect wearables, Step 4 - Questionnaire, Step 5 - Get your first insights. Presets: `nrec` the profile done; `nwear` and the records found (`S.noc.res`); `nquiz` and the wearables; `nready` all four. The Home lit follows the same order.
+- **The picture edge to edge.** The no-OC home put the card's picture inside the screen, whose children are held to the 560 column at M/L, so it stopped short and the carried Membership card glow (`.hpCarry`, the orange) showed beside it. It is now a layer of the sheet itself (`.arSheet.hpSheet > .hpNocBg`, the sheet isolated), the card's Top radial / Full / Top right treatment over the whole width, fading out off the home; the glow is hidden while it is up.
+- **Blur.** The step cards blur what is behind them, 32px (`.hpNocBgS .hpHome .hpArea`).
+- Probed at L on Membership onboarding with a stubbed picture: the layer 1060 wide = the sheet, the glow at 0, the cards `blur(32px)`, five cards at every Home, the Past results page lit in the journey.
+
 ## v3543: the No OC tab holds, whatever turns the consult back on
 
 "whats that then" (screenshot after v3542: the No OC tab still showing Step 2 - Book OC switched on, Build your health profile, All steps complete, Past results)
