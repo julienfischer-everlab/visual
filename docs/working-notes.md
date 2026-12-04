@@ -5,6 +5,21 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3540 · Bg decorative: every story step at the same top and right padding
+
+"Make sure cards visuals sit at the same padding top and right." The story's steps in the Insights empty state's Bg decorative (`.ovInsNoneBg`) each had their own place:
+- Each view was bottom-aligned in a shared grid.
+- The chart pair was centred and 20 px wider than the grid on each side.
+- The doctor's note hung from its foot, so a long note rose above the rest.
+- The last step's button was centred.
+
+In the Bg decorative variant only (the story sheet itself is unchanged):
+- **Stack** (`.ovInsStK`): pinned to the top-right of the card's content box (`top: 0; right: 0`, scale .75 from the top-right corner; the `.isxUi` scale from the same corner). So every step sits the card's padding from its top and its right: 24 at L, 22 at XS.
+- **Views** (`.isxV`): `align-self: start`. The chart pair (`.isxDuo`) is right-aligned.
+- **Doctor's note** (`.isxDr`): from the top. The biomarker group moves down by the note's height plus one gap (`--isxDrMv`, measured in the story's `bio()`), so ApoB still sits right under it.
+- **Last step's button** (`.isxCtaW`): hugs the button at the right, so its touch stays on the button's middle.
+- **Measured** every 400 ms over two loops: steps 1, 2, the note, 3 and 4 settle at 24 / 24 (L) and 22 / 22 (XS). Only samples mid-fade differ, while the cards slide 8 px in or out.
+
 ## v3539 · Bg decorative: video 20% further left, UI cards +20%, 20% higher
 
 "Push the video left 20% so we can see the UI on the right side better. Also, the UI on the right side should scale up by 20% and move up a little bit by 20% as well." The Insights empty state's Zero state style Bg decorative (`.ovInsNoneBg`), at every breakpoint:
