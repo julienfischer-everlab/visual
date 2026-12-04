@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3541: the No OC version follows Activation Phase 1
+
+"the No OC should reflect the Activation Phase 1 steps. * Health profile * Past record (no need to display here because its on the overview) * Connect wearables * Questionnaires * Get your first insights  Add the Steps in the flow with all sub page related to each steps"
+
+- **The home (nocHome).** Its list comes from `EvPcSteps.phases('bj')[0]` as before, with Past records left out (`g === 'rec'` skipped in `nocList`) and a fourth row, **Get your first insights** (`NOC.ready`, "Straight after", "Ready now" once the three are done). The intro counts the steps to do ("Three quick steps"); the sphere fills a part per step to do (full when the insights are ready); with the three done the home is Phase 1's First insights ready (`nocReady`) and its CTA, Get your results, opens the Insights flow. The progress bar inside a page and the desk rail keep to the profile's own pages (the ready row is not a page).
+- **Presets.** `build()` takes `nwear` (the profile done), `nquiz` (profile and wearables done) and `nready` (all three done), each setting `S.noc.data` where the wearables count as done.
+- **The journey panel (No OC tab).** `html.hpNoOc` follows `stHpOc`. Rows: Step 1 - Health profile (the details' pages), Step 2 - Connect wearables (`#stHpNocWRow`, its Home and its page Health data, opened with `goId('idt','src')`), Step 3 - Questionnaire (the questionnaire's pages), Step 4 - Get your first insights (`#stHpNocRRow`, its Home with the three done and Insights flow, which closes the profile and opens `_ar`). Book OC drops to the bottom, dimmed with its switch ("Book OC (off in this version)"); All steps complete and Past results are hidden in this version. Each Home lights for the step the member is on; Health data lights while its page shows. With OC is unchanged (labels and order put back).
+
 ## v3540 · Bg decorative: every story step at the same top and right padding
 
 "Make sure cards visuals sit at the same padding top and right." The story's steps in the Insights empty state's Bg decorative (`.ovInsNoneBg`) each had their own place:
