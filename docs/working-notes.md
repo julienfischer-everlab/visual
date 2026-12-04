@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3548: the No OC home, four steps, every card blurred at 64
+
+"Add a 64 blur on the card steps." "This step shouldn't exist here." "Remove that. The user can have access to the overview primary account for that." (screenshots: the home with the leaf picture showing sharp through the cards; the all-done home with its fifth row, Get your first insights · Ready now)
+
+- **Blur 64, and it now shows on every card.** The step cards blur the picture at 64 (was 32). The cards still to come were faded with `opacity: .6` on the card itself; an element's opacity mixes its backdrop blur back with the sharp picture behind, so only the current step looked blurred. On the no-OC home (`.hpHome.hpNocH`) they are faded by their fill (`color-mix` 60%) and their words (`> :not(.hpNum)` .6, the number .3) instead; the card stays at full opacity and keeps its blur.
+- **The picture on the stage.** It now sits inside `.arStage` (the stage's clip makes it a backdrop root per the spec), still the sheet's whole width.
+- **No Get your first insights row.** The home lists Health profile, Past records, Connect wearables, Questionnaire. With the four done it still reads "Your first insights are ready" with Get your results (the card's words); the row itself is gone, the Overview's primary card leads to the insights. The journey's last row is "All steps complete" (its Home only, as the OC version's), no Insights flow page.
+- Probed at L, Membership onboarding, over a striped test picture at 1x: all four cards uniformly blurred (the 2x headless screenshots do not render a 64 px backdrop blur, a probe artefact); four rows; journey Step 1 to 4 and All steps complete.
+
 ## v3547: Bg decorative, the story's UI 20% smaller, half the card at most, its glass blurred more
 
 "Make sure this is scaled down and doesn't have more than half of the width of this card, scaled down by 20%." "Increase the blur." (screenshot: the doctor's note and ApoB cards over the video, wide on the Insights card)
