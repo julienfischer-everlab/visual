@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3546: the No OC home says what the card says, its title group whole and centred
+
+"It should be the exact same title in the primary card and the summary card here, and also centre everything in the same date group here." (screenshot at desktop: "Keep going" pulled up to the top left over the back chevron, "Next, past records..." centred on its own)
+
+- **Same words as the card.** The home's title, line and button are now the Activation card's at the step the member is on (`pcC`): the `EvPcBj` row's title, line and CTA, with the builder's saved words over them (`EvPcContent.all()['bj:<step>']`: `t`, `subT` / `sub: 'off'`, `ctaT`). Past records next: "We're collecting your past records", its line, View records; Connect wearables: "Connect your wearables", Connect wearables; Questionnaire: "Unlock your first insights", Start questionnaire; all done: "Your first insights are ready", Get your results. An emptied line leaves no gap.
+- **The title back in its group.** The Page audit's Fix, saved for that page (`everlab:layFix`, put back every 1.2 s), hoists the screen's first heading into a Header title of its own. While the ring sat above it the home's title was not first; with the ring gone (v3545) it was, so it was lifted out, left-aligned at the top. `fxHoist` now never takes a title out of `.hpHome` (or any `[data-no-hoist]`): the title and its line stay one centred group.
+- Probed at L on Membership onboarding with the Fix applied: the title stays in `.hpQ`, title and line centred on the sheet (0 px off), the card's words at each step's Home.
+
 ## v3545: the No OC home's mini steps, no ring on top
 
 "And remove the visual on the top." "For this version, create a mini version of this one using only one row. Check: smaller by half, title, health profile, and then on the right side, the status. Complete it." (screenshots: the no-OC home at XS with the ring above Keep going and the five full cards)
