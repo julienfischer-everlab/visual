@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3549: No OC Thank you and Get your insights cue; Anshul note goal cards, fixed footer, What next after every insight
+
+- **No OC, "Put the 'Get Insights' at the end of step 5 here, but it's not actually a step. It's just a visual clue."** The Health profile home (`nocHome`) ends its step list with a cue row (`.hpArea.hpCue`, sparkles icon, "Get your insights · Straight after"; lit "On their way" once every step is done). It is not a step: no number, no tap.
+- **"If you're on step 4 and you finish the questionnaire, you go to a thank-you page"**: `fwd()` on the last questionnaire step calls the new `nocThanks(dir)` (after the Saving label): the step's picture (`nocBg('ready')`), a sparkles disc, "Thank you", "Your insights will come soon. We will keep you updated.", footer "OK, got it". No back, no step bars (`html .hpNocTy`).
+- **"Then you click 'OK, got it,' and then you end up in the overview on the step 5 loading state"**: OK closes the builder and calls `window._bjAt('wait1')`: the Activation card's new `wait1` row in `EvPcBj` ("Your insights are on their way", Get your insights · On their way), a `#stPcBjSt` option, the persona journey's hero (`HK`/`HPRE` wait1, `heroPick` exported so a persona does not drag the card back to Book). Migration flag `ins1V`. The Journey panel's No OC list has a "Thank you" row (`data-go="nty"`, instance `thanks()`).
+- **Anshul, "use a better avatar"**: the note's doctor is a photo (`DOC_AV`, the generic doctor headshot, written once and shared by the note and the What next card), not his initials. Dr Lu's photos stay his.
+- **"for 1 and 2, use the gold card here"**: each priority is the goal card (`glMcard(g, i, null, true, false, false, 'mail')`, class `arAjGc`) with his "I'd suggest" quote under it; `.arAjPr.arAjPrGc` drops the old 44 number indent. Falls back to the old markdown if the card fails.
+- **"CTA fix is missing. The footer group with the footer navigation and the footer home"**: on the Anshul insight and What next steps the report root takes `arFxKeep` and `ffWant` keeps the footer fixed even when the page's Footer Fixed is Off (`tfFree`); `ffMove` brings a footer back out of the body when it was moved in.
+- **"Make sure we show this screen ... after each insight ... Keep the same kind of cards that we use in version 1."**: `buildWhatNext(k)` follows every insight: eyebrow + H1, then V1's "Your care team recommends" card of `rxRow` rows (photo, sub · price, chips, tap opens the product sheet). `rxCard`/`rxChips`/`rxRow` moved to report scope so V1 and Anshul share one row. No In my plan toggles; the last row's divider hidden.
+
 ## v3548: the No OC home, four steps, every card blurred at 64
 
 "Add a 64 blur on the card steps." "This step shouldn't exist here." "Remove that. The user can have access to the overview primary account for that." (screenshots: the home with the leaf picture showing sharp through the cards; the all-done home with its fifth row, Get your first insights · Ready now)
