@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3545: the No OC home's mini steps, no ring on top
+
+"And remove the visual on the top." "For this version, create a mini version of this one using only one row. Check: smaller by half, title, health profile, and then on the right side, the status. Complete it." (screenshots: the no-OC home at XS with the ring above Keep going and the five full cards)
+
+- **Mini steps.** On the no-OC home (marked `.hpHome.hpNocH`) each step is one row: the check (or its number) at 16 instead of 32, the title on the left, the status on the right ("Completed", "Past results found", "About 5 minutes"), 14/16 padding, 12 radius, 4 between rows; 48 tall instead of 82. The 32px blur stays. `html.hpNocMini`.
+- **No ring on top.** The home's sphere is hidden; the title group moves up with 24 above it. `html.hpNocVis` brings it back.
+- **Tweaks -> No OC home** (shown only in the no-OC version): Steps Mini (default) / Cards, Top visual Off (default) / On. Saved with the Tweaks.
+- Probed at XS on Membership onboarding, the Questionnaire home: five rows 48 tall, checks 16, statuses right-aligned, no ring; Cards puts them back at 82.
+
 ## v3544: the No OC home lists every step, Past records back, the card's picture edge to edge
 
 "for this version just use the Primaryc card BG! full width! Why using the orange one below! rwemove that", "Also Blur bg on step card, blur 32px", "The HEalth profile home need to list 4 cards that represent all Step on the flow!", "Need the past record before Connect wearable." (screenshots: the no-OC home with one card, Connect wearables, "One quick steps", the picture stopping two thirds across with the orange glow on the right)
