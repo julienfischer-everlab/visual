@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3543: the No OC tab holds, whatever turns the consult back on
+
+"whats that then" (screenshot after v3542: the No OC tab still showing Step 2 - Book OC switched on, Build your health profile, All steps complete, Past results)
+
+- v3542 corrected the stored version on load, but something in that browser's saved state (a setup put back after load: the shared one, a preset) set `stHpOc` on again, and the version took it. A clean browser and one with a saved `everlab:tkAll` holding the consult on both loaded right in the probe, so the write comes later.
+- **The name now holds.** `EvFlowVer`'s `fix` is checked on every change of the flow's inputs (`sync` → `hold`): a value that goes against the version's name is put back at once. It is checked again 0.8, 2.5 and 6 s after load and after a page change. `held(v)` says why with a snack ("“No OC” is the flow without the onboarding consult: pick the other version to change it").
+- **No switch to press against it.** `cur(v)` sets `html.hpOcNamed` while a No OC / With OC version is up; the Step 2 switch is hidden then (the version tabs decide).
+- Probed: the user's stored case, then a late `change` setting the consult on: stays Phase 1 (Health profile, Connect wearables, Questionnaire, Get your first insights), the version keeps `off`; With OC unchanged, its switch hidden.
+
 ## v3542: no Book OC in the No OC version
 
 "what do you mean there is no BOok a Call for the version with NO OC" (screenshot: the No OC tab still showing Step 2 - Book OC switched on, then Step 3 Build your health profile, All steps complete; and "I dont see that at all" against v3541's description)
