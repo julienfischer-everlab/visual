@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3547: Bg decorative, the story's UI 20% smaller, half the card at most, its glass blurred more
+
+"Make sure this is scaled down and doesn't have more than half of the width of this card, scaled down by 20%." "Increase the blur." (screenshot: the doctor's note and ApoB cards over the video, wide on the Insights card)
+
+- **Smaller.** The Bg decorative zero state's story UI (`.ovInsNoneBg .ovInsStK`) goes from scale .75 to .6 (20% smaller): 219 → 175 px wide.
+- **Half the card at most.** `fitUi` (with the Bg video hook, and a ResizeObserver on the card) sets `--isxFit` = min(.6, half the card's width / the UI's width), so on a narrow card the UI shrinks further and never takes more than half (XS card 361: 175 = 49%). Still scaled from its top right corner, so the 24 top and right padding (v3540) holds at every step.
+- **More blur.** Its glass cards (`.isxCard`, the plan rows) blur the video behind them at 64 instead of 32, in the Bg decorative state only (the story sheet and UI elements keep theirs).
+- Probed at XS, S, M, L on Modules -> Insights, Visual empty state, Bg decorative: 175 wide (49%, 32%, 18%, 18%), 24 / 24 from the corner, blur(64px).
+
 ## v3546: the No OC home says what the card says, its title group whole and centred
 
 "It should be the exact same title in the primary card and the summary card here, and also centre everything in the same date group here." (screenshot at desktop: "Keep going" pulled up to the top left over the back chevron, "Next, past records..." centred on its own)
