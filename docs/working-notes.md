@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3551: What next on the goal pages' product system (Included, Add now / Discuss on the extras)
+
+"We need these product system in the what next screens. user need to be able to select the extra one" (screenshots: the goal page's rows, Skin check · Included; Full-body mole mapping · Add now · $180 / Discuss with Dr Lu).
+
+- **One row, two places.** The goal page's product row moved out of `glParts` into the report-scope `glRow(g, x)` (glParts' `row` calls it); `x.src` takes a photo as is. Goal pages draw exactly as before.
+- **Each What next a goal-like source.** `wnGoal(k)` turns Dr Anshul Jain's recommendations for insight k (`AJW`) into `{ k: 'wn<k>', t, plan, more }`: the care team's pick (`on`) a plan item with the **Included** badge, the others extras (`more`, price from `pr`). Lines per product in `WND` (as the goal products have theirs); photos `wnPic`.
+- **What next layout.** Eyebrow + H1 question, then H2 "Your care team recommends" (Included rows) and H2 "Explore further" (extras, each with `glOptBtns`: Add now · $price → Added · $price, Discuss with Dr Lu → Will be discussed, the Info-blue pressed state). Rows always List item interactive here (`x.li`): chevron, a tap opens the product sheet (`glPrSheet`) with the same CTAs in its footer, in step. Card when Interactive item is Card.
+- **Picks reach the review.** `glSync` and `rvDscLi` read `goalL().concat(wnGl())`: an extra added on What next is on the final review (Now, ticked, priced); one set to Discuss is on the Consult with Dr Lu card. Version 1 unchanged (`wnGl` empty outside the Anshul version).
+
 ## v3550: What next shows after every insight (blank page and lost footer fixed), listed in the Flow panel and the step pills
 
 "Where is the product recommendation screen after each insight?" Replayed with the saved "Anshul latest" preset (Flow version named Anshul, persona p2, a branch after Welcome). Three causes:
