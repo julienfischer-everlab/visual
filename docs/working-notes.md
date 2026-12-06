@@ -5,6 +5,13 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3553: Answers on the masters: eyebrow label, square bullets, Body/200 Regular
+
+"Squared bullet / font body 200 regular" and "ANSWER eyebrow" (screenshot: the Answers block with its "?" marks).
+
+- **Label**: the Title group's eyebrow (`.tgEy`: Saans Mono 12/16, .08em, uppercase, `--tgMute` set to the sheet ink at 56% inside `.arGlAns`), was a hand-set 13/18 overline.
+- **Questions**: the List master (`EvList.html({ type: 'bullet', base: 'label', cls: 'arGlAnsL' })`): its Bullet, the 6 square, `--lsFg` the sheet ink; the words Body/200/Regular 14/18 (`--lsFs: 14px; --lsLh: 18px` on the list), items the master's 6 apart, 10 from the bullet. The "?" marks and their CSS are gone. Text escaped before it goes in.
+
 ## v3552: What next items: an Answers section in each (what the service tells you)
 
 "For each suggestion ideate the section 'Answer' that tell the user what they will learn from this service. So inside the suggestion item. One Answer section by item."
