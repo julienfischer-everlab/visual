@@ -5,6 +5,12 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3554: What next items: outlined cards, "What it will reveal", a green Included CTA
+
+- **"What it will reveal"** (was Answers): the eyebrow's words; the block's aria-label "What <item> will reveal".
+- **"Instead of the badge, use a green cta, not clickable, same cta as the extra item ctas, and same position, full width"**: the included item (the care team's pick) loses its Included badge (`b: null`) and gets `wnInc`: the Button master (`btnH`, the extras' size, 44) with the tick and "Included", alone in its `.arGlBtns.arGlOptB.arGlInB` (one column, full width) where the extras have Add now / Discuss, under What it will reveal. Ground `bg/sentiment/positive/secondary/100`, words `fg/sentiment/positive/300` (the badge's green); `pointer-events: none`, `tabindex -1`, `aria-disabled`; inside `.arGlOptB`, so the row's tap (product sheet) ignores it too.
+- **"Use a outlined cards for the what next items"**: each row wrapped by `wnCard` in the Card master, Primary - Outlined, LG (`EvCard.html({ look: 'primary-outlined', size: 'lg', cls: 'arWnCard' })`, the goal page's item card), the cards 12 apart in `.arWnList`; no hairline between items any more.
+
 ## v3553: Answers on the masters: eyebrow label, square bullets, Body/200 Regular
 
 "Squared bullet / font body 200 regular" and "ANSWER eyebrow" (screenshot: the Answers block with its "?" marks).
