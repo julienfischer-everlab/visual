@@ -5,6 +5,11 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3558: "I'd suggest" inside the goal card (Dr Anshul Jain's note)
+- "Put I'd suggest inside the item": in `buildAjNote`, each goal's `blockquote.arAjQ` ("I'd suggest: **A thyroid ultrasound**") is appended inside its goal card (`.arAjGc .arGlHd`, under the title and the line), with class `arAjQIn`, instead of after the card. The section holds the card alone.
+- CSS: `.arAjGc .arAjQ.arAjQIn { margin: 16px 0 0; }`; the quote keeps its left bar and type.
+- Checked: no quote left outside the cards on the note; the card screenshot shows title, line, then the quote.
+
 ## v3557: What next card picture 60
 
 - **"reduce img by 4px"**: the row's picture (`.arGlTiPic`, 64 on the goal rows) is 60 x 60 inside `.arWnCard`; radius and the 8 to the words unchanged. Goal pages keep 64.
