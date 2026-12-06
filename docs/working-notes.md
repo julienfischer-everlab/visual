@@ -5,6 +5,13 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3555: What next cards: the same inset top, bottom and sides
+
+"Check padding top bottom, need to be the same as left right" (screenshot: the Vitamin D recheck card, its content 39 from the top and bottom, 21 from the sides; the row's hover ghost 28 down, 10 in).
+
+- Measured: the card's body pads 20 all round; the List item row in it added its own `padding: calc(var(--liWy) + var(--liPy)) 0` = 8 + 10 = 18 above and below, none at the sides.
+- Inside `.arWnCard` the row's wrap inset is now `--liWy: calc(-1 * var(--liPx))` (-10): its padding top/bottom is 0, so the picture and the CTA sit 21 from every edge (20 + the 1 border); its hover ghost (`::before`, `inset: var(--liWy) calc(-1 * var(--liPx))`) bleeds an even 10 all round. Goal pages and other List items untouched.
+
 ## v3554: What next items: outlined cards, "What it will reveal", a green Included CTA
 
 - **"What it will reveal"** (was Answers): the eyebrow's words; the block's aria-label "What <item> will reveal".
