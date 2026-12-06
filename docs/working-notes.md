@@ -5,6 +5,13 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3552: What next items: an Answers section in each (what the service tells you)
+
+"For each suggestion ideate the section 'Answer' that tell the user what they will learn from this service. So inside the suggestion item. One Answer section by item."
+
+- **In the shared row.** `glRow` draws `x.ans` (when there is one) as `.arGlAns` inside the item: the row's full width (`grid-column: 1 / -1`), 16 under the name / badge, a muted fill (`--ar-ink` 5%), radius 16, padding 16 20; an overline "Answers" (13/18, 600, uppercase, ink 56%) and the questions (16/22, each after a "?" at ink 40%). Over the extras' Add now / Discuss, 16 above them. Goal pages draw none (their items have no `ans`).
+- **The questions, per service** (`AJW[].recs[].ans`, passed by `wnGoal`): 2–3 each, in the user's terms, what the result will tell them. Thyroid ultrasound: how big, solid or fluid, biopsy or watching. Thyroid function panel: working normally, affecting hormones, immune system targeting it. Iron studies recheck: stores recovered, high reading from the supplement, anaemia. Dietitian consult: iron from food, what to pair with meals, supplement and how long. Advanced lipid panel: LDL coming down, particle count, inherited share. Coronary calcium score: plaque, compared with your age, treat now. Pelvic ultrasound, CA 125 recheck, Vitamin D recheck and supplement, B12 recheck and injection review, Morning cortisol test, Endocrinologist referral, and the default Discuss with your doctor have theirs.
+
 ## v3551: What next on the goal pages' product system (Included, Add now / Discuss on the extras)
 
 "We need these product system in the what next screens. user need to be able to select the extra one" (screenshots: the goal page's rows, Skin check · Included; Full-body mole mapping · Add now · $180 / Discuss with Dr Lu).
