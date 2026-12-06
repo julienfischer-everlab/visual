@@ -5,6 +5,12 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3559: "What it will reveal" on the Card master (lg)
+- "Card lg": the Answers block under each What next item (and every glRow with `x.ans`) is now `EvCard.html({ look: 'secondary-transparent', size: 'lg', cls: 'arGlAns', body })`, its Body the eyebrow (`.tgEy.arGlAnsH`) and the EvList bullet list. It was a hand-made div (16/20 padding, 16 corner, ink 5%).
+- From the master: 20 padding all round (lg, Body padding on), 20 corner, Secondary - Transparent ground (ink 6% dark). The body is a flex column (gap 8), so the eyebrow still sits 12 above the questions and the questions stay 4 apart.
+- CSS: the block keeps only `grid-column: 1 / -1; margin-top: 16px` in the row; the old padding, corner and ground apply only to the fallback without EvCard (`.arGlAns:not(.evCard)`). The eyebrow and list rules no longer need to be direct children.
+- Checked (Anshul preset, XS, What next): card `evCard-secondary-transparent evCard-lg`, eyebrow inset 20/20, last item 20 from the foot, role group with its label kept, no errors.
+
 ### v3558: "I'd suggest" inside the goal card (Dr Anshul Jain's note)
 - "Put I'd suggest inside the item": in `buildAjNote`, each goal's `blockquote.arAjQ` ("I'd suggest: **A thyroid ultrasound**") is appended inside its goal card (`.arAjGc .arGlHd`, under the title and the line), with class `arAjQIn`, instead of after the card. The section holds the card alone.
 - CSS: `.arAjGc .arAjQ.arAjQIn { margin: 16px 0 0; }`; the quote keeps its left bar and type.
