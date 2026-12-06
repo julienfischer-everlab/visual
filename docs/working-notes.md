@@ -5,6 +5,12 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3556: What next cards static with an info button; reveal block spacing
+
+- **"Card static. CTA top right with info icon"**: `glRow` takes `x.st` (static: no List item interactive, no Card interactive, whatever Interactive item says: no hover ghost, no press, no chevron, no tap on the row) and `x.info` (`.arGlTiF`: a third grid column with a real `<button class="arGlTiGo arGlTiInfo">`, the chevron's disc, 32, ink 8%, hover 14%, press 20%, focus ring; Lucide info icon 16; `align-self: start`, so it sits 21 from the card's top and right edges like the content; aria-label "About <item>"; a click opens the product sheet, `glPrSheet`, with the extras' Add now / Discuss in its footer). What next passes both on every item; goal pages unchanged.
+- **"eyebrow +4 margin bottom"**: the eyebrow 4 below it (12 to the list, the block's 8 + 4).
+- **"Reduce list item gap by 2px"**: the questions 4 apart (the List master's 6 - 2), on this list only.
+
 ## v3555: What next cards: the same inset top, bottom and sides
 
 "Check padding top bottom, need to be the same as left right" (screenshot: the Vitamin D recheck card, its content 39 from the top and bottom, 21 from the sides; the row's hover ghost 28 down, 10 in).
