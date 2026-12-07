@@ -5,6 +5,11 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3568: XS Insights module: H2 "Insights" above, the card keeps its title; footer wraps in every copy
+- "Keep the title insight the card as the other breakpoints. Just add a XS only h2 above this card 'Insights'": the phone module's H2 (`__insMod`, `.ovInsModT`) now reads "Insights", with See more → still in its right slot. The card's own Title group ("Your weekly health update / N new insights") is no longer hidden in the phone module. Only the eyebrow row (`.ovInsV3EbR`, "INSIGHTS · See more") is hidden there, since the H2 says the same.
+- The Wearables footer, in every copy: in the screenshot "Connect wearables" ran off the card's right edge. The old XS grid for the dot-and-words footer no longer fits the new markup. One rule now holds for every `.ovInsCtx.ovInsCtxW`: flex, wrap, space-between, gaps 12 / 12, never wider than its card (min-width 0, max-width 100%). The CTA wrapper is inline-flex with margin-left auto, so the CTA drops under "● Unlock more insights", 12 below and kept at the right, when the card is narrow. The V3 stacked footer's row gap goes from 2 to 12 as well.
+- Checked (Overview, V3, Wearables footer): XS, H2 "Insights" with See more, card title at the card's top (24), eyebrow row hidden, footer wraps with the CTA 24 from the card's right. L unchanged (eyebrow row with See more →, title in the card). No errors. The view in the screenshot (other rows) was not reproduced here; the rule now covers every copy.
+
 ### v3567: See more with a right arrow (Insights V3)
 - "see more --> add arrow right": both Version 3 See mores (the card's eyebrow row and the phone module's H2 slot) end with the arrow-right (Lucide, the Button master's arrowR paths: M5 12h14, m12 5 7 7-7 7), 16 x 16, 4 after the words, currentColor (`.ovInsV3MoreIc`).
 - Checked: L, arrow 16 x 16, centred on the eyebrow's line (mid 218 = eyebrow mid), the row still 14 tall, 12 to the title. XS, the module title's See more has it too. No errors.
