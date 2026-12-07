@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3569: What next after each insight in the renamed "Reco tied to insights" version
+
+"where are the what to expect for each insight ?" (Flow panel, Insights flow, versions Original / Reco tied to insights, no What next rows).
+
+- **Cause.** `ajOn()` (the report engine) switches Dr Anshul Jain's version on by the Flow version's name: it matched `/anshul/` only. The version renamed "Reco tied to insights" lost its What next pages, their Flow rows (`wn:<k>`), the step pills and the Anshul note.
+- **Fix.** The name test is `/anshul|reco|what ?next/i`. And a rename in the Flow panel (Insights flow) of a version that qualifies stamps `cnt: 'aj'` on its arrangement first, so any later name keeps the pages (`ajOn` reads `a.cnt` before the name).
+- Checked (Anshul preset with the versions renamed Original / Reco tied to insights, M): Flow model lists a What next sub-row (lv 2) under each of the five insights; `wn:0` opens "What would you like to do about the raised protein?" with the care team card and Next; no errors.
+
 ### v3568: XS Insights module: H2 "Insights" above, the card keeps its title; footer wraps in every copy
 - "Keep the title insight the card as the other breakpoints. Just add a XS only h2 above this card 'Insights'": the phone module's H2 (`__insMod`, `.ovInsModT`) now reads "Insights", with See more → still in its right slot. The card's own Title group ("Your weekly health update / N new insights") is no longer hidden in the phone module. Only the eyebrow row (`.ovInsV3EbR`, "INSIGHTS · See more") is hidden there, since the H2 says the same.
 - The Wearables footer, in every copy: in the screenshot "Connect wearables" ran off the card's right edge. The old XS grid for the dot-and-words footer no longer fits the new markup. One rule now holds for every `.ovInsCtx.ovInsCtxW`: flex, wrap, space-between, gaps 12 / 12, never wider than its card (min-width 0, max-width 100%). The CTA wrapper is inline-flex with margin-left auto, so the CTA drops under "● Unlock more insights", 12 below and kept at the right, when the card is narrow. The V3 stacked footer's row gap goes from 2 to 12 as well.
