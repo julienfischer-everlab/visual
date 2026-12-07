@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3563: Insights V3 rows always two-line; Unlock more insights as a stacked outlined card; 3D watch
+- "ALways keep the date as sub line": the Version 3 list (`.ovInsV3L`) is always `.ovInsV3Stk` (the name, its date under it). The fit-check that put the date inline when a row fitted ("The date on the subline only on excess") is gone; the observer now only adds the class.
+- "The unlock more insight row should be a stacked outlined card same as the header on the Debrief item on timeline, but at the bottom instead of the header": modelled on the Timeline's Your next debrief (Check-in header, Line style), upside down. Applies when the V3 card has the Wearables footer (`.ovInsCard.ovInsV3On:has(> .ovInsCtx.ovInsCtxW)`):
+  - The card is an outlined frame: transparent, with the Card master's Primary - Outlined hairline (`--t-components-divider-100`). It needs `html body … :not(#_insStk)` to beat the Overview modules' Card static rule (`html body .moOv:not(#_mo) … .evCard`, its --kBg / --kShd).
+  - `.ovInsV3` is the filled card in front: the card's own Secondary fill (`--kBg`) and corner (`--kR`), flush at the top and sides, growing to fill the cell.
+  - The footer sits under it in the frame with no fill: 16 top and bottom, the card's padding at the sides, the debrief header's words (14, medium, secondary). Its parts wrap when the cell is narrow. A faint fill on hover, while not done.
+- "Use a wearable 3d 40 40 next to connect wearables": the devices' 3D watch (`EvDevImg.garmin`, shared path) at 40 x 40, inside `.ovInsCtxWL` before its words (every Wearables footer, V1 to V3). It overlaps 8 into the padding above and below, so the line keeps its height.
+- Also fixes the M cell, where "Unlock more insights" broke letter by letter in the old filled tile.
+- Checked (Overview, V3, Footer Activation · Wearables, Footer if less than Always): M / XS / L, card transparent with the 1 px hairline, inner fill ink 6% at 24 corner, footer at the frame's foot, watch 40 x 40 loaded, rows two-line; no errors.
+
 ### v3562: small circle checkbox; What next CTA just "Next"
 - "use the smaller circle checkbox": the option CTAs (Add now / Discuss, Included, and the Review my plan doc's pair) wear the Checkbox master's round sm (16) instead of md (24); the button's padding-right is now `(--cH - 16) / 2` (14 on md 44), so the circle stays concentric with the pill's end.
 - "just use Next, no need to contextualise next step": `wnNext()` returns "Next"; the What next CTA no longer says "Next: <the next insight's goal>" or "Next: Note from your doctor".
