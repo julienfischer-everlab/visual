@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3571: Insights V3 fills the bento's row; no "What we recommend for this" in Dr Anshul Jain's version
+
+"ALways fill the gap if enought space, inisght grey grey should increase" (screenshot: the V3 card with its Unlock more insights footer, a big gap under it before Schedule) and "for anshul versio, remove the What we recommennd for this section with items belo".
+
+- **Fill.** The bento's Insights cell (`.ohB > .ohC.ohIns`) grows with its grid row when the primary card is taller, but its `.moOv.moInsStk` was a block and the card (`flex: none`) kept its own height. With a V3 card inside, the wrapper is a flex column and the card `flex: 1 0 auto`; the frame was already a column with `.ovInsV3` `flex: 1`, so the grey card takes the space and the wearables footer stays at the foot. Rows keep the top of the grey card.
+- **Anshul.** `buildLife`'s `rxEl` (the "What we recommend for this" title + card of `rxRow`s + footer line) is skipped when `ajOn()`: the insight's What next page carries the recommendations. Version 1 / Original unchanged.
+- Checked (Overview, V3, Wearables footer, L and M): at rest card = cell (311 / 316), schedule 28 / 24 below; with the primary card forced to 860, the cell 583 / 575 tall, card 0 from the cell's foot, grey 485 / 477, footer at the foot, schedule still 28 / 24 below. Insights flow (preset with versions Original / Reco tied to insights, XS): the five insights show no `.arRxSec` in Reco tied to insights; Original keeps it on the four that have recommendations. No errors.
+
 ### v3570: "I'd suggest" in Dr Anshul Jain's goal cards as the Markdown Quote, no left bar
 
 "Use Quote no left bar" (screenshot of "I'd suggest: A thyroid ultrasound" with its white left bar, inside the note's goal card).
