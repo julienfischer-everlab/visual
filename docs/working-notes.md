@@ -5,6 +5,11 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3562: small circle checkbox; What next CTA just "Next"
+- "use the smaller circle checkbox": the option CTAs (Add now / Discuss, Included, and the Review my plan doc's pair) wear the Checkbox master's round sm (16) instead of md (24); the button's padding-right is now `(--cH - 16) / 2` (14 on md 44), so the circle stays concentric with the pill's end.
+- "just use Next, no need to contextualise next step": `wnNext()` returns "Next"; the What next CTA no longer says "Next: <the next insight's goal>" or "Next: Note from your doctor".
+- Checked (Anshul preset): circle 16, 14 from the right and the top, ticked in the CTA's colours; What next CTA "Next" on all six What next pages; no errors.
+
 ### v3561: a round checkbox in each option CTA (label left, circle right)
 - "Add a checkbox circle each CTA and place the text on left, checkbox right": the option pair (`glOptBtns`: Add now · $x, Discuss with Dr X) and the green Included CTA (`wnInc`) now hold the label on the left (`.arGlCbL`, 20 in) and the Checkbox master's round md box on the right (`.evCb.arGlCb`). It is ticked when the CTA is on (Added, Will be discussed, Included). The old left tick (GL_CK) is gone from these CTAs; one helper, `GL_CB(b, label, on)`, draws them all.
 - Checkbox master (EvCheck): `box()` takes `round` (class `evCbO`, `--ckR: 50%`) and `deco` (a span, aria-hidden, inside a control that owns the state; its aria-checked only drives the look). The button keeps aria-pressed.
