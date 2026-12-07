@@ -5,6 +5,10 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3567: See more with a right arrow (Insights V3)
+- "see more --> add arrow right": both Version 3 See mores (the card's eyebrow row and the phone module's H2 slot) end with the arrow-right (Lucide, the Button master's arrowR paths: M5 12h14, m12 5 7 7-7 7), 16 x 16, 4 after the words, currentColor (`.ovInsV3MoreIc`).
+- Checked: L, arrow 16 x 16, centred on the eyebrow's line (mid 218 = eyebrow mid), the row still 14 tall, 12 to the title. XS, the module title's See more has it too. No errors.
+
 ### v3566: no outline around the top card; See more on the eyebrow's row
 - "border the border around the first top card, keep only in the footer": the frame's hairline showed through the list card because its fill (`--kBg`, white 6%) is see-through. The list card in front (`.ovInsV3`, stacked case) now lays that tint on the page's ground: `linear-gradient(var(--kBg), var(--kBg)), var(--t-bg-surface-100)`, opaque at rgb(15,15,15) + 6%. The hairline is hidden behind it and shows only round the footer, as the debrief card hides its header's line.
 - "see more in the same row as eyebrow": the in-card Title group loses its right slot. A new row `.ovInsV3EbR` holds the eyebrow (left) and See more (right), flex, space-between, 12 to the title. See more takes -4 margins top and bottom, so the row keeps the eyebrow's height (14) and eyebrow to title stays 12. It still shows only with more insights than the Max (`html.insLimMore`). The phone module (XS) hides the row as it hides the eyebrow; its H2 above keeps See more in its right slot.
