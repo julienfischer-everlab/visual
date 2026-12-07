@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3564: Insights V3 stacked footer: padding, clickable frame, dot first, pill CTA, no watch
+- "Add padding bottom on the list card": the filled list card in front (`.ovInsV3` in the stacked case) gets `padding-bottom: calc(var(--kP) / 2)` (12). The last row's hover box now sits 12 from the foot (as from the sides), its words 24.
+- "Stacked behind outline card should be clickable": the footer's button is the frame's action. Hovered, the whole frame behind the list card fills (Card item interactive Outlined: bg/neutral/tertiary/100; pressed /200). Keyboard focus rings the frame (2 px, fg/neutral/primary). The button's own fill stays none in every state; cursor pointer while not done. The click still opens the Health data step (data-ins="data").
+- "Put orange dot on the left side before unlock more": `.ovInsCtxWD` now sits inside `.ovInsCtxWT`, before "Unlock more insights" (inline-flex, gap 8). This applies to every Wearables footer.
+- "Use a CTA full rounded for Connected wearables and Remove visual": the right side is the Button master (`EvCtl.btn`), Secondary, xs, full round (`.ovInsCtxWB`, radius 999). Its label is Connect wearables / Connecting your wearables, and "Wearables connected" (Tertiary, outlined) once done. It is drawn as a span (aria-hidden), since the whole footer is the button; the footer's hover lights it. The 3D watch (and its CSS) is gone.
+- Why xs, not sm: with sm (36) the pill wrapped to a second line at every size. With xs (28) the dot, "Unlock more insights" and the pill fit one line from 361 wide (XS, L: footer 60 tall). In the M cell (287) the pill wraps under, kept at the right (`margin-left: auto`).
+- Checked (Overview, V3, Wearables footer): M / XS / L; dot at 24, label at 40; pill 128 x 28, radius full, 24 from the right; frame fill on hover; the click opens Health data; no errors.
+
 ### v3563: Insights V3 rows always two-line; Unlock more insights as a stacked outlined card; 3D watch
 - "ALways keep the date as sub line": the Version 3 list (`.ovInsV3L`) is always `.ovInsV3Stk` (the name, its date under it). The fit-check that put the date inline when a row fitted ("The date on the subline only on excess") is gone; the observer now only adds the class.
 - "The unlock more insight row should be a stacked outlined card same as the header on the Debrief item on timeline, but at the bottom instead of the header": modelled on the Timeline's Your next debrief (Check-in header, Line style), upside down. Applies when the V3 card has the Wearables footer (`.ovInsCard.ovInsV3On:has(> .ovInsCtx.ovInsCtxW)`):
