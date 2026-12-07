@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3570: "I'd suggest" in Dr Anshul Jain's goal cards as the Markdown Quote, no left bar
+
+"Use Quote no left bar" (screenshot of "I'd suggest: A thyroid ultrasound" with its white left bar, inside the note's goal card).
+
+- **The master.** Design system → Markdown → Quote: `<p class="plSesNote hm3Note">`, its bold first line the label (block, 4 under it), the rest in `--plSesNoteInk` on `--ar-blue-bg2`, padding 20, radius 20, 16/20; `hm3Note` drops the bar (`::before` none).
+- **The instance.** `buildAjNote` builds the same markup in the goal card: `<b>I’d suggest</b>` then the suggestion (was a `blockquote.arAjQ` with a 2px ink left bar). The master's scope `:is(.plSesSheet, #dPlan .plNShSes)` now includes `.arSheet .arAjGc`, and the goal card carries the Quote's two tokens as `.plSesSheet` does (light #5d646d / #d9e0eb, dark #92a3bd / #43566f). Label 500 as on the Markdown page. 16 above it in the card, as before. The no-card fallback keeps its blockquote.
+- Checked (Anshul preset, XS and M, Doctor note): both cards' quotes `P.plSesNote.hm3Note` on the blue ground, ink rgb(146,163,189), padding 20, radius 20, no bar, label block white 500 with 4 under, 20 from the card's sides and foot; no errors.
+
 ### v3569: What next after each insight in the renamed "Reco tied to insights" version
 
 "where are the what to expect for each insight ?" (Flow panel, Insights flow, versions Original / Reco tied to insights, no What next rows).
