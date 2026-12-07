@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3561: a round checkbox in each option CTA (label left, circle right)
+- "Add a checkbox circle each CTA and place the text on left, checkbox right": the option pair (`glOptBtns`: Add now · $x, Discuss with Dr X) and the green Included CTA (`wnInc`) now hold the label on the left (`.arGlCbL`, 20 in) and the Checkbox master's round md box on the right (`.evCb.arGlCb`). It is ticked when the CTA is on (Added, Will be discussed, Included). The old left tick (GL_CK) is gone from these CTAs; one helper, `GL_CB(b, label, on)`, draws them all.
+- Checkbox master (EvCheck): `box()` takes `round` (class `evCbO`, `--ckR: 50%`) and `deco` (a span, aria-hidden, inside a control that owns the state; its aria-checked only drives the look). The button keeps aria-pressed.
+- Circle placed concentric with the pill's end: padding-right `(--cH - 24) / 2` (10 on md 44). Ticked, it takes the CTA's own colours: fill currentColor, tick the button's ground (Info blue for Added / Will be discussed, positive green for Included).
+- The pair is side by side while each button is at least 200 wide (`repeat(auto-fit, minmax(200px, 1fr))`), else stacked full width. At XS side by side cut the labels ("Discuss with Dr Lu" 125 in 90), so at XS they now stack.
+- The Review my plan doc's pair (`GB`, the variants' Goal part) draws the same markup.
+- Checked (Anshul preset, What next): XS stacked 319 wide, M side by side 245 each; every label fits; circle 24, 10 from the right and the top; Added ticked in blue, Included ticked in green; no errors.
+
 ### v3560: What next title without its eyebrow
 - "remove eyebro": `buildWhatNext` no longer draws the goal line (`p.arWnEb`, W.eb such as "Lift your vitamin D") above the question; the head `.arWnHd` holds the H1 alone ("What would you like to do about your vitamin D?"). The AJW data keeps `eb` (unused here now).
 - Checked (Anshul preset, XS, What next): no `.arWnEb` in the head, its only child the H1; no errors.
