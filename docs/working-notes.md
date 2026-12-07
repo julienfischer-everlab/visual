@@ -5,6 +5,12 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3565: Wearables footer static, only its CTA clickable (sm); V3 read / unread dots
+- "Footer shouldn't be clickable. just the CTA inside footer. Also size up this cta": the footer row (`.ovInsCtxWI`) is a plain div now (no button, no hover, no aria-label). It keeps class `ovInsCtxI` and `data-st`, so the three click handlers (card, phone card, module copy) still pass it to `__insAct`. `insAct` looks for `button[data-ins]`, and the only one is the CTA: `EvCtl.btn` Secondary, sm (36), full round, `data-ins="data"` (aria-disabled and no pointer events once done). The v3564 frame hover, press, focus and pointer cursor are gone. Outside V3 the footer keeps the secondary fill as a static block (bg/neutral/tertiary/100, cursor default).
+- At sm the CTA drops under "● Unlock more insights" (kept at the right) where the cell is under about 400 wide (M, XS, a 371 L cell). It sits on one line in a wider cell, as in the screenshot.
+- "Use grey dot if read, green if unread": Version 3's count badges (`bdg`). New (unread): the green dot, plus a hidden "Unread:" for screen readers. Read: the grey dot `.ovInsCtaDot.ovInsCtaDotRd` (fg/neutral/tertiary/100). Processing and Upcoming: no dot.
+- Checked (Overview, V3, Wearables footer): footer is a DIV, the CTA a BUTTON 163 x 36 full round; a click on the footer opens nothing, a click on the CTA opens Health data. Unread dot green, read dot rgba(255,255,255,.48); no errors.
+
 ### v3564: Insights V3 stacked footer: padding, clickable frame, dot first, pill CTA, no watch
 - "Add padding bottom on the list card": the filled list card in front (`.ovInsV3` in the stacked case) gets `padding-bottom: calc(var(--kP) / 2)` (12). The last row's hover box now sits 12 from the foot (as from the sides), its words 24.
 - "Stacked behind outline card should be clickable": the footer's button is the frame's action. Hovered, the whole frame behind the list card fills (Card item interactive Outlined: bg/neutral/tertiary/100; pressed /200). Keyboard focus rings the frame (2 px, fg/neutral/primary). The button's own fill stays none in every state; cursor pointer while not done. The click still opens the Health data step (data-ins="data").
