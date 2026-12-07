@@ -5,6 +5,10 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3560: What next title without its eyebrow
+- "remove eyebro": `buildWhatNext` no longer draws the goal line (`p.arWnEb`, W.eb such as "Lift your vitamin D") above the question; the head `.arWnHd` holds the H1 alone ("What would you like to do about your vitamin D?"). The AJW data keeps `eb` (unused here now).
+- Checked (Anshul preset, XS, What next): no `.arWnEb` in the head, its only child the H1; no errors.
+
 ### v3559: "What it will reveal" on the Card master (lg)
 - "Card lg": the Answers block under each What next item (and every glRow with `x.ans`) is now `EvCard.html({ look: 'secondary-transparent', size: 'lg', cls: 'arGlAns', body })`, its Body the eyebrow (`.tgEy.arGlAnsH`) and the EvList bullet list. It was a hand-made div (16/20 padding, 16 corner, ink 5%).
 - From the master: 20 padding all round (lg, Body padding on), 20 corner, Secondary - Transparent ground (ink 6% dark). The body is a flex column (gap 8), so the eyebrow still sits 12 above the questions and the questions stay 4 apart.
