@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3573: the Overview's Primary card picked in Tweaks, over the journey
+
+"Why cant change the Primary card on overfview ?" then "I cant still change the card" (Tweaks → Primary card, Object Activation and State 2 · Book a blood test greyed).
+
+- **Why it was locked.** With a persona's User journey driving the Overview (EvJourney `drives()`), its `lock()` greyed every row in `DRV` (`.tkRow.jnDriven`: opacity .45, no pointer), Object and State among them, and `apply()` put `stPcObj = bj` and the journey's hero step into `stPcBjSt`. The card on screen is the Overview header module's (`ovOhB`), drawn from `ohDM(a)`: the Modules → Overview header card and the journey's step, never those two rows.
+- **Now.** Object (`stPcObj`) and the card's State (`stPcBjSt`, `stHpSt`, `stPcMicSt`, `stPcMriSt`, `stPcPathSt`) stay free. A person's own change (a select's trusted change, never the journey's `put` or a preset) stores a pick `{ card, pst, js }` in `everlab:ovPcPick`, `js` being the journey's signature (persona id + its state). `apply()` puts the pick's card and step instead of the journey's; `EvJourney.pcPick()` gives it to `ovOhB`, which draws the bento with it (card checked against the module's Card list). The journey changed (another persona, a grid cell, the Hero card): the signature differs, the pick is dropped, the journey's card is back. A "Your pick · Back to the journey" row under State while a pick holds (`#stPcPickRow`, let through the Primary card group's row filter).
+- Checked (Overview, L, default persona): rows free; State ↓↓ (keyboard, trusted) → bento "Tell us about your lifestyle", pick stored; Object → MRI → bento "Complete your MRI safety questionnaire."; still so 3 s later and after a reload; Back to the journey → "Book a new blood test", Object Activation, store cleared, row hidden. No errors.
+- **Primary card + Bento "crashing"**: not reproduced (fresh state, every breakpoint, Isolate, cards, Insights V3 3 + Schedule, 60 s; in the viewer too). Measured instead: the page keeps the main thread ~94 % busy (headless), the Design system start page 100 %, the Overview 70–86 %, the same on builds back to v3563: the app's own pollers (whole-document querySelectorAll every 120–500 ms), the canvas loops (`frame`, the ring pull) and, on this page, the live Overview copy (`#ov-live`) running all of it again. Not changed here.
+
 ### v3572: the Services row back on the Overview
 
 "THe service section doesnt appear on any view ? on overview" (screenshot: Tweaks → Services, switch On, Content Services, Icons Off, Style Pills).
