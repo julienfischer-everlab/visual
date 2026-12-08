@@ -13214,7 +13214,7 @@ html body :is(.dpSeg, .tkSegT):has(> [data-v="grad"]):has(> [data-v="fill"]):has
   .tkBmSec{margin:10px 0 2px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;line-height:14px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.5);}   /* Bento: Primary, then a Secondary group of two ("Module 1 --> Primary; Module 2 and 3 in a group 'Secondary'") */
   .tkBmSec0{margin-top:2px;padding-top:0;border-top:0;} .tkBmLock{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,.62);} .tkBmLock svg{width:14px;height:14px;flex:none;}   /* the Primary: the primary card, locked */
   .tkBmCtl{display:flex;align-items:center;gap:6px;min-width:0;} .tkBmCtl select{flex:1 1 auto;min-width:0;} .tkBmMv{flex:none;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:8px;background:rgba(255,255,255,.08);color:#ececec;cursor:pointer;transition:background .16s ease,opacity .16s ease;} .tkBmMv svg{width:14px;height:14px;} .tkBmMv:hover{background:rgba(255,255,255,.14);} .tkBmMv:disabled{opacity:.3;cursor:default;background:rgba(255,255,255,.08);}
-  html.bmNoSvc #dOver .ovSvc{display:none !important;} html.svcTasks.bmSvcToo body[data-bp="xs"] #dOver .ovSvc{display:flex !important;} html.svcTasks.bmSvcToo body:not([data-bp="xs"]) #dOver .ovSvc{display:grid !important;}
+  /* (html.bmNoSvc no longer hides the services: the Bento's group is retired from Tweaks, and its leftover slots, Insights and Scheduled, hid the row with its own switch On: "THe service section doesnt appear on any view ? on overview"; the Services section's switch decides) */ html.ovOhB body:not([data-bp="xs"]) #dOver > .ovSvc{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);}   /* in the page's flow under the Overview header module: one column per tile shown (V4 hides the Concierge tile, which left the fifth column empty) */ html.svcTasks.bmSvcToo body[data-bp="xs"] #dOver .ovSvc{display:flex !important;} html.svcTasks.bmSvcToo body:not([data-bp="xs"]) #dOver .ovSvc{display:grid !important;}
   .ovInsCard.ovInsHero{display:none;} html.insHero #dOver .ovInsCard.ovInsHero{display:flex;} html.insHero #dOver > :is(.dvSecIns, .dvRail, .railNav, .dvDots){display:none !important;}   /* the Services tiles stay: their own section, not the insights' ("this is not related to Insights; treat services separately") */ html.insHero #dOver:has(.dvSecIns.ovOff) .ovInsCard.ovInsHero{display:none;}
   /* Insights -> Format -> Mini cards (html.insMini; "two cards plus 32px of the third"): on the phone two cards and 32 of the next in view (XS: the rail 16 in, 12 apart; S: 16 apart), 240 wide on the desk; each card its visual centred on top, its words centred, the button across its foot; no Explore label, no source line ("focus more on the text and the CTA") */
   html.insMini #dOver .ovcard.ovExp{flex:0 0 240px;align-items:center;gap:10px;padding:20px 16px 16px;text-align:center;scroll-snap-align:start;opacity:1;}
@@ -60054,7 +60054,7 @@ hairline({
   const placeSvcV4 = () => {
     const over = document.getElementById('dOver'); if (!over) return;
     const row = over.querySelector('.ovSvc'), top = over.querySelector('.dvTop'), col = top && top.lastElementChild; if (!row || !top || !col) return;
-    const inCol = CARD_STATE.hdrV4 && document.body.dataset.bp !== 'xs';
+    const inCol = CARD_STATE.hdrV4 && document.body.dataset.bp !== 'xs' && !document.documentElement.classList.contains('ovOhB');   /* not with the Overview header module: the old top row (.dvTop) is hidden under it, the row with it ("THe service section doesnt appear on any view ? on overview"); in the page's flow, at its place in the sections' order */
     if (inCol && row.parentNode !== col) col.prepend(row);
     else if (!inCol && row.parentNode === col) top.before(row);
     // ...and the greeting into the bar's left for V4 on the desk ("title on left side"), back under it otherwise
@@ -60063,6 +60063,7 @@ hairline({
     if (window._ovOrder) window._ovOrder();   // the sections back in the Tweaks' order
   };
   placeSvcV4();   // at load, for the default
+  { let was = document.documentElement.classList.contains('ovOhB'); new MutationObserver(() => { const n = document.documentElement.classList.contains('ovOhB'); if (n !== was){ was = n; placeSvcV4(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); }   /* the Overview header module on or off: the row out of the old top row, or back in it */
   if (stHdrSel) stHdrSel.addEventListener('change', () => {
     if (!/^v[1-5]$/.test(stHdrSel.value)) stHdrSel.value = 'v4';   // nothing it knows: the current
     CARD_STATE.hdrV2 = stHdrSel.value === 'v2';

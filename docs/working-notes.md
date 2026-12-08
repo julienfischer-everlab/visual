@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3572: the Services row back on the Overview
+
+"THe service section doesnt appear on any view ? on overview" (screenshot: Tweaks → Services, switch On, Content Services, Icons Off, Style Pills).
+
+- **Cause 1, every breakpoint.** The retired Bento group (`.tkBentoGrp`, hidden from Tweaks: "You can remove the bento") still ran: its two slots held Insights and Scheduled, none Services, so `apply()` set `html.bmNoSvc`, and `html.bmNoSvc #dOver .ovSvc{display:none !important}` hid the row whatever its own switch said. That rule is gone: the Services section's switch decides (Content Tasks and `bmSvcToo` unchanged).
+- **Cause 2, M and L.** `placeSvcV4` moves the row into the old top row's right column (`.dvTop`) for the V4 header on the desk; with the Overview header module on (`html.ovOhB`) `.dvTop` is `display: none`, the row with it. Now it stays in the page's flow while `ovOhB` is on (a MutationObserver on `<html>`'s class re-places it when the module turns on or off), where `_ovOrder` puts it: under the header bento, above the Action plan.
+- **The row's columns.** V4 hides the Concierge tile (`.ovSvcNew`), so the grid's `repeat(5, 1fr)` left a fifth column empty; in the flow under `ovOhB` (S up) the columns follow the tiles shown (`grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr)`): four of 202 at L, 155 at M.
+- Checked (Overview, default journey): XS 393×56 between the bento and the Action plan, 24 above and below; M 656×124 and L 844×124, 36 above and below (the page's gap between its sections); Style Apple 844×104; Content Tasks shows the tasks card (257); the section's switch Off hides the row, On brings it back. No errors.
+
 ### v3571: Insights V3 fills the bento's row; no "What we recommend for this" in Dr Anshul Jain's version
 
 "ALways fill the gap if enought space, inisght grey grey should increase" (screenshot: the V3 card with its Unlock more insights footer, a big gap under it before Schedule) and "for anshul versio, remove the What we recommennd for this section with items belo".
