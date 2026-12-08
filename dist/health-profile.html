@@ -4396,7 +4396,7 @@ window.EvBtnAdopt = (function () {
   var kind = function (e, cs) { if (/arBtnPrimary|ecB1/.test(e.className)) return 'evBtnPri'; if (/hpQciQuiet|ecB2|arMbMore/.test(e.className)) return 'evBtnSec';   /* the insights' See N more, Secondary ("Change CTA to Secondary for all insight of this type!"; read as Tertiary from its fill) */ var a = alpha(cs.backgroundColor); if (a >= .85) return 'evBtnPri'; if (a > .02) return 'evBtnSec'; return (parseFloat(cs.borderTopWidth) > 0 || /inset/.test(cs.boxShadow)) ? 'evBtnTer' : 'evBtnGho'; };
   var wrap = function (e) { if (e.classList.contains('evBtnIc')) return; var T = [].filter.call(e.childNodes, function (k) { return k.nodeType === 3 && k.textContent.trim(); }); if (!T.length) return; var sp = document.createElement('span'); e.insertBefore(sp, T[0]); T.forEach(function (k) { sp.appendChild(k); }); };
   var one = function (e) { if (!e.classList.contains('evBtn')) { var r = e.getBoundingClientRect(); if (!r.height) return; var cs = getComputedStyle(e); e.classList.add('evBtn', 'evCtl-' + size(e.offsetHeight || r.height), kind(e, cs));   /* its own height, not as drawn: on a canvas zoomed out (Documentation -> Check-in) a 56 read as 28 and took xs ("Design is broken !") */ e.setAttribute('data-ev-adopt', ''); } wrap(e); };
-  var run = function () { [].forEach.call(document.querySelectorAll(SEL), one); [].forEach.call(document.querySelectorAll('.evBtn'), wrap); };
+  var run = function () { SEL.split(', ').forEach(function (c) { [].forEach.call(document.getElementsByClassName(c.slice(1)), one); }); [].forEach.call(document.getElementsByClassName('evBtn'), wrap); };   /* each class by the browser's kept list of the class (getElementsByClassName: walked again only after a change; the selector walked the whole page each round, "freezing or crashing the browser tab") */
   var q = 0, pend = []; new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++){ var mu = ms[i], A = mu.addedNodes; for (var j = 0; j < A.length; j++){ var n = A[j]; if (n.nodeType === 1) pend.push(n); else if (n.nodeType === 3 && mu.target && mu.target.nodeType === 1) pend.push(mu.target); } } if (q || !pend.length) return; q = requestAnimationFrame(function () { q = 0; var L = pend; pend = []; if (L.length > 300){ run(); return; } L.forEach(function (n) { if (!n.isConnected) return; var up = n.parentElement && n.parentElement.closest(SEL + ', .evBtn'); if (up){ if (up.matches(SEL)) one(up); else wrap(up); } if (n.matches(SEL)) one(n); else if (n.classList.contains('evBtn')) wrap(n); [].forEach.call(n.querySelectorAll(SEL), one); [].forEach.call(n.querySelectorAll('.evBtn'), wrap); }); }); }).observe(document.documentElement, { childList: true, subtree: true });   /* "There is a lag when I switch the step": only what was added is looked at (was the whole page on every change); the 1.2 s round still sweeps it all */
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else setTimeout(run, 0); setInterval(run, 1200);   /* a page that rewrites a button's classes: adopted again */
   return { run: run, SEL: SEL };
@@ -5481,7 +5481,7 @@ window.EvTopNav = (function () {
     var lb = document.getElementById('stTnPgLbl'), nm = ''; try { var P = window.EvCt && window.EvCt.pages ? window.EvCt.pages() : [], f = P.find(function (p) { return p.key === k; }); nm = f ? f.name : (window.EvCtx && window.EvCtx.top() ? window.EvCtx.top().label || '' : ''); } catch (x) {} if (lb && lb.textContent !== nm) lb.textContent = nm; var lf = document.getElementById('stFtPgLbl'); if (lf && lf.textContent !== nm) lf.textContent = nm;
     try { document.dispatchEvent(new CustomEvent('everlab:tn', { detail: { sticky: e.fx, bg: e.bg, fb: e.fb, page: k } })); } catch (x) {} };
   var tmQ = 0, tMeas = function () { if (window.EvQuiet && !window.EvQuiet()) { if (!tmQ) tmQ = setTimeout(function () { tmQ = 0; tMeas(); }, 120); return; } var H = document.documentElement,   /* not while a sheet comes up or goes (a layout read of every report sheet mid-open, 90 ms): once it has landed */ on = H.hasAttribute('data-tnbg') || H.hasAttribute('data-tfbg') || H.classList.contains('tfBlur'), any = false;   /* the open sheets' footer and bar heights, for Filled and Transparent; the Footer group only where there is a footer */
-    [].forEach.call(document.querySelectorAll('.arSheet'), function (sh) { if (!sh.offsetWidth) return; var f = sh.querySelector(':scope > .arStage > .arFoot') || sh.querySelector('.arFoot'), hd = sh.querySelector(':scope > .arStage > .arHead') || sh.querySelector('.arHead');
+    [].forEach.call(document.getElementsByClassName('arSheet'), function (sh) { if (!sh.offsetWidth) return;   /* the browser's kept list of the class (getElementsByClassName: walked again only after a change; the selector walked the whole page each round, "freezing or crashing the browser tab") */ var f = sh.querySelector(':scope > .arStage > .arFoot') || sh.querySelector('.arFoot'), hd = sh.querySelector(':scope > .arStage > .arHead') || sh.querySelector('.arHead');
       if (f && f.children.length && (f.offsetHeight || H.hasAttribute('data-glft'))) any = true; if (!on) return;   /* a footer turned Off still counts: its switch stays to turn it back on */
       if (f) { var v = f.offsetHeight + 'px'; if (sh.style.getPropertyValue('--ar-fh') !== v) sh.style.setProperty('--ar-fh', v); }
       if (hd && sh.classList.contains('hpSheet')) { var w = hd.offsetHeight + 'px'; if (sh.style.getPropertyValue('--ar-hh') !== w) sh.style.setProperty('--ar-hh', w); } });
@@ -5503,7 +5503,7 @@ window.EvTopNav = (function () {
     [].forEach.call(document.querySelectorAll('.arSheet > .arStage'), function (st) { var f = st.querySelector(':scope > .arFoot') || st.querySelector('.arFoot.arFootIn'), b = scr(st); if (!f) return; if (!ffWant(st)) { if (f.classList.contains('arFootIn')) back(f); return; } if (!b || f.parentNode === b) return; if (!f._ffH) f._ffH = { p: st, n: f.nextSibling }; b.appendChild(f); f.classList.add('arFootIn'); });
     if (free) return;   /* a step changed: into the one now showing */
     [].forEach.call(document.querySelectorAll('.arFoot.arFootIn'), function (f) { var st = f._ffH && f._ffH.p; if (!st || !st.isConnected || !ffWant(st)) back(f); }); };
-  setInterval(function () { if (document.documentElement.classList.contains('tfFree') || document.querySelector('.arSheet.arWtInCta, .arFoot.arFootIn')) ffMove(); }, 400);   /* a sheet opened since */
+  setInterval(function () { if (document.documentElement.classList.contains('tfFree') || document.getElementsByClassName('arSheet arWtInCta')[0] || document.getElementsByClassName('arFoot arFootIn')[0]) ffMove(); }, 400);   /* asked by class (the browser's kept lists), not by a selector list walking the page */   /* a sheet opened since */
   var tKeep = function () { var h = document.getElementById('stTnPg'); if (h) h.value = Object.keys(PG).length ? JSON.stringify(PG) : ''; };
   var tRead = function (v) { var o = null; try { o = v ? JSON.parse(v) : {}; } catch (e) { o = {}; } PG = {}; if (o && typeof o === 'object') Object.keys(o).forEach(function (k) { var x = o[k] || {}, y = {}; if (x.fx === 'on' || x.fx === 'off') y.fx = x.fx; if (BGS.indexOf(x.bg) >= 0) y.bg = x.bg; if (BGS.indexOf(x.fb) >= 0) y.fb = x.fb; if (x.wip === 'on' || x.wip === 'off') y.wip = x.wip; if (x.cs === 'on' || x.cs === 'off') y.cs = x.cs; if (x.ff === 'on' || x.ff === 'off') y.ff = x.ff; if (['edge', 'fill', 'stack', 'one'].indexOf(x.fa) >= 0) y.fa = x.fa; if (x.tf === 'on' || x.tf === 'off') y.tf = x.tf; if (BGS.indexOf(x.tb) >= 0) y.tb = x.tb; if (x.tl === 'on' || x.tl === 'off') y.tl = x.tl; if (x.nb === 'on' || x.nb === 'off') y.nb = x.nb; if (x.fbl === 'on' || x.fbl === 'off') y.fbl = x.fbl; ['nv', 'tt', 'ft'].forEach(function (q) { if (x[q] === 'on' || x[q] === 'off') y[q] = x[q]; }); if (y.nv || y.tt || y.ft || y.fx || y.bg || y.fb || y.wip || y.cs || y.ff || y.fa || y.tf || y.tb || y.tl || y.nb || y.fbl) PG[k] = y; }); };
   var tPg = function (f, v) { var k = tCur(); if (!k) return; if (f === 'fx' && tTl(k)) { var t = tTl(k); if (t.value !== v) { t.value = v; t.dispatchEvent(new Event('change', { bubbles: true })); } tApply(); return; }   /* the Timeline's tabs: their own Fixed */
@@ -5559,9 +5559,9 @@ window.EvTopNav = (function () {
   (function () { var hd = function (sh) { return sh.querySelector(':scope > .arStage > .arHead'); }, fit = function (sh) { var t = sh._hdSc, h = hd(sh), off = !document.documentElement.classList.contains('tnFree');
       var y = off || !h || !t || !t.isConnected || !t.offsetHeight ? 0 : Math.max(0, Math.min(t.scrollTop, h.offsetHeight + 8)); if (y) sh.style.setProperty('--arHdY', y + 'px'); else if (sh.style.getPropertyValue('--arHdY')) sh.style.removeProperty('--arHdY'); };
     document.addEventListener('scroll', function (e) { var t = e.target; if (!t || !t.closest) return; var sh = t.closest('.arSheet'); if (!sh || t === sh) return; sh._hdSc = t; fit(sh); }, true);
-    setInterval(function () { [].forEach.call(document.querySelectorAll('.arSheet'), function (sh) { if (sh._hdSc || sh.style.getPropertyValue('--arHdY')) fit(sh); }); }, 400); })();
+    setInterval(function () { [].forEach.call(document.getElementsByClassName('arSheet'), function (sh) { if (sh._hdSc || sh.style.getPropertyValue('--arHdY')) fit(sh); }); }, 400); })();
   /* tfBands: the master's ten blur bands (.ovGround) in each phone header group that has none (they come and go with their pages' renders) */
-  (function () { var HOSTS = '#dMkt .mkTRow, #dAcc .acHead, #phone #mTabsV2, #dTl #tl3 > .tlBar.t3Bar, #dTl > .tlHead, #dMain > #dTabsV2, #dPlan .plPgT, #dPlan .plStBar', put = function () { [].forEach.call(document.querySelectorAll(HOSTS), function (h) { if (h.querySelector(':scope > .ovGround')) return; var g = document.createElement('div'); g.className = 'ovGround tfBand'; g.setAttribute('aria-hidden', 'true'); g.innerHTML = new Array(11).join('<i></i>'); h.insertBefore(g, h.firstChild); }); };
+  (function () { var HOSTS = '#dMkt .mkTRow, #dAcc .acHead, #phone #mTabsV2, #dTl #tl3 > .tlBar.t3Bar, #dTl > .tlHead, #dMain > #dTabsV2, #dPlan .plPgT, #dPlan .plStBar', put = function () { HOSTS.split(', ').forEach(function (s) { [].forEach.call(document.querySelectorAll(s), function (h) { if (h.querySelector(':scope > .ovGround')) return; var g = document.createElement('div'); g.className = 'ovGround tfBand'; g.setAttribute('aria-hidden', 'true'); g.innerHTML = new Array(11).join('<i></i>'); h.insertBefore(g, h.firstChild); }); }); };   /* one selector at a time, each from its id (3.7 ms the list, 0.02 the eight) */
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', put); else put(); setInterval(put, 700); })();
   /* the header group on the tablet and the desk ("The fixed top nav tweak should be applied across all breakpoints"; its CSS beside the phone's, search "The header group on the tablet"): html.hgOn away from the phone (XS keeps its own); each main page's top nav marked .hgT with a ground (.hgGround) put in it,
      its rest measured (in the flow, the sticky let go for the read: --hgUp from the panel's top, --hgT less the panel's padding, --hgL / --hgR to the panel's edges; pin: a bar pinned at its own height, own: a ground the column's own width), its panel .hgScr once it has moved */
@@ -6222,7 +6222,7 @@ window.EvFade = (function () {
     row.classList.toggle('evFadeL', L); row.classList.toggle('evFadeR', R); row.classList.toggle('evFade', L || R); }
   function bind(row) { if (!row || row._evFd) return; row._evFd = 1; var raf = 0, go = function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; put(row); }); };
     row.addEventListener('scroll', go, { passive: true }); if (window.ResizeObserver) new ResizeObserver(go).observe(row); addEventListener('resize', go); go(); }
-  function scan() { try { document.querySelectorAll(CARS).forEach(bind); } catch (e) {} }
+  function scan() { try { CARS.split(', ').forEach(function (s) { [].forEach.call(s[0] === '#' ? document.querySelectorAll(s) : document.getElementsByClassName(s.slice(1).replace('.', ' ')), bind); }); } catch (e) {} }   /* one at a time: an id's from the id, a class's from the browser's kept list of the class (getElementsByClassName: walked again only after a change; the selector walked the whole page each round, "freezing or crashing the browser tab") */
   if (document.readyState !== 'loading') setTimeout(scan, 0); else addEventListener('DOMContentLoaded', scan);
   setInterval(scan, 1500);   /* rows drawn later (a page opened, a Tweak changed) bound as they come */
   return { bind: bind, scan: scan, put: put, CARS: CARS };
@@ -8872,7 +8872,7 @@ window.EvConsent = (function () {
     };
     var lxOf = function (L) { return L < 1 / 3 ? -.12 + L * 1.47 : L < 2 / 3 ? .37 + (L - 1 / 3) * .78 : .63 + (L - 2 / 3) * 1.47; };
     LIVE.push(function () { if (!cv.isConnected && cv.width) return false; if (!raf) raf = requestAnimationFrame(tick); return true; });   // drawn again when the look changes; let go once off the page
-    var tick = function (now) { raf = 0; if (!cv.isConnected) return; var shown = draw(now);
+    var wk = function () { if (!raf) raf = requestAnimationFrame(tick); }, tick = function (now) { raf = 0; if (!cv.isConnected || !EvVis.seen(cv, wk)) return;   /* drawn only while seen (EvVis) */ var shown = draw(now);
       if (calm && now - lv.t0 > lv.dur) return;   /* still: drawn once a change */
       if (!shown) { setTimeout(function () { if (!raf) raf = requestAnimationFrame(tick); }, 500); return; }   /* hidden (another page): look again in a while */
       raf = requestAnimationFrame(tick); };
@@ -8925,7 +8925,7 @@ window.EvConsent = (function () {
       return true;
     };
     LIVE.push(function () { if (!cv.isConnected && cv.width) return false; if (!raf) raf = requestAnimationFrame(tick); return true; });
-    var tick = function (now) { raf = 0; if (!cv.isConnected) return; var shown = draw(now);
+    var wk = function () { if (!raf) raf = requestAnimationFrame(tick); }, tick = function (now) { raf = 0; if (!cv.isConnected || !EvVis.seen(cv, wk)) return;   /* drawn only while seen (EvVis) */ var shown = draw(now);
       if (calm && now - lv.t0 > lv.dur) return;
       if (!shown) { setTimeout(function () { if (!raf) raf = requestAnimationFrame(tick); }, 500); return; }
       raf = requestAnimationFrame(tick); };
@@ -8988,7 +8988,7 @@ window.EvConsent = (function () {
       return true;
     };
     LIVE.push(function () { if (!cv.isConnected && cv.width) return false; if (!raf) raf = requestAnimationFrame(tick); return true; });
-    var tick = function (now) { raf = 0; if (!cv.isConnected) return; if (!calm && now - last < 32 && now - lv.t0 > lv.dur){ raf = requestAnimationFrame(tick); return; } last = now; var shown = draw(now);
+    var wk = function () { if (!raf) raf = requestAnimationFrame(tick); }, tick = function (now) { raf = 0; if (!cv.isConnected || !EvVis.seen(cv, wk)) return;   /* drawn only while seen (EvVis) */ if (!calm && now - last < 32 && now - lv.t0 > lv.dur){ raf = requestAnimationFrame(tick); return; } last = now; var shown = draw(now);
       if (calm && now - lv.t0 > lv.dur) return;
       if (!shown) { setTimeout(function () { if (!raf) raf = requestAnimationFrame(tick); }, 500); return; }
       raf = requestAnimationFrame(tick); };
@@ -9027,7 +9027,7 @@ window.EvConsent = (function () {
       return true;
     };
     LIVE.push(function () { if (!cv.isConnected && cv.width) return false; if (!raf) raf = requestAnimationFrame(tick); return true; });
-    var tick = function (now) { raf = 0; if (!cv.isConnected) return; if (!calm && now - last < 32 && now - lv.t0 > lv.dur){ raf = requestAnimationFrame(tick); return; } last = now; var shown = draw(now);
+    var wk = function () { if (!raf) raf = requestAnimationFrame(tick); }, tick = function (now) { raf = 0; if (!cv.isConnected || !EvVis.seen(cv, wk)) return;   /* drawn only while seen (EvVis) */ if (!calm && now - last < 32 && now - lv.t0 > lv.dur){ raf = requestAnimationFrame(tick); return; } last = now; var shown = draw(now);
       if (calm && now - lv.t0 > lv.dur) return;
       if (!shown) { setTimeout(function () { if (!raf) raf = requestAnimationFrame(tick); }, 500); return; }
       if (now - lv.t0 > lv.dur && !(L0() > .01 && L0() < .995) && !(PD > L0() + .005)) return; raf = requestAnimationFrame(tick); };
@@ -9049,7 +9049,9 @@ window.EvConsent = (function () {
     /* born anywhere above the V from the card's top corners down to the circle's foot ("Particle Module, this area"), never inside the circle; 2.5x slower and half as strong ("Particle slower 2.5x and less prominent by 2x") */
     var born = function (q, W, Hh, now, first, cx, cy, R) { var x0 = 0, y0 = 0; for (var t = 0; t < 12; t++){ var a = rnd(), b = rnd(); if (a + b > 1) { a = 1 - a; b = 1 - b; } x0 = a * W + b * cx; y0 = b * (cy + R); if (Math.sqrt((x0 - cx) * (x0 - cx) + (y0 - cy) * (y0 - cy)) > R * 1.15) break; }
       q.sx = x0; q.sy = y0; q.t0 = now - (first ? rnd() * 19500 : 0); q.dur = (3400 + rnd() * 2600) * 3.75; q.sw = (rnd() - .5) * .9; q.r = .4 + rnd() * .7; var cr = rnd(); q.col = cr < .2 ? '232,150,86' : cr < .34 ? '143,170,214' : cr < .46 ? '214,190,130' : cr < .54 ? '226,128,140' : null; q.a = (.35 + rnd() * .45) / 2; };   /* smaller, more of them in colour (warm orange, soft blue, sand, rose), 1.5x slower again ("Particle smaller and a bit more colourful and slower 1.5x") */
-    var tick = function (now) { raf = 0; if (!cv.isConnected || !rc.isConnected || LOOK.pull === 'off') { cv.remove(); if (!host.querySelector(':scope > .hpRingPull')) host.classList.remove('hpRingPullOn'); return; } raf = requestAnimationFrame(tick); if (now - last < 32) return; last = now;
+    /* drawn only while the canvas is seen (EvVis): up to 17 of them ran in hidden cards (the Modules pages' copies), each redrawing 44 specks 30 times a second */
+    var wake = function () { if (!raf) raf = requestAnimationFrame(tick); };
+    var tick = function (now) { raf = 0; if (!cv.isConnected || !rc.isConnected || LOOK.pull === 'off') { cv.remove(); if (!host.querySelector(':scope > .hpRingPull')) host.classList.remove('hpRingPullOn'); return; } if (!EvVis.seen(cv, wake)) return; raf = requestAnimationFrame(tick); if (now - last < 32) return; last = now;
       var W = host.offsetWidth, Hh = host.offsetHeight; if (!W || !Hh) return; var hb = host.getBoundingClientRect(), k = hb.width / W || 1, rb = rc.getBoundingClientRect();
       var dpr = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(Hh * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); }
       x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, Hh);
@@ -9092,7 +9094,7 @@ window.EvConsent = (function () {
         x.beginPath(); for (var m = 0; m < L2.length; m += 3) { x.moveTo(L2[m] + L2[m + 2], L2[m + 1]); x.arc(L2[m], L2[m + 1], L2[m + 2], 0, 6.2832); } x.fill(); }
       return true;
     };
-    var tick = function (now) { raf = 0; if (!cv.isConnected) return;
+    var wk = function () { if (!raf) raf = requestAnimationFrame(tick); }, tick = function (now) { raf = 0; if (!cv.isConnected || !EvVis.seen(cv, wk)) return;   /* drawn only while seen (EvVis) */
       if (now - last < 32 && !(calm || now - lv.t0 < lv.dur)) { raf = requestAnimationFrame(tick); return; }   // about 30 a second (a fill rising: every frame)
       var shown = draw(now); last = now;
       if (calm && now - lv.t0 > lv.dur) return;   // still: drawn once a change

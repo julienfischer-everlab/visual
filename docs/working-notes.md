@@ -5,6 +5,21 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3577 · Idle CPU: the heavy pages no longer keep the tab busy
+
+"reduce the idle CPU load … so heavy pages such as Modules → "Primary card + Bento" stop freezing or crashing the browser tab. Nothing visual should change."
+
+Measured headless (Chromium, 1440 × 900, main thread busy once the page has settled 14 s): v3576 Primary card + Bento (`__dsOpen('mhp')`) 91 %, the Design system start page 74 %, the Overview (`versionSel` 9) 22 %. Now: Primary card + Bento 20–25 %, the Overview 14–20 %, the start page 8–11 %, Design system 7–10 %.
+
+- **Canvas loops draw only while seen.** `EvVis.seen(el, wake)` (head script): one IntersectionObserver (120 px ahead), a sweep letting go of canvases taken out of the page. The sphere, flat, halo, ring and dots looks, the ring's pull, the organ views and both carousels stop while off screen or hidden and start again when seen. A canvas the live copy mirrors (`lvClone`, `__evMir`) counts as seen while its copy is. The `#field` WebGL ground skips its frames while a Design system page (`#docPage`, opaque) covers the whole window.
+- **The hidden steps' animations held.** `.moRadPr` (the card's other steps, kept at height 0 and `visibility: hidden` so a step switch is instant) had 15 halos and 3 spinners running: every frame relaid the page's layers (Layerize ~1 ms a frame, 60 a second). `animation-play-state: paused` inside it; the card shown keeps its halo.
+- **No class written for nothing.** `classList.add` and `remove` write only when the class changes (head script; a bad token still throws). The floating nav's `on` every 250 ms and the html's own were rewritten as they were; each write woke every MutationObserver and dropped the browser's kept class lists.
+- **Pollers.** Class-only lookups use `getElementsByClassName` (kept by the browser until a change) instead of a selector walking the whole page: the iOS sheet stack (150 ms), the report sheets' footer and header rounds, evBtn adopt, the carousel fades (ids still by selector), the tfFree round, EvCtx's reads, the Tweaks + groups, the flow dock's and the report nav's `.topbar .hpJny`. `HOSTS` (`.ovGround`) asks its eight selectors one at a time, each from its id (3.7 ms → 0.02). The containers' `hdOf` looks at the page's children and grandchildren only (it walked the whole page). The template rows (`pull`) are found once for the three templates. EvCtx's 500 ms round reads afresh at most once a second (any class or node change, a kick or a resize still at once). The Tweaks selects' tabs share one 400 ms round. The + label is written only when it changes.
+- **The embedded copies (`html.evEmbed`, `window.EvEmb`).** Their top bar, Tweaks and Flow never show, so these do not run there: the Tweaks + round, the profile's Tweaks rows, the report's Tweaks rows (`arD`), the presets card comments, the segment wrap scan, the Inspect signal.
+- **Size.** `assets/reports/virus.webp` is a file beside the page (tools/build.js `OUT`, with `globe.webp`), published in the files map: dist 16,687,720 bytes.
+- **Seen differently, not changed.** The Inspect button's score (signal and %) now shows: its reading runs on idle callbacks, and the old pages never had enough idle time to finish it. The live copy on Primary card + Bento comes up within seconds; v3576 took 12 to 45 s, its main thread full.
+- Checked: screenshots of the start page, the Overview and Primary card + Bento at XS, S, M and L, all animations paused, against v3576 (Primary card + Bento after 45 s): the same but the Inspect score and the search placeholder's line (it turns). Element signatures (tag, classes, key attributes) the same as the old build once it has caught up; visible canvases move or stay as before; no errors. Master audit (`tools/audit-masters.js`): the Overview gives the same 6 overrides at the same sizes as v3576 when each size is given 6 s to settle; with the short default wait the two builds swap which size catches an `ovBk` before it settles (8 lines against 7), timing only.
+
 ### v3576 · Services On / Off, Off by default (Overview and the Primary card + Bento builder)
 
 "Add tweak Services ON OFF (off default)".
