@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3576 · Services On / Off, Off by default (Overview and the Primary card + Bento builder)
+
+"Add tweak Services ON OFF (off default)".
+
+- **The Overview.** Tweaks → Services already had its header switch ("Show Services", `#stOvOff` key `svc`, hideOff adds `.ovOff`); it works at L and XS. Its default is now Off: `#stOvOff` starts `cc,svc`.
+- **Saved setups.** Migration `everlab:mig:svcOff` (beside the other `everlab:mig:*` in the Tweaks restore, `saved2` / `everlab:tkAll`): it adds `svc` to the saved `stOvOff` and to every Overview version in `stOvVers` that keeps one (v4, idea), once. The flag is set even with no saved setup, so switching Services on and saving holds afterwards.
+- **The builder** (Modules → Primary card + Bento): a **Services** group after Schedule, its On / Off in the group header (`.dpSub.dpSubSw` + EvToggle, as the old `hdSw`). It drives the Overview's own `stOvOff` (the Overview stays the master). `lvSync` now pushes `stOvOff` into the live copy (`lvPut`), so the copy's Services row follows at once.
+- Checked headless: fresh load → Off, row hidden; the Overview switch on → shown; the builder switch off → main and copy both `cc,svc`, row hidden in the copy; an older save `{stOvOff:'cc', vers v4 'cc', idea 'cc,ins'}` → `cc,svc`, `cc,ins,svc`.
+
 ### v3575 · The page's old Insights card no longer shows under the Overview header bento
 
 "why the insight card section sit here ? what tweak control that" (a full-width Insights card, clipped, between the bento and Services).
