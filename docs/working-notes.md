@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3574 · Primary card + Bento opens again; the Overview's Primary card pick shows for every card
+
+"still impossible to open this" (Modules home, Primary card + Bento, Open); "primary card module tweak doenst change the card on the ui" (Object: Doctor's plan · Diagnostics, Your pick shown, the bento still on Activation).
+
+- **The crash.** The module page reopens its last sub-page (`everlab:moSub:mhp`). On **Canvas** every card's frame was `skT.cloneNode(true)` of the demo's skeleton, and once the desk demo has run, that skeleton holds the live Overview iframe (`.moSkLiveF`, `#ov-live`, a whole copy of the app). So the Canvas loaded one app per card (65 at L) and the tab hung or died, on every Open. `cvMake` now strips iframes and `moSkLive` from each clone. The Collection drawer's Canvas tab goes through the same `cvMake`.
+- **Canvas in slices.** `cvMake` builds every card's shell at once, then draws the cards (`M.draw`, the skeleton clone, the Health profile snaps) from a queue in 24 ms slices (`CQ`, token `cv._cvT`, so a redraw drops the old queue). The first card drawn sizes the waiting frames (`PH`, `.moCvWait` grey placeholder), so nothing jumps. Canvas at L: the switch returns in ~0.8 s (was 5.4 s with the fix, a hang before it).
+- **Canvas under Isolate.** `.moIso .moSk{display:none}` and the `.moIsoLv .moSk …` rules (meant for the demo's own skeleton) also hid the Canvas clones, so Canvas was blank with Isolate on. They now read `.moSk:not(.moCvSk)`.
+- **The pick.** v3573's `ovOhB` took the Tweaks pick only when its card was in the Overview header module's Card list (bj, consult, mri, dexa, micro, path, qci). Doctor's plan (drp, drd) and Freemium (free) fell through to the journey's card. It now takes any card the Primary card module draws (`MODS.mhp`'s Card row) or a collection card (`EvPcCards.base(c) !== c`).
+- Checked headless: Canvas at L after the builder's live copy is up (1 iframe, 65 cards); a fresh tab with Canvas + Isolate saved, Modules home → Open lands on `mhp` in ~0.1 s, all cards drawn; the Overview with keyboard picks drd, drp, free, mri, bj each drawn in the bento. A probe's `selectOption` is untrusted and the pick listener ignores it: use the keyboard.
+
 ### v3573: the Overview's Primary card picked in Tweaks, over the journey
 
 "Why cant change the Primary card on overfview ?" then "I cant still change the card" (Tweaks → Primary card, Object Activation and State 2 · Book a blood test greyed).
