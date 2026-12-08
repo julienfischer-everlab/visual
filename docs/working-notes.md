@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3575 · The page's old Insights card no longer shows under the Overview header bento
+
+"why the insight card section sit here ? what tweak control that" (a full-width Insights card, clipped, between the bento and Services).
+
+- **What it was.** The Overview's own Insights card (`#dOver > .ovInsCard.ovInsHero`, the pre-bento one, 200 px tall) is meant to be hidden whenever the Overview header bento draws the top (`html.ovOhB [id="dOver"] > :is(… .ovInsCard){display:none !important}`, line ~1501). The rule is written `[id="dOver"]` on purpose (moCss mirrors `#dOver` rules onto the module previews). But the empty-state rule `html.insEmpty #dOver .ovInsCard.ovInsHero:has(> .ovInsHeroE > .ovInsNone), .ovInsCard.ovInsNoneC{display:flex !important}` carries an ID and won. So the old card came back under the bento, cut at its fixed height. That happens when the bento's own Insights cell is Off (Modules → Overview header → Insights, or the journey's saved widgets) and the page's card is in its empty / "None" state. No Tweak is meant to show it.
+- **Fix.** Both bento hide rules now read `html.ovOhB [id="dOver"]:not(#ovOhX):not(#ovOhY) > …`: two ID-weight `:not()` so no `#dOver` rule outranks them, and still no `#dOver` text for the mirror to rewrite.
+- Checked headless (L, bento Insights Off): `#dOver` children now go ovOhBW → ovSvc → Action plan. The bento's own cells are inside `.ovOhBW`, so they are untouched.
+- Found on the way, not fixed: the Tweaks **Primary card** section switch does nothing under the bento (the card stays).
+- "Replicate the Health page based on staging, also timeline": staging isn't reachable from this session (no URL, no access; no staging branch). Waiting on screenshots or a link.
+
 ### v3574 · Primary card + Bento opens again; the Overview's Primary card pick shows for every card
 
 "still impossible to open this" (Modules home, Primary card + Bento, Open); "primary card module tweak doenst change the card on the ui" (Object: Doctor's plan · Diagnostics, Your pick shown, the bento still on Activation).
