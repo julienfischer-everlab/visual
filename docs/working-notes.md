@@ -5,6 +5,18 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3577 · Container gap between every Overview module; "Next focus" H2 when Services lead
+
+"make sure we have container gap between modules: service module, Primary card module, Insight module, Schedule module, action plan module"; "When Service is displayed above the primary card, add a title h2 to primary card 'Next focus'".
+
+- **The bento's own gap** was the module gap (`.ohB{gap:var(--bnGap)}` = `--ctModGap` 16/20/24/28). Its XS rule `html body #dOver#dOver .ohB.ohB-xs{gap:var(--ctGap)}` never applied: `ohIso` adds `:where(:not(.ovOhBW *))` to every `#dOver` rule, which excludes the bento itself. Now `.ohB{gap:var(--ctGap, 24px)}` at every size: XS 24, S 28, M 32, L 36, between the stacked modules and inside the desk bento (card ↔ right column, Insights ↔ Schedule).
+- **Schedule** kept the old `.ovBk` 12px bottom margin inside its XS module (`.ovSchMod`): 36 to the next module. Zeroed.
+- **Services above the bento** (order list: Services before Primary card): the bento a container gap under it (`… > .ovSvc:not(.ovOff) ~ .ovOhBW{margin-top:var(--ctGap)}`). At XS the Services then take the page title's spacing, as the bento does when first (margin-top 0).
+- **S**: the Services scroller's `padding:0 0 4px` (scroll room) made the visible gap 32. A −4px bottom margin takes it back.
+- **Next focus**: `ohDraw` puts an H2 Title group (`EvTitle`, the same 18/22 as the Insights and Schedule module titles) first in the primary card cell on the stacked bento (XS, S). It shows only when the Services row stands before `.ovOhBW` (`[id="dOver"]:has(> .ovSvc:not(.ovOff) ~ .ovOhBW)`; Tasks when Content = Tasks), and never with the XS Header style (`pcHdrXs`). Module gap (16 / 20) to the card. Not on M · L, where the card sits in the bento beside Insights and Schedule.
+- Selectors use `[id="dOver"]` plus `:not(#ovOhX)` for weight, so no `#dOver` text for `ohIso` / moCss to rewrite.
+- Measured headless, every size, Services below / above / off: every module-to-module gap = `--ctGap`.
+
 ### v3576 · Services On / Off, Off by default (Overview and the Primary card + Bento builder)
 
 "Add tweak Services ON OFF (off default)".
