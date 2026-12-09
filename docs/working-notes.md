@@ -5,6 +5,27 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3605 · Circulation holograms, spirometry fills, ECG frames, footer up a size, modes keep their readings
+
+- **Circulation looks** ("something more in this line", "try this version as well following our organ age dotted system"):
+  - X-ray is the new default. The body is see-through cyan, its edge glows (a blurred copy of the outline), and the skeleton and organs are drawn inside: skull, spine, 8 ribs, collarbones, pelvis, long bones, hands, feet, lungs, heart, liver, stomach, gut. One half is drawn as `#inXh{u}` and mirrored with `<use>`.
+  - Dotted: `dots()` draws fine dots on scan rows from the same depth field as the glass, denser and brighter at the edges and where the body faces the light. The dots are white and used as a mask over `--inHolo`, with a light band (`.inScanB`) running down them.
+  - Glow: the outline lit and haloed, a few contours, the eyes lit.
+  - All three sit in the chip with Glass, Outline, Flat and Perfusion. New token `--inHolo` (#6fd6ee, #1d86a6 in Light).
+  - Refactor: `bodyF()` caches the body's fill and blurred depth, `nrm()` gives its normal, and `glass()` uses both.
+  - The organ-age dotted body (`window.__bodyOrgan`) is a bust only, so the dotted look follows its style rather than reusing it.
+- **Spirometry fills** ("a light gradient on top and bottom following the colour theme of the curve ... the X axis as ref"):
+  - Breathe out is filled to the x axis in the curve's colour (the scenario's orange, middle or mint), breathe in in steel, and the volume–time area the same way.
+  - Each fill is strongest at the curve and gone at the axis, using user-space gradients with `stop-color` set in `style` so the `color-mix` works.
+- **ECG**:
+  - "remove bg on chart graph, just outlined indicator": no paper behind the leads. Each frame is outlined, with ticks at 1 / 0 / −1 mV on its left and every 0.2 s (longer each second) on its foot.
+  - "reduce gap between columns by 8px": leads are 264 wide, the right column starts at 363, 59 between the columns (was 68).
+- **Footer one size up** ("size up the footer card by 1"): title H2 (was H3), sentence 16–20 (was 15–18), padding 24 (was 20).
+- **Modes keep their readings** ("changing the mode doesnt change ... the metric reappearing again"):
+  - A tab now only sets `data-t` and puts back a fresh copy of the view it shows, so the view's lines draw in again while the readings stay. Hiding and showing an SVG group does not restart its CSS animations in Chrome, hence the clone.
+  - A scenario whose readings are the same (the circulation's silhouette) only swaps the `.inSvg`.
+- **Grip**: Left hand on the left, Right on the right ("inverse, right on the right"). The gauge is 9 lower, cy 323 ("8px more gap between metric group and chart").
+
 ## v3604 · ECG: All + one tab a lead; grip arc 12
 
 - **ECG tabs** ("Created with all like this and then six other tabs, so we can focus on one at a time"): `tabs: ['All', 'I', 'II', 'III', 'aVR', 'aVL', 'aVF']`. All is the two-column grid (`.inTv0`); tab n is that lead alone (`.inTv{n}`), 588 × 348 on the same paper, with its own mV scale and time axis. One helper, `pan(lead, x0, y0, w, h, mvLabel, stroke, delay)`, draws each lead in both views; `xa()` draws a time axis. The heart rate stays on top across the tabs, and the stage keeps its 584 height so the card doesn't jump.
