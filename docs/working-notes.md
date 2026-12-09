@@ -5,6 +5,32 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3588 · Health areas as Cards (dotted organs, coverage, Discover more); Rich replaces Standard; chart badge neutral
+
+"Explore another way to represent the Biomarker, grouping them into health area but not as a list like this. More like Cards with visual for each health area" · "I think all biomarker should fall into these visuals. and the extended tests can be like: Lung area: 68% (basic test), discover more ($more advance test)" (+ the reference: organs drawn in dots, a name and chevron, a bar of statuses, the dotted bar of every marker) · "Its one of another not both" · "Baseline line use divider colour" · "avoid colour in chart badge. Use rounded filled secondary (size down the bage as well)" · "use outline for active"
+
+- **Everything else we checked → Areas: Cards** (new option on the Areas Tweak `stArAreas`, now the default; List / Grid / Stacked kept). Each health area (PANELS) is a Card static Secondary md in a grid (`repeat(auto-fill, minmax(156px, 1fr))`):
+  - its organ drawn in dots by the new master **`window.EvStipple`** (canvas, redrawn at its size): heart, vessel (with a plaque in the worst status colour), liver, kidney, lungs, thyroid, drop, cells, body, capsule. Silhouettes sit in a 120 box, rasterised once and box-blurred for depth; the dots are bigger and brighter where the light falls (top left) and at the rim;
+  - **every biomarker of the area is a point on the organ** in its status colour, and out of range is ringed;
+  - name and chevron;
+  - a bar of the markers by status (out, sub, optimal), with the markers a more advanced test would add dashed;
+  - "**68% covered**" (the share of the area your test covers);
+  - **Discover more · $X**, which opens the advanced test's sheet: the markers it adds ("Not yet tested"), "Takes your … from 68% to 100% covered", and Add to plan · $X (toggles to Added).
+  - The card opens the area's markers, as before.
+  - The advanced tests and organ choice per area are an illustrative map (`HA`, by area name).
+- **The distribution card** in Cards mode is the reference's dotted bar: one bar split out of range / suboptimal / optimal, a dot a marker, growing in, with a small-caps legend.
+- **Biomarker: Rich replaces Standard** ("one or the other"): with Rich, the Evidence tab no longer shows the "N biomarkers" list card (`vzRich`; V1 and V2). See sources moves over the rich card ("What triggered this insight" · See sources). Ask Eva stays, and the questionnaire answers stay when there are any.
+- **Baseline** in the divider colour (`--t-components-divider-100`), its key too.
+- **Chart badge**: rounded, filled Secondary, no colour (an opaque ink mix), 13px on 22 (was 16 on 28, coloured). The tap/hold badge is the same.
+- **Active chip** outlined (1.5 ink ring, no fill).
+- Checked at M (and XS for the cards):
+  - 13 area cards with every canvas drawn;
+  - the dotted summary bar;
+  - the advanced sheet with 4 markers and Add to plan;
+  - the insight: rich shown, no Standard list, See sources over it, Ask Eva kept;
+  - badge fill neutral 13px, chip outlined;
+  - no errors.
+
 ## v3587 · Biomarker Rich: entrance animation, range colours, value badges on tap and hold
 
 "need an entrance animation, wheather its a dot a line, it should animate" · "Dot start in the baseline then go up and down then dot take the range colour" · "badge range. here sub opt" · "Tapping and press hold on the chart will reveal the badge value for each marker dot" · "make sure the baseline start with the card padding" · "This is Biomarker Standard" / "this is the tweak rich biomarker"
