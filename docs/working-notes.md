@@ -5,6 +5,13 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3610 · Circulation in the organ age visual's flow dots; grip on two gauges
+
+"use the flow dot system for from the organ age visual for the blood circulation" · "we need 2 gauges, one per hand"
+
+- **Circulation (Dotted):** the blood is the engine's own flow, the lanes the Organ library draws for each organ (`makeOrganView`'s overlay canvas, LIT ink, soft double dot, fading at both ends of a lane). `window.__cloudView` now turns the flow on when it is given a `flowPreset`. The instrument passes one built from `ART`, the four arteries in the body's 200 × 320 (heart to each cuff), plus one up to the head. They are moved into the engine's 340 square at (70, 10), the same offset the body is drawn at. 420 dots, loop 7, lanes 2 wide, turbulence .6. `vis` 2.4 lifts the engine's 2D flow alpha (`FLOW_A` .35) so the streams read on a body this tall; FLOW_A itself is untouched. In Dotted the SVG mint artery lines are gone; the other looks (X-ray, Glow, Glass, Outline, Flat, Perfusion) still draw them, from the same `ART`.
+- **Grip:** two dials, one per hand, each half the width (r 112, centred at x 160 and 480, hub at y 323), each with its own needle, ticks, 0 to 60 labels and an arc orange to green. The scenario pick is the right hand's value; the left is two less, as before. The readings sit in a two-column grid (`cols: 1` → `.inMet.inMetCols`, the doubled class beating `.inMetRow`'s 9cqw gap), so each hand's reading is centred on its own dial's hub (measured: 832/832 and 1112/1112 px). The new chart top is `t` 183, measured; the gap to the readings is 32 at 1500 and 430.
+
 ## v3609 · Instruments: one 32 gap under the readings; the circulation's readings pinned to its cuffs
 
 "Make sure the chart always has the same gap with the matrix above." · "Visuals should be in the centre, and the marker should be a circle smaller than that. All of the metrics should be linked to the marker. Like left arm, it should be next to the left arm."
