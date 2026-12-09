@@ -5,6 +5,22 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3598 · Instruments: a third layout (Metric on top) for tonometry, grip and oximetry; one reading size; the six ECG leads fill the card; circulation's body in 3D and bigger; the lightest ground everywhere
+
+"Use another system here. Put the eyes on the bottom of the card, and then the needle goes from the top to the bottom. The matrix is centred on the top." · "For all instrument cards, make sure the background is the lightest one." · "Increase the card on this 6" · "put the speedometer on centre on the bottom and the two metrics next to each other on centre" · "put the chart full width and put the metrics on the top, centred, and all metrics the same size" · "Make this silhouette more realistic, more 3D, and bigger than that."
+
+- **Metric on top** (`lay: 'top'`, `data-lay="top"`): the third layout. The readings are centred at the top, stacked, or side by side with `row: 1` (`.inMetRow`). The visual sits under them. The stage runs into the card's bottom padding (`margin-bottom: -var(--kP)`), so a visual drawn at the stage's foot sits on the card's own edge.
+  - *Tonometry*: the eye centred on the card's foot, its dotted edge running off it. The probe hangs under the reading and taps down (`inTap` is now translateY 19; `inNdl` is now scaleY .72 from the tip at 320, 202). The touch ripple is on the eye's top edge.
+  - *Grip*: the gauge centred on the foot (pivot at 320, 340). Right and left hand side by side over it.
+  - *Pulse oximetry*: the wave full width (clip and fade 0 to 640, 11 beats), centred under the readings. Blood oxygen and Pulse side by side.
+- **One reading size**: the hero number is gone (`big`, `.inRdBig`). Every value is mono, 14 to 28.
+- **ECG**: the six lead cards fill the stage. Each is 314 × 125, 12 apart, corner 12 (the LG card's inner corner). The trace's baseline is 80 down and its amplitude ×36.
+- **Lightest ground**: the insight flow's panel had passed `look: 'secondary-transparent'`. That override is gone, so every instrument card is Tertiary - Transparent, the lightest card ground in Dark.
+- **Circulation in 3D**: the glass body is now lit like a solid. Each of the body's capsules is a round tube: height √(r² − d²), the trunk's flattened (×.55 at r 26), blended by a smooth max (k 6). The head is an ellipsoid. A second pass takes the normals from that height field and lights them from the top left: diffuse, one sharp highlight (power 28) and the rim (fresnel). It stays see-through: alpha .1 + .45·rim² + .12·diffuse + .6·highlight. The body is drawn 1.2× (240 × 384 from y 8). The arteries and sensors scale with it, and the squares are now 14. Light mode has no filter any more: the white 3D figure reads on the light ground.
+- **Doc**: the Anatomy rows (Layout: three, Readings: one size, Visual: circulation and tonometry) say so.
+- **Size**: dist/index.html is 16,774,600 bytes (≈ 1.3 KB headroom).
+
+
 ## v3597 · Instruments: Card static LG on every instrument card
 
 "use card lg" · "for all instrument card"
