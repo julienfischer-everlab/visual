@@ -44,7 +44,10 @@ this is the part you need before you change it.
   - M: every instrument picked in the demo.
   - The insight flow at M and XS: cholesterol → circulation, ECG, retina; the chips switch.
   - Light mode, no errors.
-- **Size:** dist/index.html is 16,757,314 bytes, about 18 KB under the limit.
+- **Follow-ups in this version:**
+  - "The body dotted body for that one": circulation now draws the dotted body (DEXA's dots, even, 46%), with the mint flow along the arteries and the four cuffs on it. No more stick figure.
+  - "Use 6 mini chart card for this one": the ECG's six leads each sit in a mini chart card (ink 5%, 14 round), two columns and three rows. Their left edges line up with the tag and the foot (4.6% in), and the label is inside each card.
+- **Size:** dist/index.html is 16,757,384 bytes, about 18 KB under the limit.
 
 ## v3589 · Health page: Health areas version (area cards; the Overview's Insights card in place of Bio & organ ages)
 
