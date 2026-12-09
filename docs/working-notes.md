@@ -5,6 +5,21 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3591 · Modules → Instruments → In the insight flow (a view at every breakpoint)
+
+"create a View with breakpont where it simulate the module in an insight flow."
+
+- **Where**: a sub-page under Instruments in the Modules nav (`└ In the insight flow`, key `misf`, hash `#module-instruments-flow`), the same way Insights holds Insight visuals and Insights versions. The Instruments page links to it under its Demo ("See it in the insight flow, at every breakpoint").
+- **What**: the real insight screen, not a mock-up. `infDoc` uses `tplStg` (the Doctor note module page's stage): XS and S in the phone frame, M and L at the desk's width, following the top bar's Viewport. It mounts `AsyncReport.mount` with `ins: 'on'` on template `ar:tpl-ins`, then `I.go(i0 + k, true)` onto an insight that has instruments behind it.
+- **Report API**: the instance gains `instr()`, which returns the instruments behind each insight (`EvInstr.of(L)` over its insights). The view's Insight select lists only those insights: 1 Years of high cholesterol (circulation, ECG, retina), 3 B12, 4 Low vitamin D (DEXA, grip), 5 Blood vessel strain.
+- **Position**: "At the module" (default) or "Top of the insight". At the module, the view scrolls the report's body so the module's heading sits just under whatever stays pinned (the header, the pinned title group at M/L, the sticky section chips). It probes with `elementFromPoint` and walks up to the pinned branch. Two catches:
+  - The report holds a new page at its top for 900ms (`body.scrollTop = 0` at 0/60/200/450/900ms). The view sets `body._yKeep = Date.now()` first, the report's own way to keep a scroll.
+  - A walk up from the covering element must stop at the scroller's sibling branch, or it reaches the page's fixed container and scrolls back to 0.
+- **Panel** (EvDocPanel): Module, Context (Insight, Position, which instruments), Open in the prototype (lands the report on that insight), About, Rules, Used in. The picks are kept in `everlab:infSys`.
+- **Checked**: XS, S, M and L, Auto, Light, the insight switch, and the Instruments page's link. No page errors.
+- **Size**: dist/index.html is 16,763,952 bytes (≈ 12 KB headroom).
+
+
 ## v3590 · Modules → Instruments (EvInstr), and the insight flow's "What our instruments showed"
 
 "Create data visualisation on the Module page call that 'instruments' … need something super consistent that fit in a card" · "This will be a module place inside the insight flow below the what we triggered module 'What our instrument shown'"
