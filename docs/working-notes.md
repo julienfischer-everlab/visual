@@ -5,6 +5,17 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3585 · What triggered this insight: an XL card, no footer divider, dot-only chips
+
+"card xl" · "no need footer divider" · "+8 px margin top card" · "Keep DOT indicator for range" · "Remove measure inside chip" · "Your results --> What triggered this inisght"
+
+- The section title is **What triggered this insight** (was Your results).
+- The biomarker card is `EvCard` **xl** (24 padding, 24 corner). The visual's own card stays lg inside it. `bind` measures the chart at the host width − 88 (24 + 20 a side).
+- **No divider**: `divided` off. The footer has no top padding (`.vzCd > .evCardFt`), so the Body's 24 foot padding is the only space between the visual card and the footer.
+- **+8 above the card**: `.vz > .vzCd{margin-top:8px}`. Chips to card is now 20 (the group's 12 + 8). The title to the chips stays the module gap.
+- **Chips**: a dot in the range colour for every status (no ▲/▼ for out of range) and the biomarker's name. The value is gone; the screen-reader text keeps the status.
+- Checked at XS and M: no divider, visual to footer 24, chips to card 20, chips dot + name, no errors.
+
 ## v3584 · Your results: the visual in its own card, a bigger metric, the module gap, chips on the insight's status
 
 "Make the visual in the middle in a secondary card, rounded … safe padding inside. We can use an LG card … This visual data visualisation can be an outline or a secondary background. I don't know yet … Make the metric bigger, 1.9" · "Use the module gap token after the title. The title group is one row, and then the second group is the content, which is the carousel chip and the card" · "What trigger this insight vs your result"
