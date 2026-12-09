@@ -5,6 +5,19 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3586 · Evidence card on Card static Secondary; rich card alignment; no grey range band
+
+"card static secondary same as" · "Card + 8px margin top" · "Range verticall aligne with left col" · "remove the grey bg"
+
+- **The Evidence biomarkers card** (`evV2`, the "X biomarkers" card with its rows and See N more) is now built by `evCd()` on `EvCard.html({ look: 'secondary-transparent', size: 'xl' })`. That is the rich card's Card static Secondary xl: same fill, 24 corner, same width.
+  - The pane sits in the card's Body, which carries `.arEvNoTab` so its rules still hold. `.arEvCd > .evCardBd` padding is (24 − 19) (24 − 4) (24 − 4): the rows' own tile padding inside it puts the names 24 in, as on the rich card. 8 above, as before.
+  - The fallback without EvCard is the old `.arLfCard`.
+  - The Step flow doc's demo insight page (`SF_P` pages) draws the same card from EvCard too.
+- **Rich card row 1**: `.vzCd .vzR1` is centred, so the range bar and its pill sit on the middle of the name and the number. The visual's own card is 8 further down (`.vzCd .vzVc{margin-top:8px}`; row 1 to visual card 24).
+- **No grey band**: the trend chart and the Up and down columns no longer draw the reference-range band (`band()` stays for `rel`). The range is said in the legend ("Reference range · …"), with no swatch.
+- **Axis dates never overlap**: `axl()` drops the day ("Jun ’24") when two dates would touch, then leaves out any that still would, keeping the latest. Columns use the short form when a column slot is narrower than a full date. At XS the inner card had made the charts narrow enough to overlap.
+- Checked at XS and M on every chip: 0 bands, 0 label overlaps, row 1 centres equal, Evidence card 0.06 fill, 24 corner, names 24/24 in, no errors.
+
 ## v3585 · What triggered this insight: an XL card, no footer divider, dot-only chips
 
 "card xl" · "no need footer divider" · "+8 px margin top card" · "Keep DOT indicator for range" · "Remove measure inside chip" · "Your results --> What triggered this inisght"
