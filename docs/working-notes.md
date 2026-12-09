@@ -5,6 +5,21 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3584 · Your results: the visual in its own card, a bigger metric, the module gap, chips on the insight's status
+
+"Make the visual in the middle in a secondary card, rounded … safe padding inside. We can use an LG card … This visual data visualisation can be an outline or a secondary background. I don't know yet … Make the metric bigger, 1.9" · "Use the module gap token after the title. The title group is one row, and then the second group is the content, which is the carousel chip and the card" · "What trigger this insight vs your result"
+
+- **The visual's own card**: `EvCard.html({ size: 'lg' })` inside the biomarker card's Body (`.vzVc`). Its 20 padding is the chart's safe area. `bind` now measures the chart at the host width − 80 (outer 20 + inner 20, both sides).
+  - New Tweak **Visual card** (`stArVzCd`, Async report group, after Visualisation): Secondary (`secondary-transparent`, default) or Outlined (`primary-outlined`: the page ground and its hairline). Plumbed through `arOpts` → `o.vzc` → `EvBioViz.bind({ look })`. Both KEYS lists carry it.
+  - The BASELINE label's halo matches the inner card's fill: `--vzHalo`, the ink at `kA0 × 194%` over the paper for Secondary, the paper for Outlined.
+- **The metric bigger**: the latest value's pill in the trend chart and on the First result range bar is 16px on a 28 pill (was 12 on 20).
+- **Module gap**: `.arLfSec.arVzSec` gap = `--t-layout-module-gap` (16 at XS, 24 at M). The title row is "Your results"; the content group is `.vz`, with the chips and the card 12 apart.
+- **Chips on the insight's status**: what triggered the insight is each biomarker's own status in the insight data (Optimal / Suboptimal / Out of range, the Evidence card's rows and the card's pill).
+  - The chips were coloured from EvBioViz's illustrative reference ranges, so Serum ferritin (Suboptimal in the insight) showed a green dot.
+  - Now `x.ds` holds the status. The chip mark is in the range colours (`--mbO/S/X`), ▲/▼ for out of range, and the order is out of range, then suboptimal, then optimal. The screen-reader word is the status.
+- `ser` drops answers whose "unit" is a sentence (the Protein "2 serves per day…" chip is gone).
+- Checked at XS and M, both looks, every chip; chips on 5 insights; no errors.
+
 ## v3583 · Your results: one card a biomarker, the row's right side, a real footer
 
 "remove sub line and X biomarkers" · "Why there is 2 cards, just one card per biomarker" · "keep that right side for each rich card" · "Card need a proper footer with 14px font"
