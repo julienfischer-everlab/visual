@@ -5,6 +5,31 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3587 · Biomarker Rich: entrance animation, range colours, value badges on tap and hold
+
+"need an entrance animation, wheather its a dot a line, it should animate" · "Dot start in the baseline then go up and down then dot take the range colour" · "badge range. here sub opt" · "Tapping and press hold on the chart will reveal the badge value for each marker dot" · "make sure the baseline start with the card padding" · "This is Biomarker Standard" / "this is the tweak rich biomarker"
+
+- **Entrance** (`ent(svg)` in EvBioViz; `bind`'s `enter(how)`):
+  - Each result starts at the baseline: the trend's dashed baseline (or the results' mean), the columns' foot, the range bar's start, the previous result for two results. It moves to its place on a spring `1 − e^(−5.5t)·cos(9.5t)` over 950ms, past it and back. Results are 90ms apart and the line follows them.
+  - Neutral while moving (`--vzC` inline, the ink at 85%); once 55% in, it takes its range colour (fill eased in by CSS, .45s).
+  - The baseline and its label fade in as it starts. The value badge (and the columns' values, the step's latest value) appear when all have landed.
+  - When it plays: on a chip at once; the first time, when the card is 35% in view (IntersectionObserver). A resize redraw never replays a finished entrance. `prefers-reduced-motion` skips it.
+- **Range colours**: every result has a tier `p.k`:
+  - the latest is the insight's own status (Optimal `o` / Suboptimal `s` / Out of range `x`);
+  - the first is its trend's `from`;
+  - the rest are from their range (in = `o`, out = `x`).
+  - The points, columns, range-bar dot and step dot carry `data-r`. `.vzSvg [data-r]` sets `--vzC` to `--mbO/S/X`, overriding the old hi/lo/in colours and the ink "in" fill.
+- **The value as a Badge Range**: the latest's badge (`.vzPill[data-r]`) has the range badge's colours (`--ar-opt/sub/out-bg2`, `-fg`, the card's pill) and an 8 corner. It stays 16 on 28.
+- **Tap / press and hold**: a tap on the chart shows the nearest result's value as the same badge over its dot (`.vzPick`, built in `wire`). A press and hold slides along the results, and a mouse hover does it on desk. The latest's own badge comes back for the latest or when the pointer leaves. The footer tip shows the result's date, value and status, and now reads "Tap or press and hold the chart for each result's value." `touch-action: pan-y` keeps the page scrolling.
+- **Baseline** runs from the visual card's padding edge to its far edge (x 0 to W), its label at 0.
+- **Tweak renamed**: "Visualisation: Standard (current) / Ruch" is now **Biomarker: Standard / Rich** (same `stArViz`, values `std` / `ruch`).
+- Checked at M:
+  - the dots start at the baseline then land (31/47/54/78);
+  - range fills: three green, the latest yellow (HDL, Suboptimal);
+  - the tap badge "1.6 mmol/L" green, the main badge hidden, then restored;
+  - columns red (LDL), First result dots in their colour, badges in range colours;
+  - no errors.
+
 ## v3586 · Evidence card on Card static Secondary; rich card alignment; no grey range band
 
 "card static secondary same as" · "Card + 8px margin top" · "Range verticall aligne with left col" · "remove the grey bg"
