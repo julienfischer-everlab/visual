@@ -5,6 +5,22 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3579 · Service primary cards: the sub steps in a mini card
+
+"On primary card service we need to show the sub step in a mini card if the step bwlow to a sub step system (the horizontal progress) add this for ALL service that as sub step and only show the sub step is the current step is part of a sub step".
+
+- **Master: `window.EvPcSub`** (next to `EvMini`). `EvPcSub.html(card, step)` returns the mini card, or `''` when the step is not a sub step. The rows are the Activation card's own (`_hpCard.actList`, the List item rows, on the Card master Secondary filled lg, `.hpActB > .hpActCard`), so the look is the Activation mini card's.
+- **Where it shows:** `HPC.obj` (every service card: the Overview, the bento, the Modules builder's live copy), between the Title group and the button. 24 under the line, the button's own 32 under it (`.hpActB.hpActSub` has no bottom margin).
+- **Which steps:** the service pages' main steps that hold sub steps (the bars filled part way), `EvPcSub.G`:
+  - Microbiome: the kit, Confirm address → At the lab (addr, prep, ship, post, lab).
+  - MRI: Eligibility & Consent (rev, info, sign; More information only while it is asked for), Scan (pay, book / bkg / new, bkd / day), Debrief (rad, drv, rep).
+  - Advanced Blood Testing: Get your results, First results / Full results (first, full).
+  - DEXA: Appointment, Book your scan / Go to your scan (its one state).
+  - No mini card on any other step (Questionnaire, Briefing, Visit, At the lab, All results in, Results in, Report ready).
+- **Row states:** before the step `done` with its done words (Confirmed 3 Oct, Signed 10 Oct, ...), the step itself its own circle and words (to do, waiting with the turning loop, booked with the clock), after it Next then Later.
+- **Builder sub steps win:** a group made in Modules → Primary card → Phases on a service card lists its own sub steps (Completed before, its Status, Next / Later).
+- Checked: every step of the four cards on the Overview (sub card only on the group steps), XS / S / M / L, the Modules live copy.
+
 ### v3578 · Services tiles one row (icon + name); Services Off keeps Insights and Schedule in the bento's second column
 
 "One row icon + content"; "turn off service shouldnt push the inisght and schedule in another row. Keep inisght and schedule in the 2nd bento col".
