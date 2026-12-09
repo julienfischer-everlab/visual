@@ -5,6 +5,21 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3583 · Your results: one card a biomarker, the row's right side, a real footer
+
+"remove sub line and X biomarkers" · "Why there is 2 cards, just one card per biomarker" · "keep that right side for each rich card" · "Card need a proper footer with 14px font"
+
+- **Your results** (insight page, Visualisation: Ruch) is now the chip carousel and the active biomarker's one card. The "Illustrative data…" sub line and the "3 biomarkers · 1 needs a look" label are gone. Change between tests and Related biomarkers (`EvBioViz.ch`, `.rel`) are out of the flow; they stay in the API.
+- **Right side of row 1** = the biomarker row's own right side: the range bar with the reading's marker and the status pill (Optimal / Suboptimal / Out of range). It is drawn by the row's code: `rs(m)` takes `.arMbR` and `.arMbSt` from `AsyncReport.row(m)`. The old ▲ Elevated chip is only the fallback for a marker with no status.
+- **The card is on the Card master**: `EvCard.html({ look: 'secondary-transparent', size: 'lg', divided: true })`, classes `.vzTr.vzShow.vzCd`.
+  - Body: row 1 and the visual.
+  - Footer (Divided hairline above it), all at 14/20:
+    - the pattern pill and what it did;
+    - Latest · date, Reference range, Your baseline, the range-change note;
+    - the tap tip.
+  - `.vzBlk` is the fallback only (no EvCard).
+- Checked at XS and M on every chip: one card, footer 14px, bar 94×13, the pill in its range colours, no errors.
+
 ### v3582 · Biomarker chips carousel, one card pattern, formats by trend
 
 "Inatead of the overview card, create a carousel of biomarker chip. With the active chip show case the card below, taking different format depending of the trend"; "I want all the card follow the same pattern. row 1: Title of the biomarker, Large number top left, Top right with chip range (Elevated, low, etc). Row 2: Data visu and legend".
