@@ -5,6 +5,17 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3594 · Instruments: tonometry in the DS's colours, dotted edge, the probe touching it; no "Illustrative reading"
+
+"use DS colour please. External circle dotted and compress the the niddle touch it ." · "remove" (Illustrative reading)
+
+- **Tonometry colours**: the iris is `--t-bg-brand-blue-secondary-200` (#1a4a8e Dark, #bccfea Light), rimmed with `--t-br-brand-blue-primary-200`. The pupil is `--t-bg-static-black`, its light `--t-bg-static-white` at 80%. The custom `--inIris` is gone.
+- **Edge**: the eye's edge is dotted (round caps, `0 9`).
+- **Probe**: it travels until its tip touches the dotted edge (-19, was -46 into the eye), holds, and comes back (`inTap`). The needle compresses as it touches (`.inNdl` scaleX .72 from the tip), and a mint ripple spreads from the contact point (`.inTouch`). Reduced motion hides the ripple.
+- **Removed**: "Illustrative reading" at the stage's foot, on every instrument (`.inIll` and its Anatomy row).
+- **Size**: dist/index.html is 16,773,590 bytes.
+
+
 ## v3593 · Instruments: mono metrics, the card's own ground, Card static XL, finer dots, a photographic fundus
 
 "Smaller metric, accross all visual insturement. mono number smaller" · "keep bg secondary, no brown and radial halo" · "use card static xl" · "for this one use smaller dotted pattenr" · "use a real retina image and curve overlay the img"
