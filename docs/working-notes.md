@@ -5,6 +5,23 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3593 · Instruments: mono metrics, the card's own ground, Card static XL, finer dots, a photographic fundus
+
+"Smaller metric, accross all visual insturement. mono number smaller" · "keep bg secondary, no brown and radial halo" · "use card static xl" · "for this one use smaller dotted pattenr" · "use a real retina image and curve overlay the img"
+
+- **Readings**: every value is now in the mono face and smaller. Values run 14 to 28 (were 17 to 46, sans). Labels run 10 to 14. The oximeter's hero 98% is mono too, 30 to 72 (was Tobias, up to 112).
+- **Stage**: the warm radial ground is gone (`.inViz` background none). The stage sits on the card's own Secondary ground and takes the card's ink (`--inInk: currentColor`), so it follows Dark and Light. In Light the mint is `#2b9a5e` and the steel `#5f7886`. Anything drawn on a dark ground of its own keeps `--inLt` (#f3eee8): the retina's vessels, the pupil's highlight, DEXA's A / G labels. DEXA's panels are black at 88% so they read as screens in Light too.
+- **Card**: Card static, XL, Secondary transparent (the Overview Insights widget's look) everywhere: the doc and the insight flow. The radius is 28 and --kP 24, measured; the stacked footer's `--inR` 28 matches.
+- **Circulation**: finer dots (grid 4.2, was 6; dots 1.15, was 1.7). The rows fade in a little faster.
+- **Retina, the photo**: the reference photo came in chat, not as a file, and a photo would cost the last few KB of the budget. So `fundus()` paints a photographic fundus once (~45 ms, JPEG data URL, nothing added to the build), in the stage's own units, modelled on the photo:
+  - an orange ground darkening to the rim, with choroidal grain;
+  - a darker macula with its fovea at the centre;
+  - the bright disc and cup at the right, with its yellow halo;
+  - the arcades (`RV`, cubic chains), each with seeded branching twigs, dark red with a light reflex.
+- **Retina, the overlay**: mint curves trace the six main vessels, clipped to the eye and drawn in. The disc is ringed, the macula dashed-ringed, and the dotted ring and the flash stay.
+- **Size**: dist/index.html is 16,773,138 bytes (≈ 2.7 KB headroom: next changes must remove as much as they add).
+
+
 ## v3592 · Instruments: DEXA as the scanner prints it; no titles; the outlined stacked footer
 
 "Full body DEXA replicate this visualisation style" · "remove the title into each data visu" · "Footer should be the outlined stacked footer, same style as the overview insight widget" · "remove these into each footer" · "remove title on each footer"
