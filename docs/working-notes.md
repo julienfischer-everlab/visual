@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3606 · Circulation body in the Health areas' dots; ECG lines back; Imaging
+
+- **Circulation's default body** ("use the biomarker organ age style"): drawn by `window.EvStipple`, the master behind the Health areas organ cards (Insights → Health areas). Same staggered dots, lit from the top left and at the rim, in the organs' ink (`.arHaCv`'s oklch(88% .075 226), oklch(48% .12 242) in Light).
+  - `EvStipple.add(key, fn)` and `has(key)` are new. EvInstr adds `evBody`, its own outline (`bodyD`) in the 120 box at .375, centred, so the cuffs and arteries still sit on the forearms and ankles.
+  - Drawn on a `<canvas class="inStip">` that the V function returns as `d.html`. `viz` puts it before the stage's SVG, at 5% / 2% / 60% / 96% of the stage (x 104–344, y 8–392). `stip(root)` mounts it (in `go()` and after a scenario change), with gap 1.5 and zoom 1. It fades in with the card.
+  - The organ-age particle body (`__bodyOrgan`) is a bust, so the Health areas' stipple is the dotted system that fits a whole body. The scan-row `dots()` is gone.
+  - Chip order: Dotted (default), X-ray, Glow, Glass, Outline, Flat, Perfusion.
+- **ECG** ("need the line inside chart"): faint lines inside each frame every 0.2 s and 0.5 mV (ink .09). No fine paper, no ticks.
+- **Retina**: the first tab reads Imaging ("imaging").
+
 ## v3605 · Circulation holograms, spirometry fills, ECG frames, footer up a size, modes keep their readings
 
 - **Circulation looks** ("something more in this line", "try this version as well following our organ age dotted system"):
