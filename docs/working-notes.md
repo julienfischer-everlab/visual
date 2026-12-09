@@ -5,6 +5,13 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3578 · Services tiles one row (icon + name); Services Off keeps Insights and Schedule in the bento's second column
+
+"One row icon + content"; "turn off service shouldnt push the inisght and schedule in another row. Keep inisght and schedule in the 2nd bento col".
+
+- **Tiles.** Pills with Icons on, S · M · L: the tile was a 124px column (icon top-left, name bottom-left, `space-between`). It is now a row: the 3D icon (32) at the name's left, centred, gap 12, the tile hugging them (72 at L). Rule: `html.svcIc:not(.svcApple) body:not([data-bp="xs"]) [id="dOver"]:not(#ovOhX) .ovSvc .ovSvcChip.ovSvcChip`. XS was a row already. Apple keeps its picture-on-top card (that is the style).
+- **Services Off in the page's own bento** (the builder's live copy, and the Overview when the journey bento isn't drawn): hideOff's `DSEC.svc` also caught the right-hand column (`.dvTop > div:not(.ovhero)…`), the wrapper placeSvcV4 puts the Services in beside Insights and Schedule. Switching Services off hid the whole column. Then `#dOver .dvTop:has(> .ovOff){grid-template-columns:1fr}` dropped the bento to one column and Insights + Schedule fell to a second row. That selector now ends `:not(:has(.ovInsCard, .ovBk, .dvLead))`, so only the Services row goes. Checked in the builder at L: Off → 458 / 458, Insights and Schedule in column 2.
+
 ### v3577 · Container gap between every Overview module; "Next focus" H2 when Services lead
 
 "make sure we have container gap between modules: service module, Primary card module, Insight module, Schedule module, action plan module"; "When Service is displayed above the primary card, add a title h2 to primary card 'Next focus'".
