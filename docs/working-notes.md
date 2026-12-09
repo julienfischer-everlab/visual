@@ -5,6 +5,47 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3590 · Modules → Instruments (EvInstr), and the insight flow's "What our instruments showed"
+
+"Create data visualisation on the Module page call that 'instruments' … need something super consistent that fit in a card" · "This will be a module place inside the insight flow below the what we triggered module 'What our instrument shown'"
+
+- **New master `window.EvInstr`** (after EvHaCard). It covers the clinic's eight instruments: Full-body DEXA, Four-limb circulation, 6-lead ECG, Spirometry, Pulse oximetry, Rebound tonometry, Retinal imaging, Grip dynamometer.
+- **One card grammar** (EvCard Secondary surface, lg; Secondary transparent in the insight flow):
+  - **Stage:** always dark, 16:10, a warm radial ground, bleeding to the card's top edges.
+    - Tag top left: a square and the body area, in mono caps.
+    - "Illustrative reading" bottom left.
+  - **Visuals:** all eight on one 640 × 400 grid, with one stroke (2, curves 2.5) and three inks: warm white #F3EEE8, optimal mint #AAEEC2, steel #8FA8B6.
+    - DEXA: a dotted body, its bones brighter, with a scan line passing.
+    - Circulation: the same body faint, four arteries from the heart to the cuffs, flowing.
+    - ECG: six leads in two columns.
+    - Spirometry: the flow-volume loop on its axes.
+    - Pulse oximetry: the pleth wave running, with 98% in Tobias.
+    - Tonometry: the eye and a probe that taps.
+    - Retina: the fundus, its disc and vessels, a flash, and a dotted ring turning.
+    - Grip: a dial in dots, the needle swinging in.
+  - **Readings:** a label over a value, in a right-hand column (x 452: 150 and 250) or beside the point they belong to.
+  - **Sizing:** every size comes from the card's width (container units, clamped), so it is the same card at XS and L.
+  - **Words under the stage:** the name, a sentence, three facts in tiles (the number in Tobias). Side by side from 620 wide; tiles white in Light.
+  - **Motion:** plays once in view (IntersectionObserver, `.inGo`). Lines draw in, dots and readings rise, then the live parts loop. None with reduced motion.
+- **API:**
+  - `card(k, { look })`, `html(k)`.
+  - `list({ keys, pick, chips })`.
+  - `panel({ keys, pick, chips, look, onPick })`: the list beside the card from 860 wide, chips over it below (or always with `chips`). Arrows move the pick.
+  - `of(insight)`: the instruments behind an insight, matched on its headline and marker names (heart and vessels → circulation, ECG, retina; bones and muscle → DEXA, grip; lungs → spirometry, oximetry; eyes → tonometry, retina; sleep and iron → oximetry, ECG). At most three.
+  - `go(root)`, `ALL`.
+- **Modules → Instruments** (`mis`, `#module-instruments`; DOCS, DSET, DORD, DMOD, the doc keys, the Modules home):
+  - Demo: the panel with every instrument.
+  - Every instrument: the eight cards, two a row.
+  - Anatomy (with the code), and Used in.
+- **Insight flow:** a section **What our instruments showed**, right under What triggered this insight (or first when that is off). It shows the insight's instruments as chips over the card, with its own anchor chip, Instruments.
+  - Tweaks → Async report → **Instruments**: On (default) / Off (`stArIns`, `o.ins`, in both KEYS lists).
+  - An insight whose words match no instrument shows no section.
+- **Checked:**
+  - M: every instrument picked in the demo.
+  - The insight flow at M and XS: cholesterol → circulation, ECG, retina; the chips switch.
+  - Light mode, no errors.
+- **Size:** dist/index.html is 16,757,314 bytes, about 18 KB under the limit.
+
 ## v3589 · Health page: Health areas version (area cards; the Overview's Insights card in place of Bio & organ ages)
 
 "for the health area version, replace the Bio age and organ age card by latest insight from overview iwdget"
