@@ -5,6 +5,24 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3595 · Instruments: two layouts (Visual + Metric 70/30, 3 × 2), titles over the cards, pre-titles, one orange for the abnormal, circulation in glass
+
+"In general the instrument visual can be Visual + Metric (2 cols, 1st col 70%, 2nd col 30%) · 3 row 2 cols" · "Add the title of the insutrment above each card" · "grid gap +24px" · "padd" · "pre title Teritary fg mono uppcase" · "Use one orange to highlight a obnormal result. also detach the metric from the body a bt" · "more like this glass style"
+
+- **Two layouts** (`viz`, `data-lay`):
+  - *Visual + Metric*: the visual in the first 70%. A nested `<svg x=dx y=dy>` viewport moves each visual to the 70%'s centre, so the parts' `view-box` transform origins move with it. The metrics are stacked in `.inMet`, the last 30%, centred top to bottom.
+  - *3 rows × 2 cols* (`lay: 'grid'`): the ECG's six mini charts, no column.
+  - Readings no longer have a place of their own (`rd(l, v, o)`). The circulation's readings came off the body into the column. DEXA's Fat / Lean / Bone scale is HTML (`.inLeg`) under its readings, and the SVG legend and its gradient are gone.
+  - Shifts: circulation dx -96, spirometry -20, tonometry -40 (its probe shortened to 470), retina -16, grip -16, oximetry dy +60. The oximeter's 98% moved into the column under "Blood oxygen".
+- **Title over each card**: the Title group, H3 (`.inTg`, 12 under). There is none where a panel's chips or list already name the instrument (the insight flow, the demo).
+- **Grid gap**: 40 (was 16).
+- **Padding**: the stage no longer bleeds; it sits inside the card's padding.
+- **Pre-titles**: each reading's label is mono caps, 9 to 12, `--t-fg-neutral-tertiary-100`.
+- **Abnormal**: one orange (`--inAbn` = `--t-fg-sentiment-warning-100`) on an abnormal value (`rd(…, { abn: 1 })` → `.inRdAbn`) and on its point in the visual. Illustrative: circulation Left arm 142 / 90 (its cuff orange), DEXA Visceral fat 1.4 kg.
+- **Circulation in glass**: the dotted body is gone (`BODY`, `BONE`, `bodyDots`, `figure` removed). The body is now DEXA's own capsule body, painted in the same pass as a third picture (`dexaImg().b`): white at 13% with a bright rim (fresnel by depth) and a faint fall from the head down. Light inverts it to a grey figure. The four arteries are re-routed to it, and the cuffs are bands (rounded rects) on the upper arms and the ankles.
+- **Size**: dist/index.html is 16,773,467 bytes (≈ 2.4 KB headroom).
+
+
 ## v3594 · Instruments: tonometry in the DS's colours, dotted edge, the probe touching it; no "Illustrative reading"
 
 "use DS colour please. External circle dotted and compress the the niddle touch it ." · "remove" (Illustrative reading)
