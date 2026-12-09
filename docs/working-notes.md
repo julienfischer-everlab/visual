@@ -5,6 +5,13 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3609 · Instruments: one 32 gap under the readings; the circulation's readings pinned to its cuffs
+
+"Make sure the chart always has the same gap with the matrix above." · "Visuals should be in the centre, and the marker should be a circle smaller than that. All of the metrics should be linked to the marker. Like left arm, it should be next to the left arm."
+
+- **Metric on top (DEXA, ECG, spirometry, oximetry, tonometry, grip):** the readings were laid over the stage and each chart started wherever its drawing put it, so the gap ranged from about 45 to 70 px. Now the readings are in the flow (`.inMet` relative, `order: -1`; the SVG comes first in the markup). The SVG follows with `margin-top: 32px` and its viewBox is cropped at the chart's own top: `t` per instrument, measured as the topmost thing drawn across every tab and scenario (DEXA 136, ECG 127, spirometry 112, oximetry 192, tonometry 144, grip 123). The `.inViz` gets no inline aspect-ratio in this layout; the SVG carries `aspect-ratio: 640/(h - t)`. Measured: the gap is 32 between the readings and the first ink on all six, at 1500 and 430 wide. If a chart's drawing changes, re-measure its `t` (the probe was getBBox over every scenario × data-t).
+- **Circulation, a fourth layout `pin`:** the body is centred on the whole stage (no dx). `rd(…, { at: [x, y, 'l' | 'r'] })` pins a reading beside its point: the left ones end at x 180, the right ones start at 460, centred on the cuff's height (`translate`, so the rise animation still works). A hairline runs from each cuff to its reading (ink 32%). The cuffs are circles r 4.5 with the same ping, no longer 14 squares. Left arm is on the viewer's left, as before.
+
 ## v3608 · Circulation on the Biological age particles; DEXA without its scan line
 
 "Where is the dotted version of the four-limb circulation based on the biological age visuals?" (with the Organ library's Body tile) · "Remove the radar top to bottom." (DEXA)
