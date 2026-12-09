@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3596 · Instruments: Tertiary card ground, square sensors lower on the arms, a more transparent glass body
+
+"use bg tertiary" · "Use square for sensor. Also lower in arm" · "glass silouhette more transparent"
+
+- **Card**: Card static XL, now **Tertiary - Transparent** (`bg/neutral/secondary/100`: the ink at 24% in Dark, 8% in Light). It was Secondary - Transparent. It is still EvInstr's default look (`cardHtml`, `o.look` overrides it), and the doc's Anatomy row says so.
+- **Circulation sensors**: each cuff is a 12 × 12 square (`Q`, corner 2), no longer a band. The ping ripple is the same square. The arm sensors moved from the upper arm (y 88) to the forearm, just under the elbow (x 58 / 142, y 134 on the body's 200 × 320 grid). Their arteries now run shoulder → upper arm → forearm. The ankles stay at y 288.
+- **Glass**: the body's alpha is about half what it was (`.06 + .4·rim + .04·fall`, was `.13 + .55·rim + .08·fall`). Light still inverts it to a grey figure.
+- **Size**: dist/index.html is 16,773,460 bytes.
+
+
 ## v3595 · Instruments: two layouts (Visual + Metric 70/30, 3 × 2), titles over the cards, pre-titles, one orange for the abnormal, circulation in glass
 
 "In general the instrument visual can be Visual + Metric (2 cols, 1st col 70%, 2nd col 30%) · 3 row 2 cols" · "Add the title of the insutrment above each card" · "grid gap +24px" · "padd" · "pre title Teritary fg mono uppcase" · "Use one orange to highlight a obnormal result. also detach the metric from the body a bt" · "more like this glass style"
