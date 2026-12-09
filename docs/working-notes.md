@@ -5,6 +5,17 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3607 · Instruments: MRI scan (a slice viewer that plays like a GIF)
+
+"create a new instrument MRI scan, showing the imagine and a range with nob and number of image. counter. once its played, the visual showing flow like a gif."
+
+- **New instrument, `mri`** in `EvInstr.ALL` (after grip; MAP picks it for brain / memory / neuro / MRI insights). A third layout, **Viewer**: four series as square thumbnails (Axial T2, Axial T1, Sagittal T1, Axial FLAIR; the picked one outlined white, 2 inside), a black panel with the slice, a 48 play button and a pill slider (white knob, `106/134` on the right).
+- **The slices are drawn, not stored** (no pictures added): one ImageData pass per slice on a 240 canvas (thumbnails 96), about 18 ms. Axial: scalp fat, skull, the cortex as folds from the surface inward (36 around, every other shallower, some branching, each wandering slice to slice) with a grey ribbon along them, the fissure between the halves, the lateral ventricles as tubes (frontal horn, body, atrium) growing and shrinking with depth, Sylvian fissures, deep grey, and low down the eyes, pons, its cistern, the fourth ventricle and the cerebellum's folia. Side view: the head's profile (Catmull-Rom round 19 points, the nose and lips flattening off the midline), the corpus callosum thicker at both ends with the cingulate over it, the cerebellum's fan, brainstem and cord, the airway, hard palate and vertebrae. Each series has its own contrast table (T2 fluid white, T1 fluid dark, FLAIR fluid dark and grey bright).
+- **Play** steps 14 slices a second and loops (a GIF); dragging the slider stops it. Another series keeps the depth in the same plane; the side view opens on its midline (each series has its first slice, `MS[s][4]`).
+- **Fixes on the way:** the global `canvas{position:fixed;inset:0}` rule (line 45) made the slice escape to the top of the viewport: `.inMriC` and `.inMriT canvas` are `position: static`. The thumbnail outline used `--inInk` (currentColor), which on a button is black: now plain white on the scan's black in both themes. The background fades to the panel's black at the square's edge (no visible canvas square).
+- **Size:** jv-hero-2, jv-hero-3 and task-cover-q were inlined twice. They now live once in `window.EvSvcImg` (`jv2`, `jv3`, `taskq`), read by the Journey art, the Timeline and the tasks. dist went from 16.77 MB to 16.68 MB (about 98 KB of room).
+- Doc: Modules → Instruments: Layout (three now, the Viewer), Visual, Motion and Code rows mention the MRI.
+
 ## v3606 · Circulation body in the Health areas' dots; ECG lines back; Imaging
 
 - **Circulation's default body** ("use the biomarker organ age style"): drawn by `window.EvStipple`, the master behind the Health areas organ cards (Insights → Health areas). Same staggered dots, lit from the top left and at the rim, in the organs' ink (`.arHaCv`'s oklch(88% .075 226), oklch(48% .12 242) in Light).
