@@ -5,6 +5,22 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3581 · Biomarker visualisations in the insight flow (Visualisation: Ruch)
+
+"Design a cohesive collection of data visualisations ... spot the issue → understand the trend → see the context → explore the detail"; "merge that data visualiation into the context of the xisting insight in the insighlt flow"; "Use Visualisation Standard (current) - Ruch (this one)".
+
+- **Tweak:** insight flow → Visualisation: Standard (current) / Ruch (default Ruch). `stArViz` → `opts.viz` → the report's whitelisted `o.viz` (the `var o = {` copy, ~26611: a new option must be added there too or it never reaches `buildLife`).
+- **Where:** `buildLife` (each insight page). With Ruch, a first section **Your results** (chip "Results") holds the five, in flow order, before Evidence / Findings / Meaning.
+- **Master: `window.EvBioViz`** (before `EvDecCol`). `flow(L)`, `bind(host, L, { open })`, and the parts `ov`, `tr`, `ch`, `rel`, `card`, plus `obs(x)` for the copy. It reads the insight's own markers (value + unit, date, `trend.pts` oldest first; the displayed value wins as the latest point).
+  1. **Biomarker overview:** a split bar of counts (Low / In range / High, words on each part) and the rows, the ones needing a look first. A row picks the biomarker the trend and detail show.
+  2. **Trend spotlight:** a time-scaled dot-and-line chart with the reference range as a grey band and the personal baseline (the average of the earlier results, only with 3+) as a dashed line labelled BASELINE. The latest value sits in a status-coloured pill. Hover or focus a point for date · value · status. Under 3 results it says "a change, not yet a trend".
+  3. **Change between tests:** for each biomarker, its previous (hollow) and latest (filled) result on its own scale and band. Direction (↗ Up / ↘ Down, absolute and %, "points" for % units) is plain ink; status is a separate chip.
+  4. **Related biomarkers:** small charts on one shared time axis, each with its own scale, units and band. A date a biomarker wasn't tested reads "not tested"; a crosshair follows the pointer across them all.
+  5. **Insight detail:** the Figma "To monitor" card: status eyebrow, a headline from the data, the chart, a plain-language observation (where it sits, what it did, how many results stand behind it, "your doctor can tell you what it means"; no diagnosis), and Explore → the biomarker's own sheet (`BioDetail`).
+- **Rules held:** status is a word, a symbol and a colour (▲ High orange, ▼ Low blue, ● In range green, ○ No range); direction never takes the status colour. Every value carries its unit and date. A changed lab range is drawn as its own band step and said in the legend and copy (TIBC). Missing tests are labelled, not drawn. Each chart has its own scale.
+- **Data:** illustrative and labelled on screen. Ranges are a sample lab's (`REF`). Earlier dates are spaced irregularly back from the latest (`OFF`; CA 125's repeat is 8 days after the first high). Charts draw at the card's width (ResizeObserver), so text stays 12px at XS and M.
+- **Size:** `tools/build.js` OUT now also keeps `overview/task-cover-p.webp` beside the page (published at `assets/overview/task-cover-p.webp`), so dist/index.html is 16.69 MB.
+
 ### v3580 · Overview Services module: an H2 above the tiles
 
 "Add h2 inthis module" (the Script renewal / Specialist referral / Blood test referral / Imaging referral row).
