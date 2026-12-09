@@ -5,6 +5,28 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3592 · Instruments: DEXA as the scanner prints it; no titles; the outlined stacked footer
+
+"Full body DEXA replicate this visualisation style" · "remove the title into each data visu" · "Footer should be the outlined stacked footer, same style as the overview insight widget" · "remove these into each footer" · "remove title on each footer"
+
+- **DEXA**: two black panels, like the scan printout:
+  - **Left, body composition** in its colour scale. Fat is yellow to orange, lean is red to magenta (the trunk's core magenta and purple, the lungs purple, orange visceral pockets), and bone is blue at the edge, cyan at the core.
+  - **Right, the grey analysis view** with its region lines: neck cut, the trunk's side lines, the spine pair, A and VAT boxes, the pelvis cut, G band, legs split.
+  - **Readings** in the right column (Lean mass, Visceral fat, Spine T-score), with the Fat / Lean / Bone scale under them.
+- **How it's drawn**: `dexaImg()` paints both pictures once on a canvas (about 110–150ms, cached).
+  - Body: a smooth body from soft capsules on the 200 × 320 grid. The arms are kept apart from the trunk.
+  - Skeleton: a field built from bone capsules (vertebrae banded, ribs generated, skull ellipse).
+  - Fat: the fat depth comes from the distance to the skin, by height.
+  - Texture: value noise plus grain.
+  - The grey view is the same field mapped to density, lightly blurred.
+- **Size**: nothing is added to the build. Mask and gradient ids are unique per card (`inDxM<n>`), so two DEXA cards reveal on their own.
+- **Motion**: the scan line passes head to toe (2.4s) and the pictures appear behind it (mask `.inDxRv`). Then the regions draw in, and a faint sweep loops. Reduced motion shows everything at once.
+- **No title on any stage**: the tag (`.inEb`) and the caption (`.inCap`) are gone. DEXA's panels and the ECG's mini cards (96 high, from y 30) moved up into the freed room.
+- **Footer**: `EvInstr.html` now returns `.inCardW`. It holds the Card master (the stage, edge to edge) and, under it, `.inFt`: outlined (ink at 14%), its top tucked 28px under the card's foot (the stacked look), with the instrument's sentence alone. No name, no fact tiles (`.inInfo`, `.inT`, `.inSt`, `.inTile` removed). The Instruments page's Anatomy table is updated to match.
+- **Open question**: I couldn't find a footer on the Overview Insights widget that is literally outlined and stacked. This one follows the app's stacked pattern (`.kitStack`: the card over an outlined layer).
+- **Size**: dist/index.html is 16,770,369 bytes (≈ 5.5 KB headroom).
+
+
 ## v3591 · Modules → Instruments → In the insight flow (a view at every breakpoint)
 
 "create a View with breakpont where it simulate the module in an insight flow."
