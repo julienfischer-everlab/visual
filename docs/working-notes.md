@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3601 · Tonometry: the eye as your halo photograph, half of it on the card's foot; spirometry's tab chips at the card's bottom
+
+"Use this image to represent the rebound tonometry. This halo is basically the eyes, and then the needle should be on top of that. You can do a half halo on the bottom of the card." · "Put the tab always at the bottom of the card. The card can be high, at different heights, and doesn't need to be the same across all instruments."
+
+- **The halo** (`assets/instr/halo.webp`, 3.4 KB): the user's photograph, cropped to the upper half of its ring (the ring's centre at 757, 1025 in the 1506 × 2000 original, radius ≈ 555) and its warm ground on either side, 1000 × 497. On the tonometry stage it is 512.8 × 255 from y 145, so the ring's centre sits on the card's foot (the Metric-on-top stage runs into the bottom padding) at radius 190. A radial mask (r 252, opaque to 80%) fades its ground into the card, with no rectangle edges. The drawn eye is gone (iris, pupil, dotted edge).
+- **The probe** comes down from under the reading onto the ring's top (tip at 184, 60 long). It taps 19 down to touch at y 210 and is compressed there (`inNdl` origin now 320 184). The touch ripple is at the ring's top, in the card's ink.
+- **Tab chips at the foot**: an instrument's chips (`tabs`) now come after its stage, 16 under it, at the bottom of the card. The `evtab` pick reads the stage before them. Cards with chips are taller, so the cards' heights differ.
+- **Size**: dist/index.html is 16,745,103 bytes.
+
+
 ## v3600 · Spirometry: two charts behind tab chips (flow-volume loop, volume-time curve); the Async report hero written once
 
 "Spirometry adjust" (a flow-volume loop as the lab prints it) · "have a tab chip with these 2 chart in Spirometry" (01 Flow–volume loop, 02 Volume–time curve)
