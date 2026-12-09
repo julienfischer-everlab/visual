@@ -5,6 +5,17 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3600 · Spirometry: two charts behind tab chips (flow-volume loop, volume-time curve); the Async report hero written once
+
+"Spirometry adjust" (a flow-volume loop as the lab prints it) · "have a tab chip with these 2 chart in Spirometry" (01 Flow–volume loop, 02 Volume–time curve)
+
+- **Tab chips**: spirometry's card has the Tabs master's chips over the stage: `EvTab.html({ type: 'pill', size: 'sm' })`, "Flow–volume loop" / "Volume–time curve". An instrument with `tabs` gets them (`viz`): the chips, then the stage with one `<g class="inTvN">` per chart, and the stage's `data-t` shows one. A pick (the master's `evtab` event) sets `data-t` and replays the chart's entrance (`inGo` off and on). The readings (FEV1 3.9 L, FVC 4.8 L) stay in the 30% column for both.
+- **01 Flow-volume loop**: a grid 0 to 5 L by −4 to 8 L/s, the zero line stronger, tick numbers and axis titles in the `.inAx` mono. Breathe out (mint, 3) rises steeply to the peak flow (7.2 L/s at 0.3 L), then runs down to the FVC (4.8 L, a mint dot). Breathe in (steel) is the U under the axis, deepest at −4.2. A leader line names "Peak flow", and "Breathe out", "Breathe in" and "FVC" sit in their curve's colour.
+- **02 Volume-time curve**: a grid 0 to 6 s by 0 to 6 L. The exhaled volume rises 4.8 × (1 − e^(−1.674 t)), so it passes the FEV1 (3.9 L) at exactly 1 s and levels off at the FVC. The FEV1 point is a steel dot, dashed to both axes, with a leader to "FEV1 / Air exhaled in 1 second". "FVC: total air exhaled" sits over the plateau.
+- **Room in the 16 MB page**: the Async report's V3 hero (`hero-v3.webp`, 28 KB) was written twice, once in `EvArHero` and once in the Diagnostics plan card's CSS (`--drBg`). It is now written once: a `:root{--arHeroBg}` style built from `EvArHero`, which the card's `--drBg` reads. That freed ~38 KB. Other duplicates remain (jv-hero-3, task-cover-q, jv-hero-2, tl-path ×3, status-mri ×3, task-thumb-p…) for the next squeeze.
+- **Size**: dist/index.html is 16,740,585 bytes (≈ 35 KB under the ceiling).
+
+
 ## v3599 · Instruments: the biomarker card's ground, every instrument in the insight flow's chips, a smooth new silhouette, the grip's gauge up and its readings down
 
 "Why is the card background on the instrument not the same as the one on the biomarker ... I want the same one." · "Suggest me a different silhouette ... more realistic and less bumpy." · "put all instruments in the carousel." · "Push up the speedometer by 24px and push down the matrix by 32px."
