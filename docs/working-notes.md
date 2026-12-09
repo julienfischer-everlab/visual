@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3580 · Overview Services module: an H2 above the tiles
+
+"Add h2 inthis module" (the Script renewal / Specialist referral / Blood test referral / Imaging referral row).
+
+- `window._svcT()` (next to `svcRow`) puts a Title group master H2, "Services" (`EvTitle.html({ level: 'h2', title: 'Services', align: 'left' })`, `.dvSec.ovsecTg.ovSvcT`), right before `#dOver .ovSvc`. `_ovOrder` calls it after every reorder; `applyD`'s `U.svc` moves `.ovSvcT, .ovSvc` as one unit.
+- Switched off with the row: `DSEC.svc` lists `.ovSvcT`; hidden with Tasks in the services' place (`html.svcTasks:not(.bmSvcToo)`) and when the row is in the old desk top pair (`.dvTop`).
+- Spacing: the container gap above the title (24 / 28 / 32 / 36), the module gap title → row (16 / 20 / 24 / 28: `--t-layout-module-gap`, as the Action plan's). `.ovSvcT ~ .ovSvc` (not `+`): the hidden Tasks and Get started cards sit between the two.
+- Checked: XS / S / M / L, Services below and above the bento.
+
 ### v3579 · Service primary cards: the sub steps in a mini card
 
 "On primary card service we need to show the sub step in a mini card if the step bwlow to a sub step system (the horizontal progress) add this for ALL service that as sub step and only show the sub step is the current step is part of a sub step".
