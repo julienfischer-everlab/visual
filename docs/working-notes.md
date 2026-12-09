@@ -5,6 +5,12 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3604 · ECG: All + one tab a lead; grip arc 12
+
+- **ECG tabs** ("Created with all like this and then six other tabs, so we can focus on one at a time"): `tabs: ['All', 'I', 'II', 'III', 'aVR', 'aVL', 'aVF']`. All is the two-column grid (`.inTv0`); tab n is that lead alone (`.inTv{n}`), 588 × 348 on the same paper, with its own mV scale and time axis. One helper, `pan(lead, x0, y0, w, h, mvLabel, stroke, delay)`, draws each lead in both views; `xa()` draws a time axis. The heart rate stays on top across the tabs, and the stage keeps its 584 height so the card doesn't jump.
+- **Tabs generalised to 7.** The CSS hides `.inTv0` once `data-t` is non-zero, and `.inTv1`–`.inTv6` unless `data-t` matches. `.inTabs` is one row (`flex-wrap: nowrap`, overrides the pill's wrap), `overflow-x: auto`, `justify-content: safe center`, no scrollbar: it stays centred when it fits and scrolls when it doesn't (the ECG at phone width).
+- **Grip arc** 7 → 12 ("Increase the thickness of the colour more"). Its outer edge stays 12 inside the dots, its inner edge 10 off the needle's tip.
+
 ## v3603 · Instruments: scenarios, rolling readings, ECG on paper, DEXA on top, retina tabs, footer titles
 
 Modules → Instruments (`window.EvInstr`), one batch of the user's asks.
