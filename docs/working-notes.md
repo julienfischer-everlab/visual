@@ -5,6 +5,22 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3602 · Instruments: spirometry Metric-on-top, one top inset for every top reading, 24 under the readings, the halo's touch ripples orange, grip scenarios on an orange-to-green arc, oximetry's baseline
+
+"Use the real estate for the chart, and put the matrix on the top, centred, and the tab on the bottom, centred." · "Make sure the matrix has the same padding on the card on the top when we present the matrix on the top." · "Make the dot between the decimals smaller and lighter. And add a 24px gap between the metrics group and the chart." · "Can you create some kind of ripple effect when the needle touches the halo ... orange ... When it's not touching the halo, it's more grey" · "Just do a grey circle instead of the dot circle." · "Use a system orange-to-green from left to right ... a top-right chevron plus a more icon CTA ... a dropdown with different metrics" · "On the right side, leave a negative space of 64. We also need a baseline, a light dashed line."
+
+- **Spirometry, Metric on top**: FEV1 and FVC side by side, centred over the chart. Both charts now use the stage's width: the plot runs 64 to 616 by 120 to 340, with tick numbers under and beside it and the axis titles at 392 and rotated at x 14. The tab chips are centred under the stage. A Metric-on-top stage followed by chips does not run into the card's foot (`:has(+ .inTabs)`).
+- **One top inset**: every Metric-on-top reading block now starts `clamp(8px, 6.4cqw, 32px)` under the card's padding, whether stacked or side by side (tonometry, grip, oximetry, spirometry). The readings measure 52 px from the card's top on all four at the usual width.
+- **24 under the readings**: measured from the readings' foot to the visual's top at the usual width: spirometry 25 (its plot moved from 110 to 120), grip 27 (pivot 310 → 314), tonometry 31 (halo radius 190 → 170, its probe from 144 to 204, touch at 230), oximetry 95.
+- **Grip dots**: the minor dots between the tens are r 1 (was 1.5), at .45 under the value and .18 past it (were .9 / .3). The tens stay as they were.
+- **Grip, orange to green**: the arc is stroked with a gradient across the gauge (`--inAbn` at the left to `--inMint` at the right), so a weak grip's short arc is orange and a strong one runs into green. Under 26 kg a hand's reading turns orange (`abn`).
+- **Grip scenarios**: a chip in the stage's top-right corner (`.inSc`: the more icon and a chevron, tertiary ground, full radius, 32 tall) with a native select under it: 10, 20, 30, 42, 55 kg. A pick redraws the stage at that value (`viz(k, value)`, an instrument's `sc`): the needle swings to it, the arc and its colour follow, and the readings change (left hand = right − 2).
+- **Tonometry's touch**: the halo rests grey with a little colour left (`saturate(.22) brightness(.9)`). As the tip touches it warms to its full colour (`saturate(1.15)`), and three orange rings (`--inAbn`, non-scaling stroke 2 / 1.5 / 1) ripple out from the touch point (scale 9, 0.14 s apart). It goes grey again as the probe lifts. The old ink touch ring is gone.
+- **Retina**: the outer ring is a plain grey circle (the ink at 22%, 1.5), no longer mint dots.
+- **Oximetry**: the wave stops 64 short of the right edge (clip and fade 0 to 576) over a light dashed baseline (the ink at 20%, 4 / 6) across the stage at the troughs.
+- **Size**: dist/index.html is 16,747,638 bytes.
+
+
 ## v3601 · Tonometry: the eye as your halo photograph, half of it on the card's foot; spirometry's tab chips at the card's bottom
 
 "Use this image to represent the rebound tonometry. This halo is basically the eyes, and then the needle should be on top of that. You can do a half halo on the bottom of the card." · "Put the tab always at the bottom of the card. The card can be high, at different heights, and doesn't need to be the same across all instruments."
