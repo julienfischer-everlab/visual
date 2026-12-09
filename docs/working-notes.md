@@ -5,6 +5,39 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3589 · Health page: Health areas version (area cards; the Overview's Insights card in place of Bio & organ ages)
+
+"for the health area version, replace the Bio age and organ age card by latest insight from overview iwdget"
+
+- **Tweaks → Biomarkers tab → Biomarkers: List / Health areas** (`stHlAreas`, Health areas by default; `html.hlAreas`). List is the page as it was.
+- **Health areas**:
+  - The Bio & organ ages card (`#organSlot`) gives way to **the Overview's own Insights card**. It sits in `#dInsSlot` and fills the right column.
+    - It is drawn by Modules → Insights' own code, now reachable as **`window.EvInsW(opts)`**: `MODS.mins.draw` with the Overview's rules (moCss), its Amount, Format (Hero, Insights by default) and Version.
+    - The page's `insLimMore` class is restored after the draw, so the Overview is untouched.
+    - It is drawn again on `everlab:insAmt / insList / insFmt / insVerPick` and on any `stIns*` change.
+  - The list grouped by area, its filters and its search (`#dFilters`, `#dRecsList`) give way to **the area cards** (`#dHaList`):
+    - an H2 Title group, "Health areas · 20 areas · 275 biomarkers";
+    - a grid of cards, `minmax(180px, 1fr)` from S up and 2 columns at XS.
+- **One master for the area card: `window.EvHaCard`** (placed after EvStipple). The Async report's Everything else (Areas: Cards) now draws its cards from it too.
+  - `card({ name, n: [opt, sub, out], u, calm, delay, onOpen, onGo })` returns the card.
+  - `of(name)` returns the shape and the advanced test (the `HA` map moved here).
+  - `advRows(test)` returns the test's markers, then Add to plan.
+  - Unclassified readings are a grey part of the bar and count in the coverage.
+- **On the Health page:**
+  - A card opens its markers in a sheet (EvSheet). It shows the area's description, then every reading as the Biomarker item master (`EvBio.row`), out of range first.
+  - A row opens its detail (BioDetail) stacked above.
+  - Discover more opens the advanced test.
+  - The sheets sit in their own layer, `.haHost`. It uses the same rules as the Insights onboarding layer (`:is(.ioHost, .haHost)`) but has its own name, so Tweaks doesn't take it for that page.
+  - The layer goes once the last sheet closes, so the page underneath is clickable again.
+- **EvStipple redraws on a theme switch** (once at the switch, and again once the mode's rules are rewritten). The light-mode organ ink is darker, `oklch(48% .12 242)`, and is one rule for the report and the Health page.
+- **Checked:**
+  - At M: 20 cards, every canvas drawn; the Insights card in the right column; the sheet with 16 Liver rows; Bile acids' detail stacked; the FibroScan sheet with Add to plan.
+  - At XS: a 2-column grid and the bottom sheet.
+  - List ↔ Health areas restores `#organSlot` and the list.
+  - Light mode.
+  - The Async report's Everything else cards and their Discover more.
+  - No errors.
+
 ## v3588 · Health areas as Cards (dotted organs, coverage, Discover more); Rich replaces Standard; chart badge neutral
 
 "Explore another way to represent the Biomarker, grouping them into health area but not as a list like this. More like Cards with visual for each health area" · "I think all biomarker should fall into these visuals. and the extended tests can be like: Lung area: 68% (basic test), discover more ($more advance test)" (+ the reference: organs drawn in dots, a name and chevron, a bar of statuses, the dotted bar of every marker) · "Its one of another not both" · "Baseline line use divider colour" · "avoid colour in chart badge. Use rounded filled secondary (size down the bage as well)" · "use outline for active"
