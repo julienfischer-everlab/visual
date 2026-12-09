@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3597 · Instruments: Card static LG on every instrument card
+
+"use card lg" · "for all instrument card"
+
+- **Card**: every instrument card is now Card static **LG**, no longer XL: corner radius/3xl (20), padding space/md (20). It stays Tertiary - Transparent. `cardHtml` asks EvCard for `size: 'lg'`. The card keeps the master's own corner: the old forced 28 on `.inCardW > .inCard` is gone.
+- **Footer**: the stacked outlined footer follows the card. `--inR` is 20, the corner it tucks under. Its sides and foot are `--t-space-md` (20), the card's own padding, so its text lines up with the stage.
+- **ECG**: the 3 × 2 grid of lead cards is centred in the stage (y from 46, was 30). It had left an empty band under the last row.
+- **Size**: dist/index.html is 16,773,485 bytes.
+
+
 ## v3596 · Instruments: Tertiary card ground, square sensors lower on the arms, a more transparent glass body
 
 "use bg tertiary" · "Use square for sensor. Also lower in arm" · "glass silouhette more transparent"
