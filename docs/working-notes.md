@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3608 · Circulation on the Biological age particles; DEXA without its scan line
+
+"Where is the dotted version of the four-limb circulation based on the biological age visuals?" (with the Organ library's Body tile) · "Remove the radar top to bottom." (DEXA)
+
+- **The circulation's Dotted look is now the Organ library's own particles**, not EvStipple (the Health areas cards' dots, which is what v3606 used). The engine got one export next to `__bodyOrgan`: `window.__cloudView(host, key, draw, o)` builds a cloud from any silhouette with `buildCloud` (its own seeded random, so the same body every time; no flow; a view that drops out of `organViews` once its host leaves the page) and returns a `makeOrganView` view. The Body cloud itself is a bust (head to hips), so the instrument hands it its own whole-body outline (`bodyD()`, 200 × 320, drawn at (70, 10) in the 340 square). n 6500, dot 1.3, alpha 1.6 (the membership card's back is n 5200, dot 1.4, alpha 1.5).
+- **Placed by the numbers, not by eye:** the cloud's `norm` (cx, cy, k) gives where the outline lands. `stip()` reads the stage's nested viewport CTM (`.inSvg svg`, which carries the card's dx of -96) and sizes the host 2.4 × the body's width and 1.4 × its height so the strays have room. It sets the view's `fill` so the body's point (x, y) falls on the stage's (200 + 1.2x, 8 + 1.2y), where the arteries and the four cuffs are drawn. A ResizeObserver refits it; checked at 1500 and 430 wide, dark and light.
+- `.inStip` is now a div host with its two canvases held absolute (the page's global `canvas{position:fixed}` would throw them out), its edge faded with a radial mask.
+- **DEXA:** the scan line and its glow band (`.inDxLn`, the 2.4 s pass and the 6 s repeat) are gone; the two pictures fade in (`inFade` 1 s) and the regions draw after as before.
+- **MRI, "Use the exact GIF and break down the image":** the GIF reached the session as one still (312 × 384, an axial T2); the animation frames were dropped on upload, so there were no frames to split. Waiting on the file.
+
 ## v3607 · Instruments: MRI scan (a slice viewer that plays like a GIF)
 
 "create a new instrument MRI scan, showing the imagine and a range with nob and number of image. counter. once its played, the visual showing flow like a gif."
