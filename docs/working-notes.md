@@ -5,6 +5,22 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3582 · Biomarker chips carousel, one card pattern, formats by trend
+
+"Inatead of the overview card, create a carousel of biomarker chip. With the active chip show case the card below, taking different format depending of the trend"; "I want all the card follow the same pattern. row 1: Title of the biomarker, Large number top left, Top right with chip range (Elevated, low, etc). Row 2: Data visu and legend".
+
+- **Chips** (`EvBioViz.chips`) replace the Overview card. They scroll sideways with a fade at the right edge, ones needing a look first. Each chip shows its status symbol in its colour, a short name and the latest value; screen readers also get the unit and status word. The active chip is filled with the ink. Tap or ←/→ picks one: the row keeps its scroll and the active chip slides to the middle. Label: "5 biomarkers · 2 need a look".
+- **One card per biomarker** (`tr`, a tabpanel). The trend spotlight and the detail card are merged, so a biomarker is never charted twice. Row 1 (`r1`): name, large number + unit under it, status chip at the right. Row 2: the visual, then the legend (pattern pill, what it did, Latest date, Reference range, Your baseline, a range-change note) and "Tap a result…" when points are tappable.
+- **Formats by pattern** (`kind`):
+  - First result: a range track with the reference range on it and the value's dot and pill.
+  - Two results: the step on the range, previous hollow and latest filled, each value above and date under.
+  - Rising / Falling: the time-scaled line on the band, with the baseline.
+  - Steady: the dots on the baseline, no line (under 5% end to end, all within 10% of the average).
+  - Up and down: a column per test, evenly spaced, with the time between tests written under them (+12 mo, +8 d), so irregular intervals are stated rather than squeezed.
+- **Status words:** Elevated / Low / In range / No range (`ST`), on every chip and card.
+- **Change between tests and Related biomarkers rows** follow the same pattern: name, number, chip; then the visual and a legend line (previous → latest, direction, dates; unit, reference range, number of results).
+- Observation copy and Explore CTA left the card (the pattern is the two rows). `obs()` is kept in the API, and its Steady wording now follows `kind`.
+
 ### v3581 · Biomarker visualisations in the insight flow (Visualisation: Ruch)
 
 "Design a cohesive collection of data visualisations ... spot the issue → understand the trend → see the context → explore the detail"; "merge that data visualiation into the context of the xisting insight in the insighlt flow"; "Use Visualisation Standard (current) - Ruch (this one)".
