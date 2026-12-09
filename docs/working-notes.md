@@ -5,6 +5,17 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3599 · Instruments: the biomarker card's ground, every instrument in the insight flow's chips, a smooth new silhouette, the grip's gauge up and its readings down
+
+"Why is the card background on the instrument not the same as the one on the biomarker ... I want the same one." · "Suggest me a different silhouette ... more realistic and less bumpy." · "put all instruments in the carousel." · "Push up the speedometer by 24px and push down the matrix by 32px."
+
+- **Card ground**: every instrument card is back on **Secondary - Transparent**, the same look as the biomarker card in the insight flow (both measure `rgba(255,255,255,.06)` in Dark). It stays Card static LG. The doc's Card row and EvInstr's header say so.
+- **Chips carousel**: "What our instruments showed" lists all eight instruments in its horizontal chips row. The insight's own come first (circulation, ECG, retina for the cardiovascular one), then the rest in their order.
+- **New silhouette** (`glass()`, its own function now): the capsule tubes are gone, along with the bumpy joints at the knees, elbows and shoulders. The body is now one smooth outline: a Catmull-Rom curve through 40 points of an anatomical half (head, neck, trapezius, deltoid, arm hanging a little apart, hand, chest, waist, hip, thigh, knee, calf, ankle, foot), mirrored and filled. Its mask, blurred (a box of 15, three passes each way), is the depth. The light is the same as before (top left: diffuse, one highlight, the rim) and the body stays see-through. DEXA keeps its own capsule body. The glass code left `dexaImg`, which drops its third picture.
+- **Grip**: the gauge is 30 units higher (pivot at y 310, about 24 px at the card's usual width). Side-by-side readings (`.inMetRow`: grip and oximetry) sit `clamp(8px, 6.4cqw, 32px)` lower: 32 at the usual width, less on a phone so they never meet the gauge.
+- **Size**: dist/index.html is 16,775,633 bytes (≈ 250 bytes headroom; the next change needs room freed first).
+
+
 ## v3598 · Instruments: a third layout (Metric on top) for tonometry, grip and oximetry; one reading size; the six ECG leads fill the card; circulation's body in 3D and bigger; the lightest ground everywhere
 
 "Use another system here. Put the eyes on the bottom of the card, and then the needle goes from the top to the bottom. The matrix is centred on the top." · "For all instrument cards, make sure the background is the lightest one." · "Increase the card on this 6" · "put the speedometer on centre on the bottom and the two metrics next to each other on centre" · "put the chart full width and put the metrics on the top, centred, and all metrics the same size" · "Make this silhouette more realistic, more 3D, and bigger than that."
