@@ -5,6 +5,20 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3619 · Retinal imaging: one tab an eye, the columns swapped between them
+
+"we need 2 tabs per eyes", "Inverse the col: LEft eyes Visual - Metric, Right eye Mtric - Visual".
+
+- `V.ret` tabs are now `['Right eye', 'Left eye']` (were Imaging / Guide; the mint guide overlay is gone).
+- Each eye is its own group (`eye(t, mirrored, x)`): the fundus, ring and flash.
+  - Right eye (`inTv0`): the photograph shifted 192 into the stage's right 70%.
+  - Left eye (`inTv1`): the photograph mirrored (`translate(480 0) scale(-1 1)`, its disc on the other side) in the left 70%.
+  - The clip circle is symmetric, so one `clipPath` serves both.
+- **Readings per eye.** `rd()` takes `tv` (a tab index): the reading gets `inTv<n>` and the tab CSS shows only the active eye's. Right: cup to disc 0.3, vessels clear. Left: 0.4, clear; delays .1 / .22, so they rise as soon as the tab opens.
+- **Columns.** `.inViz[data-in="ret"]:is(:not([data-t]), [data-t="0"]) .inMet { left: 0; right: 70%; padding-left: 4cqw }`: the right eye's readings sit in the left 30%. The left eye keeps the Visual + Metric default.
+- Removed `.inViz[data-t="1"] .inFund { opacity: .2 }` (the old Guide dimming).
+- Doc: Visual row (retina).
+
 ### v3618 · Circulation Outline: the line's opacity follows the body's curvature
 
 "use different opavity on the outline dependaing of the body curviture".
