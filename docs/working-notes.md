@@ -5,6 +5,12 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3636: Grip: the user's hand-on-dynamometer drawing in place of the mini upper bodies
+
+- **What** ("I did this visual for the grip dynamometer. Instead of the left hand and right hand"): each grip reading's icon is now the user's drawing of a hand closed on the dynamometer's grip, cut from the supplied picture (crop 560,95 to 1245,995 of 1536 × 1024), 137 × 180, its light turned into alpha (white, alpha = (luminance − 24) × 1.5) and saved as a 5.3 KB webp (instr/grip.webp in the assets folder).
+- **How**: `bust(side)` now returns `<i class="inRdIc inRdHand">` (plus `inRdHandL` on the left); the CSS wears the drawing as a mask (`--inGripM`, the path written once so the build inlines it once) over `var(--inInk)` at .9, so it follows Dark and Light; `.inRdAbn` turns it `var(--inAbn)` (orange) when the hand's reading is out of range. The drawing is a right hand (palm to us, thumb from the right), so the left reading mirrors it (`scaleX(-1)`), its arm running to the card's outer edge. Size: clamp(34px, 7.2cqw, 46px) wide, 137 / 180; 32 wide when the card stacks (≤ 460 px).
+- dist +6.5 KB (16,716,387).
+
 ### v3635: Threads: the flow three times slower, the lines at half their opacity
 
 - **Pace** ("The free flow is too fast. Reduce by 3x"): `.inGo .inFlow` 1.8 s → 5.4 s a lap (the head reaches f along its thread at 4.5 s × f). The cuff's ripple on Threads gets its own class `inPingT` and `@keyframes inPingT` on the same 5.4 s, rippling in its first third (the old 1.8 s) and resting the rest, so it still fires once a pulse; its delay = the pulse's + 4.5 × `thrAt`. Other looks keep `inPing` at 1.8 s.
