@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3632: Circulation Threads: the flow from the heart, a trail gradient, fainter body, more vessels, the default look
+
+- **The bug** ("The flow doesn't move from the heart"): `@keyframes inFlow` animated `stroke-dashoffset` between `var(--fl)` and `calc(var(--fl) - 1)`; Chrome does not interpolate those (var() in a keyframe's calc()), so each pulse jumped between two places, both at the hand or foot end. Now plain numbers: offset 1.2 → 0 over the 1.8 s.
+- **Trail gradient** ("It's like a line with a gradient, a trail gradient"): each layer's dasharray `0, 1.2 − fl, fl, 2` ends its dash at the pattern's 1.2, so the five layers (`fl` .3 / .2 / .12 / .06 / .02, opacity .14 → 1) share one head; the head runs from the heart (0) to past the hand or foot (1.2) and reaches a point at f along its thread at 1.5 s × f. The threads the pulses run on dimmed (.8 → .5, the second leg .4 → .3) so the flow reads over them.
+- **Ripple sync** ("When you reach the dot, it just ripples"): the cuff's ping delay = the pulse's delay + 1.5 × `thrAt` (was 1.8 ×, for the old pace).
+- **Body** ("reduce the opacity of the body background by 40%"): fill .059 / .034 / .017, inner glow .126.
+- **Vessels** ("add a little bit more vessel, like with a super light outline"): a second (.2) and third (.13) thread down each arm, a third down each leg (.16), the ribs' (.12).
+- **Default** ("Use this body as a default"): `V.circ` falls back to `threads`, first in the look chip.
+
 ### v3631: Instruments: Threads, ECG states, tono touch, grip bust, metrics margin, Collection | In situation toggle
 
 - **Threads** ("Less fat, and the body should be grey and 30% less grey, with more opacity. Make the fluid flow with a gradient inside. It's too filled at the moment … the dot ripple effect appears only when the fluid reaches the dot"): the silhouette between b3 and b5; the body fill grey (`var(--inInk)` at .098 / .056 / .028), glow and edge at .21; one arm thread, two leg threads and the neck (the rest and the rib lines gone); each thread stroked by a vertical gradient (`inThrG`: inThr 1 → .7 → .22); each pulse three layered dashes (a comet: `--fl` .12 / .07 / .03, opacity .22 / .5 / 1); `thrAt` (arc-length fraction where the arm and leg threads cross the cuffs) sets each dot's `--d`, so the ping starts when the fluid reaches it.
