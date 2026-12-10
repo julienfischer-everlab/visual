@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3611 · Circulation: 24 px leaders, wrist cuffs, readings one by one, twice the dots
+
+"the line should have a safe space before touching the body = 24px", "push down the arms one to the arms", "Make the metric appearing one after another", "add 2x more dot".
+
+- **Leaders 24 px off the body, at every width.** `edgeX(y, side)` finds the body's outer edge at the cuff's height (isPointInPath on `bodyD()`, scanned from the reading's side). Each `line.inRow` carries `data-e` (that edge on the stage) and `data-l` (its side). `lgap(root)` (called with `stip` in `go` and on a scenario swap) sets `x1` to 24 card px out of it from the stage's own scale (`getScreenCTM().a`, corrected for the frame's scale) and refits on resize. Measured: 24.0 px at 1500 and 430 wide. The static `x1` (27 units) is only the first paint.
+- **Arm cuffs at the wrists.** `ART`'s arm ends move from (58, 134) / (142, 134) to (56, 148) / (144, 148), the forearm's centre just above the hand. Readings, lines and the flow lanes follow (all read `A` / `ART`).
+- **One after another.** `SQ(i) = .5 + i * .55`: the cuff pops at SQ(i), its line .15 later, its reading .25 later (rise and digit roll), its ping .5 later. `rd()` takes `d` (a reading's own delay); `viz()` uses it over the default `.5 + i * .12`.
+- **Twice the dots.** `__cloudView` n 6500 → 13000 (the view's target 13,398 after the shape's correction).
+- Doc rows (Modules → Instruments anatomy): Layout (24 off the body, wrist cuffs), Visual (13,000 dots), Motion (cuff, line, reading, .55 apart).
+
 ## v3610 · Circulation in the organ age visual's flow dots; grip on two gauges
 
 "use the flow dot system for from the organ age visual for the blood circulation" · "we need 2 gauges, one per hand"
