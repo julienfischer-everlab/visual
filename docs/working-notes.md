@@ -5,6 +5,12 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3624 · Flat vessels half as bright; the range halo 20% stronger
+
+- "lighter vessel by 50%": the Flat silhouette's vessel opacities are halved: the aorta .36 → .18, and the size steps .34 / .3 / .26 / .22 / .17 → .17 / .15 / .13 / .11 / .085. Widths are unchanged.
+- "intensify halo state top right by 20%": `.inHalo` `--hK` goes from .557 to .668 (green) and from .418 to .502 (warm). Peaks are now Optimal 19.2% (was 16), Out of range 14.4% (was 12), Suboptimal 9.6% (was 8, still .667 of the warm). Same stops, geometry and fade.
+- The doc Card and Visual rows are updated.
+
 ## v3623 · Circulation Flat: the body's fill 60% lighter
 
 - "less opacity on the fill by 60%": `flatFill` stops go from .2 / .13 / .07 / .05 to .08 / .052 / .028 / .02 (8% at the upper chest down to 2% at the hands and feet). The inner rim goes from .09 to .036, and the torso highlight from .035 to .014. The vessels are unchanged.
