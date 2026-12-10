@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3629 · Grip: a mini upper body beside each hand's reading
+
+"Put a mini silhouette on the top part of the body and point the left hand somehow".
+
+- `rd()` takes `ic: 'l' | 'r'`, and `bust(side, abn)` draws a 40 × 44 figure: head, shoulders, torso to the waist, both arms hanging. The reading's hand is dotted and ringed (left hand on the left, as the gauges sit). The figure is in the ink, or orange when the reading is out of range; the other hand is faint.
+- The grip's two readings carry it. `.inRd.inRdHasIc` is a two-column grid: the figure (30 to 42 px wide) spans both lines, with the label and value beside it.
+- On a card narrower than 460 (`@container inCd`) the figure (26) stacks over its label. That keeps the right reading clear of the scenario chip, which it used to touch on the phone.
+- The doc's Visual row says so.
+
 ## v3628 · Circulation Threads in pale yellow, a fuller silhouette, tonometry Glass removed
 
 - "Use a yellowish colour here, but pale" (the circulation's Threads look): a new token `--inThr` on `.inCard`, #F3E6B3 (#A8862E in Light), and every `var(--inMint)` inside `threads()` now reads `var(--inThr)`. That covers the glass fill, the inner glow, the edge, the threads and their pulses. The mint stays for the other instruments.
