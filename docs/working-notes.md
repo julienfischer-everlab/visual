@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3616 · Tonometry eye on the anatomy plate's shape; pulse oximetry chart +16 again
+
+"Make sure we have similar shape of this , in the outliens" (an anatomy plate: the eye's front, its cornea dome rising from the globe), "Margin top chart +16pzx".
+
+- **Outline.** The globe (r 150, centre on the card's foot) runs into a round cornea (r 70, centre 320,292, apex 222) through a soft concave waist: a cubic fillet each side (264,250 to 226,283 and 376,250 to 414,283), no corner. The outer coat is doubled inside at r 142 / 62 with the same waist. The inner coat (r 134) curls into the ciliary body at the iris root (258,298 / 382,298). The retina is fainter at r 127. The iris is a thin closed wedge each side, bowed toward the cornea, with the pupil between (304 to 336). The lens is thicker and right behind it (60 × 30, centre 320,327), with its fibres to the ciliary body.
+- **Tap.** Only the cornea dome swaps (`.inCorA` / `.inCorB`), its apex 222 to 229 and the inner edge 230 to 236. The probe tip (bottom 230 at full tap) sits in the dimple. The rings are centred on the touch (320,226, r 178), clipped to the inside (`#inEyeC<n>`: r 141 and the dome r 62).
+- **Pulse oximetry.** `.inViz[data-in="pox"] > .inSvg { margin-top: 64px }` (was 48): measured 64 between the readings and the wave.
+- Doc rows: Visual (the eye's shape), Motion (apex 222 to 229), Layout (pulse oximetry 64).
+
 ### v3615 · Tonometry: the halo removed, the line eye is the only visual
 
 "remove that demo one" (read as the dome: the Halo photograph).
