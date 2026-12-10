@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3612 · Instruments: status in every footer; circulation white cuffs ringed, finer particles
+
+"use whote dot for good not green", "add a 2px border on each sense using the border colour of the card bg", "more fine particles", "in the footer we need to mention the user status — Optimal sub optiomal out of range".
+
+- **Status in the footer (every instrument).** The footer's Title group (H2) carries the member's status in its right slot: the Badge master's Range (`EvTokBadge.Range.html`, xs, Secondary), Optimal / Suboptimal / Out of range. `stOf(d)`: an instrument's own `stat` (spirometry and pulse oximetry from the scenario, `SQ3`: Bad → Out of range, Okay → Suboptimal, Very good → Optimal; grip: the weaker hand under 26 kg Out of range, under 32 Suboptimal), else any orange reading → Suboptimal, else Optimal. `viz()` writes it as `data-st`; `cardHtml` reads it for `info(k, st)`; a scenario pick swaps the badge (`.inFtSt`). Defaults: DEXA and circulation Suboptimal (visceral fat, left arm 142/90), the rest Optimal.
+- **Cuffs.** Good cuffs in the card's ink (white in Dark) instead of mint; the out-of-range one stays orange. Each `.inPt` ringed 2 px in the card's colour as it shows: a 4 non-scaling stroke under the fill (`paint-order: stroke`), colour `--inCut`, which `lgap` computes with `bgOf(viz)` (the see-through grounds composited over the first solid one: rgb(28,28,28) dark, rgb(240,240,239) light). It is read again after a theme switch (a MutationObserver on the page's class, at 80, 800, 1800 and 3500 ms, since the tokens are rewritten after the class).
+- **Finer particles.** Circulation body n 13000 → 20000, dot 1.3 → .85, alpha 1.6 → 1.8 (target 20,612).
+- Doc rows (Instruments anatomy): Visual (20,000 fine dots), Layout (white / orange cuffs, the 2 px ring), Footer (the status badge and its rules).
+
 ### v3611 · Circulation: 24 px leaders, wrist cuffs, readings one by one, twice the dots
 
 "the line should have a safe space before touching the body = 24px", "push down the arms one to the arms", "Make the metric appearing one after another", "add 2x more dot".
