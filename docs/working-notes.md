@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3623 · Circulation Flat: the body's fill 60% lighter
+
+- "less opacity on the fill by 60%": `flatFill` stops go from .2 / .13 / .07 / .05 to .08 / .052 / .028 / .02 (8% at the upper chest down to 2% at the hands and feet). The inner rim goes from .09 to .036, and the torso highlight from .035 to .014. The vessels are unchanged.
+- "remove blue dot": not found yet.
+  - A colour scan of every instrument card's screenshots found no blue pixels except the DEXA's own colour scale.
+  - A DOM scan of small elements found only the top bar's preset name and icon.
+  - Asked which dot is meant.
+
 ## v3622 · Circulation Flat: fluid grey-white vessels, a lit body; retina pairs closer
 
 - **Flat vessels** ("fluide more realistic and grey / white"):
