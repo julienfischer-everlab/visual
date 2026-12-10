@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3625 · Circulation Flat: twice the vessels
+
+- "2x more vessels": `vessels()` goes from 21 to 45 paths a side, plus the aorta. The 24 new ones are the finest (width .3, ink 8.5%), drawn in last (.6–1.05 s), each leaving its parent along its flow:
+  - Head and neck: occipital, a temporal fork, vertebral, thyroid.
+  - Shoulder and arm: suprascapular, humeral circumflex, the elbow's radial and ulnar collaterals, the forearm's interosseous, a finger's.
+  - Trunk: thoracodorsal, superior and inferior epigastric, a third intercostal, lumbar, gonadal, the hip's superficial circumflex.
+  - Leg: lateral and medial femoral circumflex, descending and lateral genicular, peroneal, a calf branch, the foot's dorsal.
+- Every new path was placed against the silhouette's outline, at least about 1 unit inside. The screenshot shows none outside the body.
+
 ## v3624 · Flat vessels half as bright; the range halo 20% stronger
 
 - "lighter vessel by 50%": the Flat silhouette's vessel opacities are halved: the aorta .36 → .18, and the size steps .34 / .3 / .26 / .22 / .17 → .17 / .15 / .13 / .11 / .085. Widths are unchanged.
