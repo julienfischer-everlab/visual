@@ -5,6 +5,15 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3631: Instruments: Threads, ECG states, tono touch, grip bust, metrics margin, Collection | In situation toggle
+
+- **Threads** ("Less fat, and the body should be grey and 30% less grey, with more opacity. Make the fluid flow with a gradient inside. It's too filled at the moment … the dot ripple effect appears only when the fluid reaches the dot"): the silhouette between b3 and b5; the body fill grey (`var(--inInk)` at .098 / .056 / .028), glow and edge at .21; one arm thread, two leg threads and the neck (the rest and the rib lines gone); each thread stroked by a vertical gradient (`inThrG`: inThr 1 → .7 → .22); each pulse three layered dashes (a comet: `--fl` .12 / .07 / .03, opacity .22 / .5 / 1); `thrAt` (arc-length fraction where the arm and leg threads cross the cuffs) sets each dot's `--d`, so the ping starts when the fluid reaches it.
+- **ECG** ("Create different states here: bad and good"): scenario chip Bad / Okay / Very good (`Q3`). Very good regular 72 bpm; Okay regular 104 (fast, Heart rate out of range); Bad atrial fibrillation (no P waves, trembling baseline, irregular RR, ~119 bpm, Rhythm Irregular). Trace in the state's colour (`lc(q)`; `pan()` had a local `q` that hid the state: now `qInk`).
+- **Tono** ("The halo should only appear when the needle touches the surface, and make the ripple effect softer than this by 50%"): the mint glow and arc moved into `.inEyeGlo`, lit only 68–74% of the 2.8 s cycle (the touch); `inRipE` peak .85 → .425.
+- **Grip bust** ("Don't use the same field background … like a sense of perspective"): a radial gradient (`inBustG`, lit top-left) fills the head, body and other hand.
+- **Metrics** ("In general, add a 24px margin top on the metrics", grip "a top margin of 30px"): `.inHd > .inMet.inMetTop` 24, grip 30.
+- **Collection | In situation** ("Instead of the arrow here, just put a toggle, collection, or in situation"): on the Instruments pages the doc header's Previous / Next (`.dhNavPN`) is hidden and the Segmented master (`EvSeg.el`, sm at the bar's 32, `.dhInsSeg`) takes its place: Collection = `mis`, In situation = `misf`. The page select no longer lists "In the insight flow": it reads Instruments on both.
+
 ## v3630 · Tonometry eye in glass (90°), the card halo in three colours
 
 - "Can you get inspired by this visual and adjust the style of the eye? But keep the orientation at 90°", plus the user's own mockup. The line eye is redrawn in glass, its front still up to the probe:
