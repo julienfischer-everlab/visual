@@ -5,6 +5,11 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3635: Threads: the flow three times slower, the lines at half their opacity
+
+- **Pace** ("The free flow is too fast. Reduce by 3x"): `.inGo .inFlow` 1.8 s → 5.4 s a lap (the head reaches f along its thread at 4.5 s × f). The cuff's ripple on Threads gets its own class `inPingT` and `@keyframes inPingT` on the same 5.4 s, rippling in its first third (the old 1.8 s) and resting the rest, so it still fires once a pulse; its delay = the pulse's + 4.5 × `thrAt`. Other looks keep `inPing` at 1.8 s.
+- **Lines** ("Reduce the line opacity by 50%"): every thread in `side()` halved: arm .5 / .2 / .13 → .25 / .1 / .065, leg .5 / .3 / .16 → .25 / .15 / .08, ribs .12 → .06, neck .22 → .11. The pulses unchanged (already halved in v3634).
+
 ### v3634: Threads flow half as strong; the eye's dots twice as many at half the opacity
 
 - **Threads** ("Make the fluid flow lighter by 50%"): the five trail layers' opacities halved (.14 / .22 / .34 / .58 / 1 → .07 / .11 / .17 / .29 / .5); lengths, widths and timing unchanged.
