@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3615 · Tonometry: the halo removed, the line eye is the only visual
+
+"remove that demo one" (read as the dome: the Halo photograph).
+
+- `V.tono` draws the line eye only: no `sc` (the more chip is gone from the card), no halo image, mask, gradient or light sweep, no outer rings; the rings run inside the eye (`ripE`). `assets/instr/halo.webp` is no longer referenced, so the build no longer inlines it.
+- The halo's CSS (`.inHalo`, `.inSweep`, `.inRip` keyframes) stays in place, unused by this card.
+- Doc rows: Visual (the line eye, the halo removed), Motion (the dent and inner rings, no longer "Line" only).
+
 ### v3614 · Tonometry Line: the cornea dents, the ripple runs inside the eye
 
 "when needle touch the surface the surface should bump inside a little bit and the ripple effect should also be feel inside the outlined eye from top to bottom".
