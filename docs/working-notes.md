@@ -5,6 +5,11 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3634: Threads flow half as strong; the eye's dots twice as many at half the opacity
+
+- **Threads** ("Make the fluid flow lighter by 50%"): the five trail layers' opacities halved (.14 / .22 / .34 / .58 / 1 → .07 / .11 / .17 / .29 / .5); lengths, widths and timing unchanged.
+- **Eye pressure sphere** ("Reduce the dot opacity by 50% and increase the dot 2 times more"): the Fibonacci lattice 440 → 880 points (about 400 drawn on the near side), each dot's opacity (.1 + .4 × facing) → (.05 + .2 × facing); sizes unchanged.
+
 ### v3633: Eye pressure: Bad / Okay / Very good, the glow in the case's colour, a dotted sphere
 
 - **Cases** ("Have some examples of good, not good, and okay"): the tono card gets the scenario chip (`Q3`): Very good 15 mmHg (Optimal), Okay 22 (Suboptimal, just over the 10 to 21 normal range), Bad 28 (Out of range, a glaucoma risk). The reading carries `rg: '10 to 21 mmHg'`, so Okay and Bad list it in the footer's out-of-range line.
