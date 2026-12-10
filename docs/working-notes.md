@@ -5,6 +5,17 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3613 · Instruments: Card XL, sensors beside the body, pulse-ox +16, ECG lead up, tonometry Line
+
+"put sensor outside the body just next to it", "Add 16px margin top", "put up by 16px", "for all insturments use card xl", "try another tweak (moreo ption) This kind of visual using line only, very minimalist. 90degre".
+
+- **Card XL.** `cardHtml` builds every instrument on `EvCard` size `xl` (padding space/lg 24, corner radius/4xl 24); `.inCardW --inR` 24 so the footer's corner follows. The top layout's foot reads `--kP` from the card, so it follows too.
+- **Circulation sensors outside the body.** Each cuff circle (`.inPt`, `.inPing`) carries `data-e` (the body's edge on the stage), `data-l` and `data-s`; `lgap` sets `cx = e + l * (4.5 + 8 / z)`: the ring's outer edge 6 px off the body, on the reading's side. The leader still starts 24 px from the body. The flow lanes still end inside the limbs.
+- **Pulse oximetry.** `.inViz[data-in="pox"] > .inSvg { margin-top: 48px }`: the wave 16 lower than the shared 32.
+- **ECG single lead.** `pan(l, 40, 150, 588, 370, …)` (was 172 / 348): its top on the six leads' top (Y0 150), 22 units up (about 18 px), its foot unchanged. Measured: the lead now starts at the chart's top, 32 under the reading (was 52).
+- **Tonometry Line.** `V.tono(sv)` gets `sc: [['halo', 'Halo'], ['line', 'Line']]` in the more chip. Line: the eye cut through and turned 90° with its front up, in the card's ink only, each path drawn in (`inDraw`): sclera (r 150, centred on the card's foot like the halo), cornea (r 80, apex 226 where the probe lands) and its inner edge, choroid (r 142) and retina (r 134) fainter, the iris either side of the pupil, the lens (50 × 19) and its fibres. The probe, needle and orange ripples are shared; no warm halo, no light sweep.
+- Doc rows: Card (XL), Layout (pulse-ox 48, ECG lead, sensors outside), Visual (tonometry Line).
+
 ### v3612 · Instruments: status in every footer; circulation white cuffs ringed, finer particles
 
 "use whote dot for good not green", "add a 2px border on each sense using the border colour of the card bg", "more fine particles", "in the footer we need to mention the user status — Optimal sub optiomal out of range".
