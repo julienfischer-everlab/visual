@@ -5,6 +5,22 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3622 · Circulation Flat: fluid grey-white vessels, a lit body; retina pairs closer
+
+- **Flat vessels** ("fluide more realistic and grey / white"):
+  - `vessels()` redrawn as an arterial tree in the card's ink. The big ones are brighter: aorta .36, arm and leg arteries .34, the forearm pair .3. They fade as they branch (.26, .22, .17), with widths .95 down to .3.
+  - Each branch leaves its parent along its flow:
+    - The carotids go up the neck into the face and skull.
+    - The arm artery goes over the shoulder and splits at the elbow (radial, ulnar) into the hand's arch.
+    - The deep arm artery, the internal and lateral thoracic (with two flowing off them), and the kidney's.
+    - The iliacs run into the thighs (with the deep femoral), then the knee's, then the two tibials to the foot.
+  - The horizontal rib-like branches are gone. Drawn in, the big ones first. `--inVsl` removed.
+- **Flat body** ("Add some body opacity fill bg variation for a small perspective effect"): `flatFill(u)` lights the ink from the upper chest: a radial at (94, 92), r 230, from 20% down to 5% at the hands and feet. It adds a soft blurred rim inside the edge and a faint long highlight on the left of the torso.
+- **Retina · Both eyes** ("reduce gap col"):
+  - The readings grid is now `1fr auto auto 1fr 1fr auto auto 1fr`. Each eye's pair sits in tracks 2–3 and 6–7, with 20–40 between the two readings (`clamp(10px, 3cqw, 20px)` each side).
+  - Measured: at 552 the pairs are centred at 138 and 414, matching the eyes, 33 apart. At 318 they are centred at 79.5 and 238.5, 20 apart, with no overlap.
+- The doc Visual row is updated.
+
 ## v3621 · Instrument cards on the Card's three slots; retina cases; Flat vessels
 
 - **Header / Body / Footer** ("put the metric on the header card, so we will have padding top bottom. The body dont have padding top ad bottom (visual area). Put the tab on a footer so we will have padding top bottom"):
