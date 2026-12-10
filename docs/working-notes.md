@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3618 · Circulation Outline: the line's opacity follows the body's curvature
+
+"use different opavity on the outline dependaing of the body curviture".
+
+- `bodyD()` now also records its cubics (`bdC`, one per outline point, the same Catmull-Rom curve). `bodySegs()` cuts each cubic in three (de Casteljau) and gives each piece a weight: its turn (the angle between its start and end tangents) over its length. The weights are scaled to the 85th percentile, capped at 1, smoothed with each neighbour (.25 / .5 / .25), then mapped to stroke opacity `.16 + .79 · w^0.7`.
+- The Outline style draws those 240 pieces (butt caps, so no overlap spots at the joins, non-scaling 1.5) instead of one path at .55. Measured .18 to .95: neck, shoulders, armpits, hands, crotch and feet strong; arms, legs and flanks faint. Cached once.
+- Doc: Visual row (Outline).
+
 ### v3617 · Instruments page: the Demo section removed
 
 "told you to remove that demo" (the Demo section of Modules → Instruments: the list of nine beside one card, `EvInstr.panel`; v3615 had misread "that demo one" as the tonometry halo).
