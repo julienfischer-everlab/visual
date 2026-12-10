@@ -5,6 +5,12 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3628 · Circulation Threads in pale yellow, a fuller silhouette, tonometry Glass removed
+
+- "Use a yellowish colour here, but pale" (the circulation's Threads look): a new token `--inThr` on `.inCard`, #F3E6B3 (#A8862E in Light), and every `var(--inMint)` inside `threads()` now reads `var(--inThr)`. That covers the glass fill, the inner glow, the edge, the threads and their pulses. The mint stays for the other instruments.
+- "Put the silhouette a little bit stronger, like more fat": `bodyD()`'s half outline is pushed out along its normals, 1.9 on the trunk and the outer limbs. The inner edges get less (arm .8, torso side 1, inner leg .9, capped at x 98.3) so the arms and legs keep their gaps. The head, hands and feet get 1. The limbs' centre lines are unchanged, so the arteries, cuffs, flow lanes, vessels and X-ray still sit inside (checked in Threads, X-ray and Flat).
+- "Remove the glass one" (tonometry): `tonoGlass()` and its CSS (`.inGlsIn`, `.inGlRip`, `.inGlPu`, `--inGl`, the stage's overflow) are deleted. With one look left, `V.tono` no longer returns `sc`/`v`, so the card has no top-right pick. The doc's Visual row says so.
+
 ## v3627 · Instruments: DEXA last, out-of-range readings in the footer, a real eye, the circulation's body and flow
 
 - "Put DEXA at the end because it's not the best one": its row moved to the end of `EvInstr.ALL` (numbers follow: 01 circulation … 09 DEXA).
