@@ -5,6 +5,26 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3627 · Instruments: DEXA last, out-of-range readings in the footer, a real eye, the circulation's body and flow
+
+- "Put DEXA at the end because it's not the best one": its row moved to the end of `EvInstr.ALL` (numbers follow: 01 circulation … 09 DEXA).
+- Pulse oximetry, "Add the 24 margin top": the wave's stage 56 under the readings (was 32), so it sits centred between them and the card's foot.
+- Tonometry, "Push down the visual by 24, 32 pixels": `.inViz[data-in="tono"] > .inSvg { margin-top: 32px }`. "Make sure the outline inside it looks like an eye": redrawn as a section through a real eye, with its proportions. The globe is a circle (r 150, centre 405). The cornea is a smaller sphere (r 97.5) bulging 33 out of it and meeting it at the limbus, apex 222 under the probe as before. The coats are doubled (r 143 / 91). The retina (r 134) runs up into the ciliary body. The iris is two thin slivers either side of a 44 pupil. The lens is biconvex (front r 82, back r 67, 112 wide) with a faint nucleus, held by zonule lines. The dented cornea (`inCorB`) and the ripple clip are redrawn on the same circles. The old wedges and oval read as a face.
+- "If any metric is out of range, we need to mention it in the footer somewhere. And the user needs to understand what is in range": `rd()` now takes `rg` (the healthy range, in words) and `fl` (a footer name). `outOf(rds)` lists every abnormal reading once under the footer's sentence (`.inOut`): an orange dot, the name and value (value orange), and "In range: …" on the right, with a hairline over each row. `info(k, st, rds)` draws it, and the scenario handler redraws it. The ranges:
+  - grip: 26 kg or more
+  - oximetry: 95% or more, and 60 to 100 bpm
+  - spirometry FEV1: at least 70% of your FVC
+  - DEXA visceral fat: under 1 kg
+  - circulation arm: under 130 / 80
+  - retina: cup to disc 0.5 or less, vessels clear (each named by its eye)
+  
+  `.inOut` carries `--inAbn` itself, because the footer sits outside `.inCard`.
+- Circulation:
+  - "Find the silhouette, make it a bit more realistic, and put in more hands and legs, and the foot": `bodyD()`'s half outline is redrawn. Each hand is a tenth of the height and has a thumb. The knees, calves and ankles are shaped, and the feet flare out to the toes. The limbs' centre lines are kept, so the arteries, cuffs, vessels, X-ray and Outline still fit (checked).
+  - "the flow should flow 1.5x slower": loop 10.5 (was 7).
+  - "if it's orange, the flow should reflect the orange": `AB` holds the cuffs' states and drives the cuff colour, the readings and the stip's `data-hot`. The engine's flow takes `pr.hot` lanes in `pr.hotInk` (`--inAbn` read as 'r,g,b', `abnInk`).
+  - "less visible in the middle of the body ... more visible at the extremity": `pr.rise [.12, .78]` makes a dot faint by the heart and full 78% of the way out along its artery (smoothstep). `pr.laneVis` sets the head's lane to .35. All of these are new optional preset fields in `makeOrganView`'s flow `at()`, so the organ-age presets are untouched.
+
 ## v3626 · Circulation: the organ age's flow dots on every look; spirometry 16px top and bottom
 
 "flow --> use the dotted flow system from organ age". The mint dashes along the arteries are gone. Every circulation look except Threads (which has its own pulses) now carries the Dotted look's blood: the organ age's flow dots (`window.__cloudView`, its `flowPreset` on the arteries), alone over the stage. The host is `.inStip.inStipF`. It passes the new `flowOnly` option to `makeOrganView`, whose `frame()` then paints only the `'flow'` pass into the view's first canvas and returns. Hiding the cloud canvas did not work: with a small `n` the view is not dense, so it paints body and flow together into that one canvas, and hiding it hid the flow too (its flow canvas measured 0 lit px). Flat now measures 4,333 lit px against the Dotted look's 3,947.
