@@ -5,6 +5,18 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3630 · Tonometry eye in glass (90°), the card halo in three colours
+
+- "Can you get inspired by this visual and adjust the style of the eye? But keep the orientation at 90°", plus the user's own mockup. The line eye is redrawn in glass, its front still up to the probe:
+  - a glass globe as a double ring (r 140 / 131, centre 372), with a faint ink fill between the rings and a blurred glow on the outer edge;
+  - the cornea a glass dome (r 113.75, apex 222) over the limbus plane, with its inner face (r 105), a faint mint fill, a mint stroke along its top and a mint glow where the probe lands;
+  - the iris plane an ellipse seen a little from above (80 × 8), shaded dark toward a dark pupil (24 × 6.5);
+  - the lens a flat translucent ellipse (50 × 16);
+  - the vitreous a glass sphere lit at its rim (r 112).
+  
+  The probe's ball has a soft light. The fills fade in (`.inEyeF`) while the lines draw, and the dented cornea (`inCorB`), the ripples (clipped to the new globe and dome) and the iris/lens give (`inEyeIn`) are kept.
+- "Use the halo green, orange, and yellow depending on if it's good, okay, or bad": `.inHalo::after` is now orange (F2965C) for Out of range, and Suboptimal sets it yellow (EED67C) at full strength instead of the warm at two thirds. Optimal stays green. Checked on spirometry's Good / Okay / Not good. The doc's Card row says so.
+
 ## v3629 · Grip: a mini upper body beside each hand's reading
 
 "Put a mini silhouette on the top part of the body and point the left hand somehow".
