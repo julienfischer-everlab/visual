@@ -5,6 +5,28 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3620 · Instruments: circulation Threads, Both eyes tab, range halo, tonometry Glass, tighter top metrics
+
+- **Circulation · Threads** ("02 · Vascular threads — Fine flowing lines connect the torso and limbs … abstract and understated"): a new pick in the card's ⋯ chip, after Dotted. The body in faint mint glass (fill fading down, a soft glow inside the edge, a hairline edge). From the heart, fine mint lines rise over each shoulder and run down the arm (two, twining) or fall through the trunk in a long S and down the leg (three, twining), plus one along the ribs and one up the neck. Each line is a sine on its limb's centre line, as wide as the limb allows. They draw in, and a pulse runs along the main ones. No arteries. Dotted stays the default. `threads(u)` next to `xray`.
+- **Sensors** ("detach more the sensor dot by 8px frpm the body"): `lgap` puts the cuff ring 14 px off the body's edge (was 6). The leader starts 32 px out (was 24), so it keeps its space from the dot.
+- **Top metrics** ("reduce gap above metric for all card that has this composition"): `.inViz[data-lay="top"] .inMet` padding-top goes from up to 32 down to 8. The readings now sit 32 from the card's top edge, the same 32 as down to the chart. Measured on DEXA, ECG, spirometry, oximetry, tonometry and grip.
+- **Retina · Both eyes** ("Create a first Tab Both eye … display both visual and metric below it centered"):
+  - Tabs are now Both eyes, Right eye, Left eye.
+  - Both eyes shows the two photographs side by side at .6, the right eye on the left (as a report faces you) and the left eye mirrored. The readings stack and centre under each eye, 32 under its ring (a grid at 60%).
+  - Right eye moved to `data-t="1"`. `.inRing` now spins on its own centre (fill-box).
+- **Range halo** ("Insert the halo on top right depending of the Range of the measure. If optiomal Halo green. Exactly the same style and behaviour as the organ age card M L"):
+  - Every instrument card gets the organ age card's desk light: the same stops, a 440 circle centred 88% across and 70 above the card's top, clipped to the card, under the content.
+  - Colours: Optimal is the younger green (88AB74, 16%), Out of range the older warm (E7B69C, 12%), Suboptimal that warm at 8%.
+  - When a scenario changes the range, the light fades from one colour to the next over 1.2 s. There is no halo in Light, as on the organ card. `.inHalo` lives in `cardHtml`; the scenario handler updates its `data-st`.
+- **Tonometry needle** ("reduce needle tickmness"): the stroke is 3 (was 5).
+- **Grip** ("add an empty arc fff 4% for the non filled area"): the whole 0–60 track sits under the coloured arc, in the ink at 4%.
+- **Tonometry · Glass** ("try a version with this style"): a new ⋯ pick; Line stays the default.
+  - The eye is frosted glass, seen from above and in front, rising from the card's foot and bleeding to its edges.
+  - A wide shell is bright at its rim, with a second shell inside it.
+  - The cornea is a lens holding a grey-green iris: 200 fibres, a dark pupil, shaded under the lid. The lower lid is a lighter shell over the iris' foot, with a highlight on the rim.
+  - There is no probe. Each tap is a ripple from the pupil across the cornea while the pupil closes a little, on the line eye's 2.8 s beat. In Light the glass is dark (`--inGl`). `tonoGlass(u)`.
+- The doc rows (Card, Layout, Visual, Code) are updated.
+
 ### v3619 · Retinal imaging: one tab an eye, the columns swapped between them
 
 "we need 2 tabs per eyes", "Inverse the col: LEft eyes Visual - Metric, Right eye Mtric - Visual".
