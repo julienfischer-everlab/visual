@@ -5,6 +5,36 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3621 · Instrument cards on the Card's three slots; retina cases; Flat vessels
+
+- **Header / Body / Footer** ("put the metric on the header card, so we will have padding top bottom. The body dont have padding top ad bottom (visual area). Put the tab on a footer so we will have padding top bottom"):
+  - `cardHtml` now fills EvCard's real slots. `viz` is split into `parts(k, sv)`, which returns `{ sc, met, v, tabs, st }`.
+  - The Header holds `.inHd`: the scenario chip at its top right, plus the readings (`.inMet.inMetTop`), with the card's 24 above and below.
+  - The Body holds the stage, with no padding above or below. `.inCard > .evCardBd:not(.evCardBdP) { padding-block: 0 }` overrides the master's last-Body padding, so a chart with no footer sits on the card's foot.
+  - The Footer holds the tab chips, with 24 all round.
+  - A card with neither header nor footer (circulation, MRI) keeps the Body padding. A card with tabs and no readings (the retina, `.inNoHd`) keeps the padding above the stage.
+  - The halo is the card's first child.
+  - The old `.inViz[data-lay="top"] .inMet/.inRd/.inMetRow/.inMetCols/.inRdNote` selectors now target `.inMetTop`. The stage's 32 margin-top is gone (the Header's bottom padding replaces it). Pulse oximetry keeps its extra 32. `.inTabs` margin-top is 0.
+  - `play` also replays the Header's readings (`.inHd.inGo`).
+  - The scenario handler finds the stage from the card, swaps the Header's readings when they change, and keeps focus on the chip.
+  - The tab handler finds the stage from the card.
+  - `viz(k, sv)` still returns the three pieces in a row, for use outside a card.
+- **Retina** ("metric 2cols below each visuals"; "simulate some case Good not good ok / more top right"):
+  - Both eyes: each eye's two readings sit side by side under it, in a 4-column grid at 69%. The eyes moved 36 lower so the whole composition is centred.
+  - A ⋯ chip offers Good, Okay and Not good:
+    - Good: cups 0.3 and 0.4, vessels clear (Optimal).
+    - Okay: the left cup 0.6 (Suboptimal).
+    - Not good: cups 0.7 and 0.8, vessels narrowed, all orange (Out of range).
+  - The card's status badge and halo follow the case.
+- **Circulation · Flat** ("show a little bit of a network of vessel in small outline, dark inside this silhouetee"): `vessels()` draws the arteries in fine dark lines (`--inVsl`: black at 50% in dark mode, 20% in light) under the flow pulses, drawn in. They run heart to head, out to the arms (splitting at the elbow), and down to the legs, with a few branches: ribs, kidney, thigh, knee, calf.
+- Checks:
+  - Header padding is 24/24 and footer padding 24/24.
+  - Charts end flush with the card's foot on DEXA, oximetry, tonometry and grip.
+  - The spiro scenario swaps the Header readings and the badge. Spiro and retina tabs work.
+  - The retina's Not good case turns the halo warm.
+  - No page errors.
+- The doc rows (Card, Layout, Visual) are updated.
+
 ## v3620 · Instruments: circulation Threads, Both eyes tab, range halo, tonometry Glass, tighter top metrics
 
 - **Circulation · Threads** ("02 · Vascular threads — Fine flowing lines connect the torso and limbs … abstract and understated"): a new pick in the card's ⋯ chip, after Dotted. The body in faint mint glass (fill fading down, a soft glow inside the edge, a hairline edge). From the heart, fine mint lines rise over each shoulder and run down the arm (two, twining) or fall through the trunk in a long S and down the leg (three, twining), plus one along the ribs and one up the neck. Each line is a sine on its limb's centre line, as wide as the limb allows. They draw in, and a pulse runs along the main ones. No arteries. Dotted stays the default. `threads(u)` next to `xray`.
