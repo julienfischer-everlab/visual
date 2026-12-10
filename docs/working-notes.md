@@ -5,6 +5,14 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3617 · Instruments page: the Demo section removed
+
+"told you to remove that demo" (the Demo section of Modules → Instruments: the list of nine beside one card, `EvInstr.panel`; v3615 had misread "that demo one" as the tonometry halo).
+
+- `inDoc` no longer renders the Demo section and no longer mounts `EvInstr.panel` into it. The page opens on Every instrument (the nine cards). The "See it in the insight flow, at every breakpoint" button moves to the top of that section (`.inFlowLk`, 8 above / 24 below).
+- `EvInstr.panel` stays in the master, unused on this page.
+- The tonometry halo stays removed: the line eye from v3615 and v3616 is the card's visual.
+
 ### v3616 · Tonometry eye on the anatomy plate's shape; pulse oximetry chart +16 again
 
 "Make sure we have similar shape of this , in the outliens" (an anatomy plate: the eye's front, its cornea dome rising from the globe), "Margin top chart +16pzx".
