@@ -5,6 +5,12 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+## v3626 · Circulation: the organ age's flow dots on every look; spirometry 16px top and bottom
+
+"flow --> use the dotted flow system from organ age". The mint dashes along the arteries are gone. Every circulation look except Threads (which has its own pulses) now carries the Dotted look's blood: the organ age's flow dots (`window.__cloudView`, its `flowPreset` on the arteries), alone over the stage. The host is `.inStip.inStipF`. It passes the new `flowOnly` option to `makeOrganView`, whose `frame()` then paints only the `'flow'` pass into the view's first canvas and returns. Hiding the cloud canvas did not work: with a small `n` the view is not dense, so it paints body and flow together into that one canvas, and hiding it hid the flow too (its flow canvas measured 0 lit px). Flat now measures 4,333 lit px against the Dotted look's 3,947.
+
+"16px margin top bottom" (spirometry): `.inViz[data-in="spiro"] > .inSvg { margin-block: 16px; }`. Measured 16 / 16; the chart starts 40px under the header's readings (the header's own 24 padding plus 16). The doc's Visual and Layout rows say both.
+
 ## v3625 · Circulation Flat: twice the vessels
 
 - "2x more vessels": `vessels()` goes from 21 to 45 paths a side, plus the aorta. The 24 new ones are the finest (width .3, ink 8.5%), drawn in last (.6–1.05 s), each leaving its parent along its flow:
