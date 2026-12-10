@@ -5,6 +5,12 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3633: Eye pressure: Bad / Okay / Very good, the glow in the case's colour, a dotted sphere
+
+- **Cases** ("Have some examples of good, not good, and okay"): the tono card gets the scenario chip (`Q3`): Very good 15 mmHg (Optimal), Okay 22 (Suboptimal, just over the 10 to 21 normal range), Bad 28 (Out of range, a glaucoma risk). The reading carries `rg: '10 to 21 mmHg'`, so Okay and Bad list it in the footer's out-of-range line.
+- **Colour** ("And the halo should be a different colour then"): `c = lc(q)` (mint, the mint-to-orange mix, orange) for the touch glow (`.inEyeGlo` ellipse and arc), the cornea's faint tint and the rings after the tap (were always orange); the card's halo follows `stat: SQ3[q]` (green, yellow, orange).
+- **Dotted sphere** ("In this sphere on the bottom, can you have some dotted pattern?"): the vitreous sphere (r 112 at 320, 400) carries ~200 dots from a 440-point Fibonacci lattice, tipped .42 rad toward the viewer, near side only; each dot's radius (.6 to 1.75) and opacity (.1 to .5) grow with how directly it faces you, a little brighter toward the top. Inside the `.inEyeF` group, so it fades in with the eye.
+
 ### v3632: Circulation Threads: the flow from the heart, a trail gradient, fainter body, more vessels, the default look
 
 - **The bug** ("The flow doesn't move from the heart"): `@keyframes inFlow` animated `stroke-dashoffset` between `var(--fl)` and `calc(var(--fl) - 1)`; Chrome does not interpolate those (var() in a keyframe's calc()), so each pulse jumped between two places, both at the hand or foot end. Now plain numbers: offset 1.2 → 0 over the 1.8 s.
