@@ -5,6 +5,16 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3614 · Tonometry Line: the cornea dents, the ripple runs inside the eye
+
+"when needle touch the surface the surface should bump inside a little bit and the ripple effect should also be feel inside the outlined eye from top to bottom".
+
+- **Dent.** The cornea's two lines sit in `.inCorA` (drawn in as before); a dented twin, `.inCorB`, has the apex pushed from 226 to 231 (a smooth cubic dimple between x 298 and 342, the inner edge 232 to 237). They cross-fade on the probe's own beat (`inCorA` / `inCorB`, 2.8 s, 1 s delay: the dent in at 66 to 68 %, held to 74 %, out by 77 %), so the tip lands in the dimple.
+- **Ripple inside.** In Line the outer rings are gone. Three orange circles centred on the touch (320, 228), r 176, scale from .04 to 1 (`inRipE`, from 67 %, .14 s apart), clipped to the eye (`#inEyeC<n>`: the globe r 149 plus the cornea cap), so they travel from the top of the eye to the card's foot. The iris, lens and fibres (`.inEyeIn`) drop 2 as the wave passes (74 %).
+- Reduced motion hides `.inRipE` and `.inCorB`.
+- The declaration that broke the list in a first try (an undeclared `u` in strict mode) was fixed before shipping; the page logs no errors.
+- Doc: Motion row (tonometry Line).
+
 ### v3613 · Instruments: Card XL, sensors beside the body, pulse-ox +16, ECG lead up, tonometry Line
 
 "put sensor outside the body just next to it", "Add 16px margin top", "put up by 16px", "for all insturments use card xl", "try another tweak (moreo ption) This kind of visual using line only, very minimalist. 90degre".
