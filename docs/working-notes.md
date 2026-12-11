@@ -5,6 +5,11 @@ the design landed where it did, and which parts have already bitten. The
 [README](../README.md) describes *what* the thing is and how the engine works —
 this is the part you need before you change it.
 
+### v3637: Grip hands 1.4 ×; the Instruments page without its Anatomy table
+
+- **Grip** ("increase visual by 1.4x"): `.inRdIc.inRdHand` width clamp(34px, 7.2cqw, 46px) → clamp(48px, 10cqw, 64px) (60 × 79 on a desktop card), 32 → 45 when the card stacks.
+- **Instruments doc** ("remove that vomit"): the Anatomy section (Card, Stage, Visual, Layout, Footer, Motion, Code rows) is gone from Modules → Instruments; the page is the lead, Every instrument (the cards) and Used in. The reasons stay as comments beside each drawing in `EvInstr`. From now on, Instruments changes update the code comments and the working notes, not a doc table. dist −16 KB (16,700,370).
+
 ### v3636: Grip: the user's hand-on-dynamometer drawing in place of the mini upper bodies
 
 - **What** ("I did this visual for the grip dynamometer. Instead of the left hand and right hand"): each grip reading's icon is now the user's drawing of a hand closed on the dynamometer's grip, cut from the supplied picture (crop 560,95 to 1245,995 of 1536 × 1024), 137 × 180, its light turned into alpha (white, alpha = (luminance − 24) × 1.5) and saved as a 5.3 KB webp (instr/grip.webp in the assets folder).
